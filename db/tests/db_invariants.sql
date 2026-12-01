@@ -1,5 +1,5 @@
 -- =====================================================================
--- Madar · database invariant tests (run after migrations + seed)
+-- CARAJ · database invariant tests (run after migrations + seed)
 --   psql -v ON_ERROR_STOP=1 -f db/tests/db_invariants.sql
 -- Every block raises on failure. CI must run this on each migration change.
 -- These complement (not replace) the API-level RLS tests in 14-acceptance.md.
@@ -20,9 +20,9 @@ create temp table ids as
   select (select id from tenants where code='CO26AB02') co, (select id from tenants where code='PV26AA03') pv3,
          (select id from tenants where code='PV26AB01') pvh, (select id from users where code='US26AB12') abd,
          (select id from vehicles where code='VH26AC19') camry, (select id from orders where code='TR26AK31') tr31;
-grant select on ids to madar_app;
+grant select on ids to caraj_app;
 create temp table ctx_ids as select code, id from tenants union all select code, id from users;
-grant select on ctx_ids to madar_app;
+grant select on ctx_ids to caraj_app;
 
 -- ---------- 1. IDs ----------
 select pg_temp.ok(app.format_code('TR', 26, 0) = 'TR26AA01', 'first code is TR26AA01');
@@ -92,7 +92,7 @@ do $$ begin
 end $$;
 
 -- ---------- 5. Row-level security (as the API role) ----------
-set role madar_app;
+set role caraj_app;
 
 -- ناقلات الحجاز (PV26AB01)
 select pg_temp.as_ctx('PV26AB01', 'US26AF20');

@@ -1,9 +1,9 @@
--- Madar · full schema (concatenation of db/migrations/*.sql, in order). Generated — edit the migrations, not this file.
+-- CARAJ · full schema (concatenation of db/migrations/*.sql, in order). Generated — edit the migrations, not this file.
 
 
 -- >>> migrations/0001_foundation.sql
 -- =====================================================================
--- Madar · 0001 foundation
+-- CARAJ · 0001 foundation
 -- Extensions, the `app` helper schema, database roles, request context,
 -- human IDs (PREFIX + YY + 2 letters + 2 digits), shared triggers, enums.
 -- Target: PostgreSQL 16. Money is always bigint halalas (*_minor).
@@ -17,22 +17,22 @@ create schema if not exists app;
 
 -- ---------------------------------------------------------------------
 -- Roles
---   madar_owner    : owns objects, runs migrations (never used by the API)
---   madar_app      : the API's normal role. RLS is ENFORCED.
---   madar_admin    : platform-admin endpoints only. BYPASSRLS. Every write
+--   caraj_owner    : owns objects, runs migrations (never used by the API)
+--   caraj_app      : the API's normal role. RLS is ENFORCED.
+--   caraj_admin    : platform-admin endpoints only. BYPASSRLS. Every write
 --                    through it must also write audit_events (enforced in API).
---   madar_worker   : background jobs (BullMQ: settlement, billing, outbox relay,
+--   caraj_worker   : background jobs (BullMQ: settlement, billing, outbox relay,
 --                    notifications, ZATCA). BYPASSRLS because jobs work across
 --                    tenants; job code never takes tenant ids from user input.
 -- ---------------------------------------------------------------------
 do $$
 begin
-  if not exists (select 1 from pg_roles where rolname = 'madar_app')    then create role madar_app    nologin; end if;
-  if not exists (select 1 from pg_roles where rolname = 'madar_worker') then create role madar_worker nologin bypassrls; end if;
-  if not exists (select 1 from pg_roles where rolname = 'madar_admin')  then create role madar_admin  nologin bypassrls; end if;
+  if not exists (select 1 from pg_roles where rolname = 'caraj_app')    then create role caraj_app    nologin; end if;
+  if not exists (select 1 from pg_roles where rolname = 'caraj_worker') then create role caraj_worker nologin bypassrls; end if;
+  if not exists (select 1 from pg_roles where rolname = 'caraj_admin')  then create role caraj_admin  nologin bypassrls; end if;
 end $$;
 
-grant usage on schema app to madar_app, madar_worker, madar_admin;
+grant usage on schema app to caraj_app, caraj_worker, caraj_admin;
 
 -- ---------------------------------------------------------------------
 -- Request context. The API sets these with SET LOCAL inside the request
@@ -202,7 +202,7 @@ create type channel            as enum ('in_app', 'sms', 'email', 'push');
 
 -- >>> migrations/0002_identity_catalog.sql
 -- =====================================================================
--- Madar · 0002 identity, tenancy, catalog, files, entitlements, onboarding
+-- CARAJ · 0002 identity, tenancy, catalog, files, entitlements, onboarding
 -- Screens: Login, AppSignup, AuthRecovery, Register, RegisterStatus,
 -- AdminTenants, AdminProviderReview, Team, AccountSettings, AdminCatalog,
 -- AdminLocations, AdminEntitlements, ProviderServices, AuctionActivation.
@@ -220,7 +220,7 @@ create table cities (
   created_at  timestamptz not null default now()
 );
 
--- ---------------- Platform identity (Madar as invoice issuer) ---------
+-- ---------------- Platform identity (CARAJ as invoice issuer) ---------
 create table platform_settings (
   key         text primary key,                 -- legal_name, vat_number, cr_number, address, support_phone, support_email, vat_rate_bp, sla_first_response_min
   value       text not null,
@@ -431,7 +431,7 @@ create table files (
   id             uuid primary key default gen_random_uuid(),
   tenant_id      uuid references tenants(id),           -- owning tenant, or null for individuals/platform
   owner_user_id  uuid references users(id),
-  bucket         text not null check (bucket in ('madar-private','madar-public','madar-documents')),
+  bucket         text not null check (bucket in ('caraj-private','caraj-public','caraj-documents')),
   object_key     text not null,                         -- {env}/{tenant|user|platform}/{kind}/{yyyy}/{mm}/{uuid}.{ext}
   kind           text not null,                         -- vehicle_photo, document, invoice_pdf, invoice_xml, certificate_pdf, report_pdf, signature, avatar, logo, ticket_attachment, quote_pdf, export
   content_type   text not null,
@@ -640,7 +640,7 @@ create table legal_acceptances (
 
 -- >>> migrations/0003_vehicles_orders.sql
 -- =====================================================================
--- Madar · 0003 vehicles, provider customers, pricing, approvals,
+-- CARAJ · 0003 vehicles, provider customers, pricing, approvals,
 -- orders shell, transport, fleet, storage.
 -- Screens: ClientVehicles, ClientVehicleNew, AppGarage, AppCarFile,
 -- ProviderCustomers, ProviderPricing, StoragePackages, ClientRequest,
@@ -1192,7 +1192,7 @@ select app.attach_touch('storage_renewals');
 
 -- >>> migrations/0004_assessment_auctions_ownership.sql
 -- =====================================================================
--- Madar · 0004 assessment, auctions, ownership transfer
+-- CARAJ · 0004 assessment, auctions, ownership transfer
 -- Screens: AssessmentPortal, AuctionActivation, AuctionRequests,
 -- AuctionLots, AuctionLot, AuctionEvents, AuctionLive, AuctionBidders,
 -- AuctionPricing, AuctionSales, Auctions, AdminAuctions, ClientAuctions,
@@ -1311,7 +1311,7 @@ create table listings (
   start_minor        bigint not null,
   reserve_minor      bigint,                                   -- secret: never returned to bidders
   increment_minor    bigint not null default 50000,
-  location_kind      text not null check (location_kind in ('yard','madar_warehouse')),
+  location_kind      text not null check (location_kind in ('yard','caraj_warehouse')),
   location_id        uuid not null references locations(id),
   bay_id             uuid references bays(id),
   viewing_hours      text,
@@ -1451,7 +1451,7 @@ create table ownership_documents (
 
 -- >>> migrations/0005_money_claims.sql
 -- =====================================================================
--- Madar · 0005 money (ledger, payments, wallet, credit, invoices,
+-- CARAJ · 0005 money (ledger, payments, wallet, credit, invoices,
 -- settlements) and claims
 -- Screens: AppCheckout, AppWallet, AppPaymentMethods, ClientAccount,
 -- ClientInvoices, TaxInvoice, AccountStatement, ProviderFinance,
@@ -1622,7 +1622,7 @@ create table invoices (
   id                uuid primary key default gen_random_uuid(),
   code              text not null unique default app.next_code('IN'),
   kind              invoice_kind not null,
-  issuer_tenant_id  uuid references tenants(id),     -- null = Madar (platform) is the issuer
+  issuer_tenant_id  uuid references tenants(id),     -- null = CARAJ (platform) is the issuer
   buyer_tenant_id   uuid references tenants(id),
   buyer_user_id     uuid references users(id),
   buyer_customer_id uuid references provider_customers(id),
@@ -1802,7 +1802,7 @@ create trigger trg_claim_appeal_reviewer before insert on claim_decisions for ea
 
 -- >>> migrations/0006_support_notifications_gateway_audit.sql
 -- =====================================================================
--- Madar · 0006 support, sales leads, notifications, gateway, outbox, audit
+-- CARAJ · 0006 support, sales leads, notifications, gateway, outbox, audit
 -- Screens: SupportCenter, AppSupport, AdminSupport, MarketingPricing,
 -- MarketingHelp, NotificationsCenter, AppNotifications, AdminPolicies,
 -- EmailTemplates, AdminIntegrations, AdminAuditLog.
@@ -2058,7 +2058,7 @@ create or replace function app.audit_chain() returns trigger
 language plpgsql security definer set search_path = public, app as $$
 declare p text;
 begin
-  perform pg_advisory_xact_lock(hashtext('madar.audit_chain'));
+  perform pg_advisory_xact_lock(hashtext('caraj.audit_chain'));
   select hash into p from audit_events order by seq desc limit 1;
   new.prev_hash := coalesce(p, repeat('0', 64));
   new.hash := encode(digest(
@@ -2091,12 +2091,12 @@ end $$;
 
 -- >>> migrations/0007_rls_grants.sql
 -- =====================================================================
--- Madar · 0007 row-level security, public views, grants
+-- CARAJ · 0007 row-level security, public views, grants
 --
 -- Model (01-architecture.md → Multi-tenancy):
---   * The API connects as madar_app and sets app.tenant_id / app.user_id
---     per request (SET LOCAL). RLS is enforced for madar_app.
---   * madar_admin (platform endpoints) and madar_worker (jobs) bypass RLS.
+--   * The API connects as caraj_app and sets app.tenant_id / app.user_id
+--     per request (SET LOCAL). RLS is enforced for caraj_app.
+--   * caraj_admin (platform endpoints) and caraj_worker (jobs) bypass RLS.
 --   * Policy families:
 --       T  tenant-owned           tenant_id = app.current_tenant()
 --       P  multi-party orders     client tenant OR provider tenant OR customer user
@@ -2112,14 +2112,14 @@ create or replace function app.rls_tenant(p_table regclass, p_col text default '
 language plpgsql as $$
 begin
   execute format('alter table %s enable row level security', p_table);
-  execute format('create policy p_tenant on %s to madar_app using (%I = app.current_tenant()) with check (%I = app.current_tenant())', p_table, p_col, p_col);
+  execute format('create policy p_tenant on %s to caraj_app using (%I = app.current_tenant()) with check (%I = app.current_tenant())', p_table, p_col, p_col);
 end $$;
 
 create or replace function app.rls_child(p_table regclass, p_parent text, p_fk text, p_parent_pk text default 'id') returns void
 language plpgsql as $$
 begin
   execute format('alter table %s enable row level security', p_table);
-  execute format('create policy p_parent on %s to madar_app using (exists (select 1 from %I x where x.%I = %s.%I)) with check (exists (select 1 from %I x where x.%I = %s.%I))',
+  execute format('create policy p_parent on %s to caraj_app using (exists (select 1 from %I x where x.%I = %s.%I)) with check (exists (select 1 from %I x where x.%I = %s.%I))',
                  p_table, p_parent, p_parent_pk, p_table, p_fk, p_parent, p_parent_pk, p_table, p_fk);
 end $$;
 
@@ -2127,7 +2127,7 @@ create or replace function app.rls_reference(p_table regclass) returns void
 language plpgsql as $$
 begin
   execute format('alter table %s enable row level security', p_table);
-  execute format('create policy p_read on %s for select to madar_app using (true)', p_table);
+  execute format('create policy p_read on %s for select to caraj_app using (true)', p_table);
 end $$;
 
 -- ---------- R: reference data ----------
@@ -2149,70 +2149,70 @@ select app.rls_tenant('statements');
 select app.rls_tenant('settlements', 'provider_tenant_id');
 
 -- Customers may read the active ownership fee templates of providers they order from
-create policy p_public_read on ownership_doc_templates for select to madar_app using (active);
+create policy p_public_read on ownership_doc_templates for select to caraj_app using (active);
 -- Storage packages are browsable by everyone ordering storage
-create policy p_public_read on storage_packages for select to madar_app using (active);
+create policy p_public_read on storage_packages for select to caraj_app using (active);
 -- Sellers see their own lots
-create policy p_seller on listings for select to madar_app
+create policy p_seller on listings for select to caraj_app
   using (seller_user_id = app.current_user_id() or seller_tenant_id = app.current_tenant());
 
 -- ---------- tenants & users ----------
 alter table tenants enable row level security;
-create policy p_self on tenants for select to madar_app using (
+create policy p_self on tenants for select to caraj_app using (
   id = app.current_tenant()
   or exists (select 1 from memberships m where m.tenant_id = tenants.id and m.user_id = app.current_user_id())
   or (type = 'provider' and status = 'active')                -- provider directory is public (name, city)
 );
-create policy p_update on tenants for update to madar_app using (id = app.current_tenant()) with check (id = app.current_tenant());
+create policy p_update on tenants for update to caraj_app using (id = app.current_tenant()) with check (id = app.current_tenant());
 
 alter table memberships enable row level security;
-create policy p_tenant on memberships to madar_app using (tenant_id = app.current_tenant()) with check (tenant_id = app.current_tenant());
-create policy p_own on memberships for select to madar_app using (user_id = app.current_user_id());
+create policy p_tenant on memberships to caraj_app using (tenant_id = app.current_tenant()) with check (tenant_id = app.current_tenant());
+create policy p_own on memberships for select to caraj_app using (user_id = app.current_user_id());
 
 alter table users enable row level security;
-create policy p_self on users to madar_app using (id = app.current_user_id()) with check (id = app.current_user_id());
-create policy p_colleagues on users for select to madar_app using (
+create policy p_self on users to caraj_app using (id = app.current_user_id()) with check (id = app.current_user_id());
+create policy p_colleagues on users for select to caraj_app using (
   exists (select 1 from memberships m where m.user_id = users.id and m.tenant_id = app.current_tenant())
 );
 
-alter table platform_staff enable row level security;   -- admin only (no madar_app policy)
+alter table platform_staff enable row level security;   -- admin only (no caraj_app policy)
 alter table roles enable row level security;
-create policy p_read on roles for select to madar_app using (tenant_id is null or tenant_id = app.current_tenant());
-create policy p_write on roles for all to madar_app using (tenant_id = app.current_tenant()) with check (tenant_id = app.current_tenant());
+create policy p_read on roles for select to caraj_app using (tenant_id is null or tenant_id = app.current_tenant());
+create policy p_write on roles for all to caraj_app using (tenant_id = app.current_tenant()) with check (tenant_id = app.current_tenant());
 select app.rls_child('role_permissions', 'roles', 'role_id');
 
 alter table driver_profiles enable row level security;
-create policy p_tenant on driver_profiles to madar_app using (tenant_id = app.current_tenant()) with check (tenant_id = app.current_tenant());
-create policy p_self on driver_profiles for select to madar_app using (user_id = app.current_user_id());
+create policy p_tenant on driver_profiles to caraj_app using (tenant_id = app.current_tenant()) with check (tenant_id = app.current_tenant());
+create policy p_self on driver_profiles for select to caraj_app using (user_id = app.current_user_id());
 
 -- ---------- U: user-owned ----------
 alter table devices enable row level security;
-create policy p_own on devices to madar_app using (user_id = app.current_user_id()) with check (user_id = app.current_user_id());
+create policy p_own on devices to caraj_app using (user_id = app.current_user_id()) with check (user_id = app.current_user_id());
 alter table sessions enable row level security;
-create policy p_own on sessions to madar_app using (user_id = app.current_user_id()) with check (user_id = app.current_user_id());
+create policy p_own on sessions to caraj_app using (user_id = app.current_user_id()) with check (user_id = app.current_user_id());
 alter table addresses enable row level security;
-create policy p_own on addresses to madar_app using (user_id = app.current_user_id()) with check (user_id = app.current_user_id());
+create policy p_own on addresses to caraj_app using (user_id = app.current_user_id()) with check (user_id = app.current_user_id());
 alter table notification_prefs enable row level security;
-create policy p_own on notification_prefs to madar_app using (user_id = app.current_user_id()) with check (user_id = app.current_user_id());
+create policy p_own on notification_prefs to caraj_app using (user_id = app.current_user_id()) with check (user_id = app.current_user_id());
 alter table notifications enable row level security;
-create policy p_own on notifications to madar_app using (user_id = app.current_user_id()) with check (user_id = app.current_user_id());
+create policy p_own on notifications to caraj_app using (user_id = app.current_user_id()) with check (user_id = app.current_user_id());
 
 alter table payment_methods enable row level security;
-create policy p_own on payment_methods to madar_app
+create policy p_own on payment_methods to caraj_app
   using (user_id = app.current_user_id() or tenant_id = app.current_tenant())
   with check (user_id = app.current_user_id() or tenant_id = app.current_tenant());
 
 alter table legal_acceptances enable row level security;
-create policy p_own on legal_acceptances to madar_app
+create policy p_own on legal_acceptances to caraj_app
   using (user_id = app.current_user_id() or tenant_id = app.current_tenant())
   with check (user_id = app.current_user_id() or tenant_id = app.current_tenant());
 
 -- ---------- files (R2 object metadata) ----------
 alter table files enable row level security;
-create policy p_owner on files to madar_app
+create policy p_owner on files to caraj_app
   using (tenant_id = app.current_tenant() or owner_user_id = app.current_user_id())
   with check (tenant_id = app.current_tenant() or owner_user_id = app.current_user_id());
-create policy p_via_parent on files for select to madar_app using (
+create policy p_via_parent on files for select to caraj_app using (
      exists (select 1 from photos p where p.file_id = files.id)
   or exists (select 1 from invoices i where i.pdf_file_id = files.id or i.xml_file_id = files.id)
   or exists (select 1 from handover_certificates h where h.pdf_file_id = files.id)
@@ -2222,20 +2222,20 @@ create policy p_via_parent on files for select to madar_app using (
 
 -- ---------- vehicles ----------
 alter table vehicles enable row level security;
-create policy p_owner on vehicles to madar_app
+create policy p_owner on vehicles to caraj_app
   using (owner_tenant_id = app.current_tenant() or owner_user_id = app.current_user_id()
          or exists (select 1 from provider_customers c where c.id = vehicles.owner_customer_id))
   with check (owner_tenant_id = app.current_tenant() or owner_user_id = app.current_user_id()
          or exists (select 1 from provider_customers c where c.id = vehicles.owner_customer_id));
 -- A provider handling an order for the vehicle can read it
-create policy p_handler on vehicles for select to madar_app
+create policy p_handler on vehicles for select to caraj_app
   using (exists (select 1 from orders o where o.vehicle_id = vehicles.id));
 -- Vehicles in published auctions are readable by bidders (through listings_public)
 select app.rls_child('vehicle_events', 'vehicles', 'vehicle_id');
 
 -- ---------- P: orders (multi-party) ----------
 alter table orders enable row level security;
-create policy p_party on orders to madar_app
+create policy p_party on orders to caraj_app
   using (client_tenant_id = app.current_tenant()
       or provider_tenant_id = app.current_tenant()
       or customer_user_id = app.current_user_id()
@@ -2253,21 +2253,21 @@ select app.rls_child(t, 'orders', 'order_id') from unnest(array[
 select app.rls_child('ownership_documents', 'ownership_transfers', 'order_id', 'order_id');
 
 alter table order_offers enable row level security;
-create policy p_party on order_offers to madar_app
+create policy p_party on order_offers to caraj_app
   using (provider_tenant_id = app.current_tenant() or exists (select 1 from orders o where o.id = order_offers.order_id))
   with check (provider_tenant_id = app.current_tenant() or exists (select 1 from orders o where o.id = order_offers.order_id));
 
 alter table quotes enable row level security;
-create policy p_party on quotes to madar_app
+create policy p_party on quotes to caraj_app
   using (requested_by = app.current_user_id() or client_tenant_id = app.current_tenant() or provider_tenant_id = app.current_tenant())
   with check (requested_by = app.current_user_id() or client_tenant_id = app.current_tenant());
 
 alter table photos enable row level security;
-create policy p_vehicle on photos to madar_app
+create policy p_vehicle on photos to caraj_app
   using (exists (select 1 from vehicles v where v.id = photos.vehicle_id))
   with check (exists (select 1 from vehicles v where v.id = photos.vehicle_id));
 alter table damage_marks enable row level security;
-create policy p_vehicle on damage_marks to madar_app
+create policy p_vehicle on damage_marks to caraj_app
   using (exists (select 1 from vehicles v where v.id = damage_marks.vehicle_id))
   with check (exists (select 1 from vehicles v where v.id = damage_marks.vehicle_id));
 
@@ -2277,7 +2277,7 @@ select app.rls_child('application_documents', 'provider_applications', 'applicat
 
 -- ---------- assessment ----------
 alter table assessment_jobs enable row level security;
-create policy p_party on assessment_jobs to madar_app
+create policy p_party on assessment_jobs to caraj_app
   using (centre_tenant_id = app.current_tenant() or requested_by_tenant_id = app.current_tenant()
          or exists (select 1 from orders o where o.id = assessment_jobs.trip_order_id))
   with check (centre_tenant_id = app.current_tenant() or exists (select 1 from orders o where o.id = assessment_jobs.trip_order_id));
@@ -2285,32 +2285,32 @@ select app.rls_child('assessment_lines', 'assessment_jobs', 'job_id');
 
 -- ---------- auctions ----------
 alter table listing_requests enable row level security;
-create policy p_party on listing_requests to madar_app
+create policy p_party on listing_requests to caraj_app
   using (provider_tenant_id = app.current_tenant() or seller_user_id = app.current_user_id() or seller_tenant_id = app.current_tenant())
   with check (provider_tenant_id = app.current_tenant() or seller_user_id = app.current_user_id() or seller_tenant_id = app.current_tenant());
 
 alter table bidder_profiles enable row level security;
-create policy p_own on bidder_profiles to madar_app
+create policy p_own on bidder_profiles to caraj_app
   using (user_id = app.current_user_id() or bidder_tenant_id = app.current_tenant())
   with check (user_id = app.current_user_id() or bidder_tenant_id = app.current_tenant());
-create policy p_house on bidder_profiles for select to madar_app using (
+create policy p_house on bidder_profiles for select to caraj_app using (
   exists (select 1 from deposits d where d.bidder_id = bidder_profiles.id and d.auction_tenant_id = app.current_tenant()));
 
 alter table deposits enable row level security;
-create policy p_party on deposits to madar_app
+create policy p_party on deposits to caraj_app
   using (auction_tenant_id = app.current_tenant() or exists (select 1 from bidder_profiles b where b.id = deposits.bidder_id and (b.user_id = app.current_user_id() or b.bidder_tenant_id = app.current_tenant())))
   with check (exists (select 1 from bidder_profiles b where b.id = deposits.bidder_id and (b.user_id = app.current_user_id() or b.bidder_tenant_id = app.current_tenant())));
 
 alter table bids enable row level security;
-create policy p_house on bids for select to madar_app using (exists (select 1 from listings l where l.id = bids.listing_id and l.tenant_id = app.current_tenant()));
-create policy p_own on bids to madar_app
+create policy p_house on bids for select to caraj_app using (exists (select 1 from listings l where l.id = bids.listing_id and l.tenant_id = app.current_tenant()));
+create policy p_own on bids to caraj_app
   using (exists (select 1 from bidder_profiles b where b.id = bids.bidder_id and (b.user_id = app.current_user_id() or b.bidder_tenant_id = app.current_tenant())))
   with check (exists (select 1 from bidder_profiles b where b.id = bids.bidder_id and (b.user_id = app.current_user_id() or b.bidder_tenant_id = app.current_tenant())));
 select app.rls_child('bid_retractions', 'bids', 'bid_id');
 select app.rls_child('bid_flags', 'listings', 'listing_id');
 
 alter table sales enable row level security;
-create policy p_party on sales to madar_app
+create policy p_party on sales to caraj_app
   using (exists (select 1 from listings l where l.id = sales.listing_id)
       or exists (select 1 from bidder_profiles b where b.id = sales.winner_bidder_id and (b.user_id = app.current_user_id() or b.bidder_tenant_id = app.current_tenant())))
   with check (exists (select 1 from listings l where l.id = sales.listing_id and l.tenant_id = app.current_tenant()));
@@ -2329,62 +2329,62 @@ create view listings_public as
 
 -- ---------- money ----------
 alter table ledger_accounts enable row level security;
-create policy p_own on ledger_accounts for select to madar_app
+create policy p_own on ledger_accounts for select to caraj_app
   using ((owner_type = 'tenant' and tenant_id = app.current_tenant()) or (owner_type = 'user' and user_id = app.current_user_id()));
 alter table ledger_entries enable row level security;
-create policy p_own on ledger_entries for select to madar_app using (exists (select 1 from ledger_accounts a where a.id = ledger_entries.account_id));
+create policy p_own on ledger_entries for select to caraj_app using (exists (select 1 from ledger_accounts a where a.id = ledger_entries.account_id));
 alter table ledger_transactions enable row level security;
-create policy p_own on ledger_transactions for select to madar_app using (exists (select 1 from ledger_entries e where e.transaction_id = ledger_transactions.id));
--- Ledger writes happen only in the payments module through madar_worker or a SECURITY DEFINER posting function.
+create policy p_own on ledger_transactions for select to caraj_app using (exists (select 1 from ledger_entries e where e.transaction_id = ledger_transactions.id));
+-- Ledger writes happen only in the payments module through caraj_worker or a SECURITY DEFINER posting function.
 
 alter table payments enable row level security;
-create policy p_party on payments to madar_app
+create policy p_party on payments to caraj_app
   using (payer_user_id = app.current_user_id() or payer_tenant_id = app.current_tenant() or exists (select 1 from orders o where o.id = payments.order_id))
   with check (payer_user_id = app.current_user_id() or payer_tenant_id = app.current_tenant());
 alter table refunds enable row level security;
-create policy p_party on refunds for select to madar_app
+create policy p_party on refunds for select to caraj_app
   using (user_id = app.current_user_id() or exists (select 1 from orders o where o.id = refunds.order_id));
 
 alter table invoices enable row level security;
-create policy p_party on invoices for select to madar_app
+create policy p_party on invoices for select to caraj_app
   using (issuer_tenant_id = app.current_tenant() or buyer_tenant_id = app.current_tenant() or buyer_user_id = app.current_user_id());
 select app.rls_child('invoice_lines', 'invoices', 'invoice_id');
 select app.rls_child('settlement_lines', 'settlements', 'settlement_id');
 
 -- ---------- claims ----------
 alter table claims enable row level security;
-create policy p_party on claims to madar_app
+create policy p_party on claims to caraj_app
   using (claimant_user_id = app.current_user_id() or claimant_tenant_id = app.current_tenant() or provider_tenant_id = app.current_tenant())
   with check (claimant_user_id = app.current_user_id() or claimant_tenant_id = app.current_tenant() or provider_tenant_id = app.current_tenant());
 select app.rls_child('claim_evidence', 'claims', 'claim_id');
 alter table claim_decisions enable row level security;
-create policy p_read on claim_decisions for select to madar_app using (exists (select 1 from claims c where c.id = claim_decisions.claim_id));
-create policy p_customer_action on claim_decisions for update to madar_app
+create policy p_read on claim_decisions for select to caraj_app using (exists (select 1 from claims c where c.id = claim_decisions.claim_id));
+create policy p_customer_action on claim_decisions for update to caraj_app
   using (exists (select 1 from claims c where c.id = claim_decisions.claim_id and (c.claimant_user_id = app.current_user_id() or c.claimant_tenant_id = app.current_tenant())));
 
 -- ---------- support ----------
 alter table tickets enable row level security;
-create policy p_party on tickets to madar_app
+create policy p_party on tickets to caraj_app
   using (tenant_id = app.current_tenant() or requester_user_id = app.current_user_id())
   with check (tenant_id = app.current_tenant() or requester_user_id = app.current_user_id());
 alter table ticket_messages enable row level security;
-create policy p_visible on ticket_messages for select to madar_app
+create policy p_visible on ticket_messages for select to caraj_app
   using (not internal and exists (select 1 from tickets t where t.id = ticket_messages.ticket_id));
-create policy p_write on ticket_messages for insert to madar_app
+create policy p_write on ticket_messages for insert to caraj_app
   with check (not internal and exists (select 1 from tickets t where t.id = ticket_messages.ticket_id));
 alter table impersonation_sessions enable row level security;
-create policy p_subject on impersonation_sessions for select to madar_app
+create policy p_subject on impersonation_sessions for select to caraj_app
   using (tenant_id = app.current_tenant() or target_user_id = app.current_user_id());
 
--- Admin/worker-only tables: RLS on, no madar_app policy → invisible to the API's tenant role
+-- Admin/worker-only tables: RLS on, no caraj_app policy → invisible to the API's tenant role
 alter table quote_requests enable row level security;
 alter table gateway_connectors enable row level security;
 alter table gateway_route_policies enable row level security;
 alter table gateway_webhooks enable row level security;
 
--- Audit: the API may append (insert) but never read; admins read through madar_admin
+-- Audit: the API may append (insert) but never read; admins read through caraj_admin
 alter table audit_events enable row level security;
-create policy p_append on audit_events for insert to madar_app with check (true);
+create policy p_append on audit_events for insert to caraj_app with check (true);
 
 -- ---------- S: system tables (API-trusted, no tenant data exposure) ----------
 -- otp_challenges, password_resets, idempotency_keys, outbox_events, gateway_call_logs,
@@ -2393,19 +2393,19 @@ create policy p_append on audit_events for insert to madar_app with check (true)
 -- =====================================================================
 -- Grants
 -- =====================================================================
-grant usage on schema public to madar_app, madar_worker, madar_admin;
-grant select, insert, update, delete on all tables in schema public to madar_app, madar_worker, madar_admin;
-grant usage, select on all sequences in schema public to madar_app, madar_worker, madar_admin;
-grant select on app.issued_codes to madar_admin, madar_worker;
-grant execute on all functions in schema app to madar_app, madar_worker, madar_admin;
+grant usage on schema public to caraj_app, caraj_worker, caraj_admin;
+grant select, insert, update, delete on all tables in schema public to caraj_app, caraj_worker, caraj_admin;
+grant usage, select on all sequences in schema public to caraj_app, caraj_worker, caraj_admin;
+grant select on app.issued_codes to caraj_admin, caraj_worker;
+grant execute on all functions in schema app to caraj_app, caraj_worker, caraj_admin;
 
 -- Append-only and admin-only tables: tighten the API role
-revoke update, delete on audit_events, vehicle_events, ledger_entries, ledger_transactions, order_status_history, bids from madar_app;
-revoke select on audit_events from madar_app;
-revoke insert, update, delete on ledger_entries, ledger_transactions from madar_app;
-revoke all on quote_requests, gateway_connectors, gateway_route_policies, gateway_webhooks, platform_staff from madar_app;
+revoke update, delete on audit_events, vehicle_events, ledger_entries, ledger_transactions, order_status_history, bids from caraj_app;
+revoke select on audit_events from caraj_app;
+revoke insert, update, delete on ledger_entries, ledger_transactions from caraj_app;
+revoke all on quote_requests, gateway_connectors, gateway_route_policies, gateway_webhooks, platform_staff from caraj_app;
 revoke insert, update, delete on cities, brands, models, trims, plans, features, plan_features, addons, addon_features,
-  permissions, platform_fees, platform_settings, legal_documents, notification_templates, auction_platform_rules, locations from madar_app;
+  permissions, platform_fees, platform_settings, legal_documents, notification_templates, auction_platform_rules, locations from caraj_app;
 -- Reserve price: the API reads it only for the owning auction house (RLS) — never through listings_public.
 
-alter default privileges in schema public grant select, insert, update, delete on tables to madar_app, madar_worker, madar_admin;
+alter default privileges in schema public grant select, insert, update, delete on tables to caraj_app, caraj_worker, caraj_admin;

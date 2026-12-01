@@ -1,5 +1,5 @@
 -- =====================================================================
--- Madar · 0002 identity, tenancy, catalog, files, entitlements, onboarding
+-- CARAJ · 0002 identity, tenancy, catalog, files, entitlements, onboarding
 -- Screens: Login, AppSignup, AuthRecovery, Register, RegisterStatus,
 -- AdminTenants, AdminProviderReview, Team, AccountSettings, AdminCatalog,
 -- AdminLocations, AdminEntitlements, ProviderServices, AuctionActivation.
@@ -17,7 +17,7 @@ create table cities (
   created_at  timestamptz not null default now()
 );
 
--- ---------------- Platform identity (Madar as invoice issuer) ---------
+-- ---------------- Platform identity (CARAJ as invoice issuer) ---------
 create table platform_settings (
   key         text primary key,                 -- legal_name, vat_number, cr_number, address, support_phone, support_email, vat_rate_bp, sla_first_response_min
   value       text not null,
@@ -228,7 +228,7 @@ create table files (
   id             uuid primary key default gen_random_uuid(),
   tenant_id      uuid references tenants(id),           -- owning tenant, or null for individuals/platform
   owner_user_id  uuid references users(id),
-  bucket         text not null check (bucket in ('madar-private','madar-public','madar-documents')),
+  bucket         text not null check (bucket in ('caraj-private','caraj-public','caraj-documents')),
   object_key     text not null,                         -- {env}/{tenant|user|platform}/{kind}/{yyyy}/{mm}/{uuid}.{ext}
   kind           text not null,                         -- vehicle_photo, document, invoice_pdf, invoice_xml, certificate_pdf, report_pdf, signature, avatar, logo, ticket_attachment, quote_pdf, export
   content_type   text not null,

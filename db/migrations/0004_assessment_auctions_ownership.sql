@@ -1,5 +1,5 @@
 -- =====================================================================
--- Madar · 0004 assessment, auctions, ownership transfer
+-- CARAJ · 0004 assessment, auctions, ownership transfer
 -- Screens: AssessmentPortal, AuctionActivation, AuctionRequests,
 -- AuctionLots, AuctionLot, AuctionEvents, AuctionLive, AuctionBidders,
 -- AuctionPricing, AuctionSales, Auctions, AdminAuctions, ClientAuctions,
@@ -118,7 +118,7 @@ create table listings (
   start_minor        bigint not null,
   reserve_minor      bigint,                                   -- secret: never returned to bidders
   increment_minor    bigint not null default 50000,
-  location_kind      text not null check (location_kind in ('yard','madar_warehouse')),
+  location_kind      text not null check (location_kind in ('yard','caraj_warehouse')),
   location_id        uuid not null references locations(id),
   bay_id             uuid references bays(id),
   viewing_hours      text,

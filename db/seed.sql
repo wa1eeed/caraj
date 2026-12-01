@@ -1,5 +1,5 @@
 -- =====================================================================
--- Madar · canonical demo seed (docs/15-demo-data.md)
+-- CARAJ · canonical demo seed (docs/15-demo-data.md)
 -- Run as the owner role after all migrations:  psql -f db/seed.sql
 -- Values match the design files 1:1. Where a screen shows more rows than
 -- seeded here (long tables, KPIs), take the remaining rows from that
@@ -23,8 +23,8 @@ create function pg_temp.role(tc text, k text) returns uuid language sql as $$
 
 -- ---------------- Platform ----------------------------------------------
 insert into platform_settings (key, value) values
-  ('legal_name', 'شركة مدار لتقنية المعلومات'), ('vat_number', '311234567800003'), ('cr_number', '1010998877'),
-  ('address', 'الرياض، حي الملقا، طريق الملك فهد'), ('support_phone', '920000000'), ('support_email', 'help@madar.sa'),
+  ('legal_name', 'شركة كراج لتقنية المعلومات'), ('vat_number', '311234567800003'), ('cr_number', '1010998877'),
+  ('address', 'الرياض، حي الملقا، طريق الملك فهد'), ('support_phone', '920000000'), ('support_email', 'help@caraj.sa'),
   ('vat_rate_bp', '1500'), ('sla_first_response_min', '120'), ('support_hours', 'أحد–خميس 8 ص – 10 م');
 
 insert into cities (name_ar, name_en, region_ar, lat, lng) values
@@ -128,7 +128,7 @@ select 'tenant', t.id, r.key, r.name_ar, true, r.mfa from tenants t
 
 -- ---------------- Users & memberships -----------------------------------
 insert into users (code, phone, phone_verified_at, email, name, nafath_verified_at, national_id_last4, is_platform_staff, mfa_required) values
- ('US26AA01','+966501110001','2026-01-05','waleed@madar.sa','وليد',null,null,true,true),
+ ('US26AA01','+966501110001','2026-01-05','waleed@caraj.sa','وليد',null,null,true,true),
  ('US26AA02','+966501110002','2026-03-02','noura@alofuq.sa','نورة السبيعي',null,null,false,false),
  ('US26AA03','+966501110003','2026-03-02','cfo@alofuq.sa','فيصل الدوسري',null,null,false,true),
  ('US26AC02','+966501110010','2026-02-20','khaled@safe-transport.sa','خالد المطيري',null,null,false,true),
@@ -141,8 +141,8 @@ insert into users (code, phone, phone_verified_at, email, name, nafath_verified_
  ('US26AF13','+966551200214','2026-04-02',null,'سلمان القحطاني',null,null,false,false),
  ('US26AF14','+966551200377','2026-05-11',null,'محمد الشهري',null,null,false,false),
  ('US26AF20','+966551200588','2026-04-09',null,'ياسر الحربي',null,null,false,false),
- ('US26AA04','+966501110004','2026-01-05','reem@madar.sa','ريم',null,null,true,false),
- ('US26AA05','+966501110005','2026-01-05','sara@madar.sa','سارة القحطاني',null,null,true,true);
+ ('US26AA04','+966501110004','2026-01-05','reem@caraj.sa','ريم',null,null,true,false),
+ ('US26AA05','+966501110005','2026-01-05','sara@caraj.sa','سارة القحطاني',null,null,true,true);
 
 insert into platform_staff (user_id, role_id) values
  (pg_temp.u('US26AA01'), pg_temp.role(null,'super_admin')), (pg_temp.u('US26AA04'), pg_temp.role(null,'support')),
@@ -305,8 +305,8 @@ insert into auction_events (tenant_id, title, format, visibility, starts_at, end
  (pg_temp.t('PV26AA12'),'مزاد ديسمبر','timed_staggered','both','2026-12-20 18:00','2026-12-27 22:00','scheduled');
 
 insert into listings (code, tenant_id, event_id, lot_no, vehicle_id, source, seller_tenant_id, start_minor, reserve_minor, increment_minor, location_kind, location_id, bay_id, closes_at, current_bid_minor, bid_count, status, inspection) values
- ('AU26AB14', pg_temp.t('PV26AA12'), (select id from auction_events where title like '%نوفمبر'), 14, pg_temp.v('VH26AC20'), 'company_consignment', pg_temp.t('CO26AB02'), 6200000, 8800000, 50000, 'madar_warehouse', pg_temp.loc('مستودعات الشرقية · السلي'), (select id from bays where code='B-14'), '2026-11-29 21:05', 8700000, 42, 'live', '{"score":9.1}'),
- ('AU26AB15', pg_temp.t('PV26AA12'), (select id from auction_events where title like '%نوفمبر'), 15, pg_temp.v('VH26AC21'), 'company_consignment', pg_temp.t('CO26AB02'), 5500000, 7100000, 50000, 'madar_warehouse', pg_temp.loc('مستودعات الشرقية · السلي'), (select id from bays where code='C-04'), '2026-11-29 21:06', 7350000, 28, 'live', '{"score":8.7}'),
+ ('AU26AB14', pg_temp.t('PV26AA12'), (select id from auction_events where title like '%نوفمبر'), 14, pg_temp.v('VH26AC20'), 'company_consignment', pg_temp.t('CO26AB02'), 6200000, 8800000, 50000, 'caraj_warehouse', pg_temp.loc('مستودعات الشرقية · السلي'), (select id from bays where code='B-14'), '2026-11-29 21:05', 8700000, 42, 'live', '{"score":9.1}'),
+ ('AU26AB15', pg_temp.t('PV26AA12'), (select id from auction_events where title like '%نوفمبر'), 15, pg_temp.v('VH26AC21'), 'company_consignment', pg_temp.t('CO26AB02'), 5500000, 7100000, 50000, 'caraj_warehouse', pg_temp.loc('مستودعات الشرقية · السلي'), (select id from bays where code='C-04'), '2026-11-29 21:06', 7350000, 28, 'live', '{"score":8.7}'),
  ('AU26AB21', pg_temp.t('PV26AA12'), (select id from auction_events where title like '%نوفمبر'), 16, pg_temp.v('VH26AC30'), 'provider_stock', null, 12000000, 16500000, 100000, 'yard', pg_temp.loc('ساحة مزادات الخليج'), null, '2026-11-29 21:07', 15800000, 31, 'live', '{"score":8.4}'),
  ('AU26AB11', pg_temp.t('PV26AA12'), (select id from auction_events where title like '%نوفمبر'), 11, pg_temp.v('VH26AC24'), 'company_consignment', pg_temp.t('CO26AB02'), 9000000, 11800000, 100000, 'yard', pg_temp.loc('ساحة مزادات الخليج'), null, '2026-11-29 20:59', 11200000, 19, 'below_reserve', '{"score":7.9}'),
  ('AU26AA95', pg_temp.t('PV26AA12'), (select id from auction_events where title like '%أكتوبر'), 7, pg_temp.v('VH26AC25'), 'company_consignment', pg_temp.t('CO26AB02'), 7000000, 9000000, 50000, 'yard', pg_temp.loc('ساحة مزادات الخليج'), null, '2026-10-27 20:30', 9200000, 24, 'sold', '{"score":9.4}');
@@ -438,7 +438,7 @@ insert into ticket_messages (ticket_id, author_user_id, author_label, body, inte
  ((select id from tickets where code='SP26AC62'), pg_temp.u('US26AA01'), 'وليد · الدعم', 'أتحقق الآن. سأفتح حسابكم بصلاحية عرض للتأكد.', false, '2026-11-28 10:44'),
  ((select id from tickets where code='SP26AC62'), pg_temp.u('US26AA01'), 'ملاحظة داخلية', 'الفاتورة مؤرخة 1 ديسمبر بتوقيت UTC — تظهر في كشف ديسمبر.', true, '2026-11-28 10:50'),
  ((select id from tickets where code='SP26AC71'), pg_temp.u('US26AB12'), 'عبدالله الغامدي', 'السائق تأخر عن الموعد ولا يرد.', false, '2026-11-29 15:52'),
- ((select id from tickets where code='SP26AC71'), pg_temp.u('US26AA04'), 'ريم · الدعم', 'أهلاً عبدالله، معك ريم من دعم مدار. تواصلت مع ناقلات الحجاز: السائق ياسر عند نقطة تفتيش، والوصول المتوقع 4:45 م.', false, '2026-11-29 15:54');
+ ((select id from tickets where code='SP26AC71'), pg_temp.u('US26AA04'), 'ريم · الدعم', 'أهلاً عبدالله، معك ريم من دعم كراج. تواصلت مع ناقلات الحجاز: السائق ياسر عند نقطة تفتيش، والوصول المتوقع 4:45 م.', false, '2026-11-29 15:54');
 
 insert into impersonation_sessions (ref, admin_user_id, tenant_id, ticket_id, reason, scope, started_at, expires_at, ended_at)
 values ('IMP-7731', pg_temp.u('US26AA01'), pg_temp.t('CO26AB02'), (select id from tickets where code='SP26AC62'), 'تذكرة SP26AC62 · لا تظهر فاتورة نوفمبر في الكشف', 'read', '2026-11-28 10:42', '2026-11-28 11:12', '2026-11-28 11:02');
@@ -463,10 +463,10 @@ insert into audit_events (at, actor_type, actor_user_id, actor_label, tenant_id,
 
 -- ---------------- Gateway connectors & route policies ------------------------------
 insert into gateway_connectors (key, name, capability, adapter, environment, status, config, secret_ref) values
- ('authentica','Authentica','otp,sms','authentica','sandbox','connected','{"sender_id":"Madar","base_url":"https://api.authentica.sa"}','AUTHENTICA_API_KEY'),
- ('resend','Resend','email','resend','sandbox','connected','{"from":"مدار <noreply@madar.sa>","reply_to":"help@madar.sa","domain":"madar.sa"}','RESEND_API_KEY'),
- ('r2','Cloudflare R2','files','r2_s3','sandbox','connected','{"buckets":["madar-private","madar-public","madar-documents"],"region":"auto","presign_put_ttl_s":600,"presign_get_ttl_s":300}','R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,R2_ACCOUNT_ID'),
- ('osm_tiles','OpenStreetMap tiles (vector, self-hosted PMTiles)','maps_tiles','pmtiles','sandbox','connected','{"style":"madar-light","pmtiles_key":"maps/saudi.pmtiles","attribution":"© OpenStreetMap contributors"}',null),
+ ('authentica','Authentica','otp,sms','authentica','sandbox','connected','{"sender_id":"CARAJ","base_url":"https://api.authentica.sa"}','AUTHENTICA_API_KEY'),
+ ('resend','Resend','email','resend','sandbox','connected','{"from":"كراج <noreply@caraj.sa>","reply_to":"help@caraj.sa","domain":"caraj.sa"}','RESEND_API_KEY'),
+ ('r2','Cloudflare R2','files','r2_s3','sandbox','connected','{"buckets":["caraj-private","caraj-public","caraj-documents"],"region":"auto","presign_put_ttl_s":600,"presign_get_ttl_s":300}','R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,R2_ACCOUNT_ID'),
+ ('osm_tiles','OpenStreetMap tiles (vector, self-hosted PMTiles)','maps_tiles','pmtiles','sandbox','connected','{"style":"caraj-light","pmtiles_key":"maps/saudi.pmtiles","attribution":"© OpenStreetMap contributors"}',null),
  ('nominatim','Nominatim (self-hosted, Saudi extract)','geocode','nominatim','sandbox','connected','{"base_url":"http://nominatim.internal:8080","countrycodes":"sa","accept_language":"ar"}',null),
  ('osrm','OSRM (self-hosted, Saudi extract, car profile)','route','osrm','sandbox','connected','{"base_url":"http://osrm.internal:5000"}',null),
  ('payment','Payment gateway (TBD)','payments','mock','mock','disconnected','{}','PAYMENT_API_KEY'),
@@ -493,7 +493,7 @@ insert into gateway_route_policies (route, connector_key, rate_limit, timeout_ms
 
 -- ---------------- Notification templates (excerpt; full list in 08-notifications.md) ---
 insert into notification_templates (event, channel, subject, body, email_component, mandatory) values
- ('auth.password_reset','email','تعيين كلمة مرور جديدة لحسابك في مدار','{reset_link}','PasswordReset',true),
+ ('auth.password_reset','email','تعيين كلمة مرور جديدة لحسابك في كراج','{reset_link}','PasswordReset',true),
  ('handover.otp','sms',null,'رمز استلام سيارتك {اللوحة} هو {الرمز}. لا تعطه للسائق إلا بعد معاينة السيارة.',null,true),
  ('order.placed','sms',null,'أهلاً {الاسم}، استلمنا طلبك {رقم_الطلب} لسيارتك {اللوحة}. تابعه من هنا: {الرابط}',null,false),
  ('order.placed','email','استلمنا طلبك {رقم_الطلب}','{}','OrderPlaced',false),

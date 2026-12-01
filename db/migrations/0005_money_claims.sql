@@ -1,5 +1,5 @@
 -- =====================================================================
--- Madar · 0005 money (ledger, payments, wallet, credit, invoices,
+-- CARAJ · 0005 money (ledger, payments, wallet, credit, invoices,
 -- settlements) and claims
 -- Screens: AppCheckout, AppWallet, AppPaymentMethods, ClientAccount,
 -- ClientInvoices, TaxInvoice, AccountStatement, ProviderFinance,
@@ -170,7 +170,7 @@ create table invoices (
   id                uuid primary key default gen_random_uuid(),
   code              text not null unique default app.next_code('IN'),
   kind              invoice_kind not null,
-  issuer_tenant_id  uuid references tenants(id),     -- null = Madar (platform) is the issuer
+  issuer_tenant_id  uuid references tenants(id),     -- null = CARAJ (platform) is the issuer
   buyer_tenant_id   uuid references tenants(id),
   buyer_user_id     uuid references users(id),
   buyer_customer_id uuid references provider_customers(id),

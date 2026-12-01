@@ -1,7 +1,7 @@
 """Regenerate db/TABLES.md and db/ERD.md from a live database. Usage: PGURI=postgres://… python3 db/tools/catalogue.py"""
 import subprocess, collections, re, os, glob
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
-URI = os.environ.get('PGURI', 'postgresql:///madar')  # libpq env vars supply host/user
+URI = os.environ.get('PGURI', 'postgresql:///caraj')  # libpq env vars supply host/user
 def q(sql):
     return subprocess.run(['psql', URI, '-tA', '-F', '\t', '-c', sql], capture_output=True, text=True, check=True).stdout.strip().split('\n')
 cols = q("""select c.table_name, c.column_name, case when c.data_type in ('USER-DEFINED','ARRAY') then c.udt_name else c.data_type end, c.is_nullable, coalesce(c.column_default,'')

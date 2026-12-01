@@ -1,5 +1,5 @@
 -- =====================================================================
--- Madar · 0006 support, sales leads, notifications, gateway, outbox, audit
+-- CARAJ · 0006 support, sales leads, notifications, gateway, outbox, audit
 -- Screens: SupportCenter, AppSupport, AdminSupport, MarketingPricing,
 -- MarketingHelp, NotificationsCenter, AppNotifications, AdminPolicies,
 -- EmailTemplates, AdminIntegrations, AdminAuditLog.
@@ -255,7 +255,7 @@ create or replace function app.audit_chain() returns trigger
 language plpgsql security definer set search_path = public, app as $$
 declare p text;
 begin
-  perform pg_advisory_xact_lock(hashtext('madar.audit_chain'));
+  perform pg_advisory_xact_lock(hashtext('caraj.audit_chain'));
   select hash into p from audit_events order by seq desc limit 1;
   new.prev_hash := coalesce(p, repeat('0', 64));
   new.hash := encode(digest(

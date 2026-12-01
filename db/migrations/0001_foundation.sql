@@ -1,5 +1,5 @@
 -- =====================================================================
--- Madar · 0001 foundation
+-- CARAJ · 0001 foundation
 -- Extensions, the `app` helper schema, database roles, request context,
 -- human IDs (PREFIX + YY + 2 letters + 2 digits), shared triggers, enums.
 -- Target: PostgreSQL 16. Money is always bigint halalas (*_minor).
@@ -13,22 +13,22 @@ create schema if not exists app;
 
 -- ---------------------------------------------------------------------
 -- Roles
---   madar_owner    : owns objects, runs migrations (never used by the API)
---   madar_app      : the API's normal role. RLS is ENFORCED.
---   madar_admin    : platform-admin endpoints only. BYPASSRLS. Every write
+--   caraj_owner    : owns objects, runs migrations (never used by the API)
+--   caraj_app      : the API's normal role. RLS is ENFORCED.
+--   caraj_admin    : platform-admin endpoints only. BYPASSRLS. Every write
 --                    through it must also write audit_events (enforced in API).
---   madar_worker   : background jobs (BullMQ: settlement, billing, outbox relay,
+--   caraj_worker   : background jobs (BullMQ: settlement, billing, outbox relay,
 --                    notifications, ZATCA). BYPASSRLS because jobs work across
 --                    tenants; job code never takes tenant ids from user input.
 -- ---------------------------------------------------------------------
 do $$
 begin
-  if not exists (select 1 from pg_roles where rolname = 'madar_app')    then create role madar_app    nologin; end if;
-  if not exists (select 1 from pg_roles where rolname = 'madar_worker') then create role madar_worker nologin bypassrls; end if;
-  if not exists (select 1 from pg_roles where rolname = 'madar_admin')  then create role madar_admin  nologin bypassrls; end if;
+  if not exists (select 1 from pg_roles where rolname = 'caraj_app')    then create role caraj_app    nologin; end if;
+  if not exists (select 1 from pg_roles where rolname = 'caraj_worker') then create role caraj_worker nologin bypassrls; end if;
+  if not exists (select 1 from pg_roles where rolname = 'caraj_admin')  then create role caraj_admin  nologin bypassrls; end if;
 end $$;
 
-grant usage on schema app to madar_app, madar_worker, madar_admin;
+grant usage on schema app to caraj_app, caraj_worker, caraj_admin;
 
 -- ---------------------------------------------------------------------
 -- Request context. The API sets these with SET LOCAL inside the request
