@@ -6,10 +6,12 @@ import { IdentityModule } from './identity/identity.module';
 import { TenancyModule } from './tenancy/tenancy.module';
 import { EntitlementsModule } from './entitlements/entitlements.module';
 import { OnboardingModule } from './onboarding/onboarding.module';
+import { CatalogModule } from './catalog/catalog.module';
+import { VehiclesModule } from './vehicles/vehicles.module';
 import { HealthController } from './health/health.controller';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, GatewayModule, IdentityModule, TenancyModule, EntitlementsModule, OnboardingModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, GatewayModule, IdentityModule, TenancyModule, EntitlementsModule, OnboardingModule, CatalogModule, VehiclesModule],
   controllers: [HealthController],
 })
 export class AppModule {}
