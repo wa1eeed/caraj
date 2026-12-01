@@ -62,6 +62,20 @@ export class AuthController {
     return r;
   }
 
+  @Post('signup/request')
+  signupRequest(@Body() body: { phone?: string }) {
+    if (!body.phone) throw new BadRequestException({ error: 'phone_required' });
+    return this.auth.signupRequest(body.phone);
+  }
+
+  @Post('signup/complete')
+  async signupComplete(@Body() body: { challengeId?: string; code?: string; name?: string; email?: string }, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    if (!body.challengeId || !body.code || !body.name) throw new BadRequestException({ error: 'challenge_code_name_required' });
+    const r = await this.auth.signupComplete(body.challengeId, body.code, body.name, body.email, clientIp(req), userAgent(req));
+    setSessionCookie(res, r.sessionToken);
+    return { user: r.user };
+  }
+
   @Post('password/forgot')
   forgot(@Body() body: { email?: string }, @Req() req: Request) {
     if (!body.email) throw new BadRequestException({ error: 'email_required' });
