@@ -49,8 +49,17 @@ export class OrdersService {
     });
   }
 
+  adminDetail(code: string): Promise<Row> {
+    return this.detailWith(code, 'admin');
+  }
+
   async detail(code: string): Promise<Row> {
-    return this.db.app(async (tx) => {
+    return this.detailWith(code, 'app');
+  }
+
+  private async detailWith(code: string, scope: 'app' | 'admin'): Promise<Row> {
+    const run = scope === 'admin' ? this.db.admin.bind(this.db) : this.db.app.bind(this.db);
+    return run(async (tx) => {
       const order = rows(await tx.execute(sql`${ORDER_SELECT} where o.code = ${code} limit 1`))[0];
       if (!order) throw new NotFoundException({ error: 'order_not_found' });
       const oid = String(order.id);

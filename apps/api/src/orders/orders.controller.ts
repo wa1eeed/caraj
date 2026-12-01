@@ -32,4 +32,9 @@ export class AdminOrdersController {
   list(@Query('service') service?: string) {
     return this.orders.adminList(service);
   }
+
+  @Get(':code')
+  detail(@Param('code') code: string) {
+    return this.orders.adminDetail(code);
+  }
 }
