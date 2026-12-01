@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق السائق — التسليم برمز التحقق</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.key{height:52px;border-radius:14px;border:0;background:#FFFFFF;font-family:'Readex Pro',sans-serif;font-size:22px;font-weight:600;cursor:pointer;color:#0E1B24}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="background:#0B1620;color:#FFFFFF;padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:10px"><a href="DriverTasks.dc.html" aria-label="رجوع" style="width:40px;height:40px;border-radius:12px;background:#1E3341;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><span style="font-size:13px;color:#8FA1AD">TR26AL93 · التسليم</span></div>
+<b class="t" style="font-size:21px;font-weight:600">مستودعات الشرقية · السلي</b>
+<span style="font-size:13.5px;color:#A9B6BF">المستلم: أحمد الزهراني · أُرسل له رمز على 05• ••• 7731</span>
+</div>
+
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
+<div style="flex:1;padding:16px 20px 0;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+<div style="display:flex;flex-direction:column;gap:8px;align-items:center"><b style="font-size:14.5px">اطلب الرمز من المستلم بعد معاينته للسيارة</b>
+<div style="display:flex;gap:10px;direction:ltr"><sc-for list="{{boxes}}" as="b" hint-placeholder-count="4"><span style="{{b.st}}">{{b.v}}</span></sc-for></div>
+<sc-if value="{{bad}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;color:#912018;font-weight:600">الرمز غير صحيح، حاول مرة أخرى</span></sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:ltr">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button class="key" onClick="{{k.press}}" aria-label="{{k.label}}" style="{{k.st}}">{{k.t}}</button></sc-for>
+</div>
+<div style="background:#FFFFFF;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:13px;font-weight:700">توقيع المستلم</span>
+<button onClick="{{sign}}" aria-label="منطقة التوقيع" style="height:86px;border-radius:12px;border:1.5px dashed #A7A399;background:#FAFAF8;cursor:pointer;font-family:inherit;color:#9AA5AD;font-size:13px;padding:0;display:flex;align-items:center;justify-content:center"><sc-if value="{{signed}}" hint-placeholder-val="{{false}}"><svg width="200" height="70" viewBox="0 0 200 70" aria-hidden="true"><path d="M10 50 C30 10 40 60 60 30 S90 20 100 45 S130 60 150 25 S180 30 190 40" fill="none" stroke="#0E1B24" stroke-width="2.4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{unsigned}}" hint-placeholder-val="{{true}}"><span>يوقّع المستلم هنا</span></sc-if></button>
+</div>
+</div>
+<div style="margin:10px 12px 16px"><button onClick="{{confirm}}" style="{{cSt}}">{{cTxt}}</button></div>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;padding:30px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<span style="width:88px;height:88px;border-radius:50%;background:#E3EFEA;display:flex;align-items:center;justify-content:center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0F5C4D" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>
+<b class="t" style="font-size:23px;font-weight:600">تم التسليم والتحقق</b>
+<span style="font-size:14.5px;color:#4A5761;line-height:1.8">صدر محضر التسليم وأُرسل للعميل والمستودع. تحرر مبلغ الطلب في تسوية الأحد.</span>
+<a href="HandoverCertificate.dc.html" style="width:100%;height:52px;border-radius:16px;background:#FFFFFF;border:1px solid #DAD7CE;color:#0E1B24;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">عرض محضر التسليم</a>
+<a href="DriverTasks.dc.html" style="margin-top:auto;width:100%;height:54px;border-radius:18px;background:#0B1620;color:#FFFFFF;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">المهمة التالية</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { code: '', signed: false, done: false, bad: false }; }
+  renderVals() {
+    const S = this.state;
+    const CORRECT = '4817';
+    const keys = ['1','2','3','4','5','6','7','8','9','مسح','0','⌫'];
+    const ok = S.code === CORRECT;
+    const press = k => {
+      if (k === 'مسح') return this.setState({ code: '', bad: false });
+      if (k === '⌫') return this.setState({ code: S.code.slice(0, -1), bad: false });
+      if (S.code.length >= 4) return;
+      const c = S.code + k;
+      this.setState({ code: c, bad: c.length === 4 && c !== CORRECT });
+    };
+    const ready = ok && S.signed;
+    return {
+      notDone: !S.done, done: S.done, bad: S.bad, signed: S.signed, unsigned: !S.signed,
+      boxes: [0,1,2,3].map(i => ({ v: S.code[i] || '', st: 'width:56px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:\'Readex Pro\',sans-serif;font-size:28px;font-weight:600;background:#FFFFFF;' + (ok ? 'border:2px solid #0F5C4D' : S.bad ? 'border:2px solid #D4502F' : i === S.code.length ? 'border:2px solid #0B1620' : 'border:1.5px solid #DAD7CE') })),
+      keys: keys.map(k => ({ t: k, label: k === '⌫' ? 'حذف رقم' : k === 'مسح' ? 'مسح الكل' : 'الرقم ' + k, press: () => press(k), st: k.length > 1 && k !== '⌫' ? 'font-size:14px;font-family:inherit' : '' })),
+      sign: () => this.setState({ signed: !S.signed }),
+      cTxt: ready ? 'تأكيد التسليم وإصدار المحضر' : !ok ? 'أدخل رمز المستلم (التجربة: 4817)' : 'بانتظار توقيع المستلم',
+      cSt: 'width:100%;height:56px;border-radius:18px;border:0;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;' + (ready ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#DAD7CE;color:#34424C'),
+      confirm: () => { if (ready) this.setState({ done: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

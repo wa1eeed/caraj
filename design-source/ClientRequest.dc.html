@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — طلب نقل جديد</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.nv{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;color:#34424C;text-decoration:none;font-size:15px;font-weight:500}
+.nv:hover{background:#F0EEE8}
+.seg{height:36px;padding:0 12px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1.5px;font-weight:600}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="new" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الطلبات" page="طلب نقل جديد" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">طلب نقل مركبة</h1><p style="margin:6px 0 0;color:#5A6670">حدّد نقطة الاستلام ثم أضف وجهة واحدة أو أكثر بالترتيب.</p></div>
+<div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:10px 14px"><span style="color:#5A6670;font-size:13px">رقم الطلب</span><span class="code" dir="ltr" style="font-size:18px">TR26AK48</span><span style="font-size:12px;color:#0B6B4F;background:#E3EFEA;border-radius:6px;padding:2px 8px">يُولَّد آلياً</span></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="color:#5A6670;font-size:13px">المركبة</span><span style="font-weight:700;font-size:18px">تويوتا كامري GLE 2024 · سيدان</span><span dir="ltr" style="color:#5A6670;font-size:13px;text-align:right">VIN 4T1B11HK5RU123456 · VH26AC19</span></div>
+<div style="display:flex;align-items:center;gap:14px"><dc-import name="Plate" letters="ABJ" digits="1234" format="standard" width="160" hint-size="160px,80px"></dc-import><button style="height:40px;padding:0 14px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">تغيير</button></div>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;overflow:hidden">
+<div style="height:220px;background:#E9EEEA;position:relative;overflow:hidden" role="img" aria-label="خريطة المسار">
+<svg width="100%" height="220" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L800 90 M0 160 L800 130 M180 0 L220 220 M520 0 L480 220 M0 20 Q400 120 800 30" stroke="#D3DBD5" stroke-width="10" fill="none"/><path d="M640 170 C560 150 520 80 420 90 S260 60 160 70" stroke="#0F5C4D" stroke-width="4" fill="none" stroke-dasharray="8 6"/></svg>
+<span style="position:absolute;right:18%;bottom:34px;width:18px;height:18px;border-radius:50%;background:#0F5C4D;border:3px solid #FFFFFF"></span>
+<span style="position:absolute;right:46%;top:76px;width:18px;height:18px;border-radius:50%;background:#F2B33D;border:3px solid #FFFFFF"></span>
+<span style="position:absolute;left:18%;top:56px;width:18px;height:18px;border-radius:50%;background:#0E1B24;border:3px solid #FFFFFF"></span>
+<span style="position:absolute;top:12px;left:12px;background:#FFFFFF;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600">{{legs}} مراحل · الرياض</span>
+</div>
+<div style="padding:20px;display:flex;flex-direction:column;gap:0">
+<div style="display:flex;flex-direction:column;gap:8px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #E6E4DE"><span style="font-size:13px;font-weight:700;color:#34424C">مسارات شائعة (اختصار فقط، وكل وجهة قابلة للتعديل)</span><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{tpls}}" as="p" hint-placeholder-count="4"><button onClick="{{p.pick}}" style="{{p.st}}">{{p.t}}</button></sc-for></div></div>
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="3">
+<div style="display:flex;gap:14px">
+<div style="display:flex;flex-direction:column;align-items:center;width:28px"><span style="{{s.dot}}">{{s.n}}</span><sc-if value="{{s.notLast}}" hint-placeholder-val="{{true}}"><span style="width:2px;flex:1;background:#CFCBC0;min-height:20px"></span></sc-if></div>
+<div style="flex:1;min-width:0;padding-bottom:18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-weight:700">{{s.role}}</span>
+<sc-if value="{{s.removable}}" hint-placeholder-val="{{false}}"><button onClick="{{s.remove}}" style="height:32px;padding:0 10px;border:0;background:transparent;color:#B42318;font-family:inherit;font-weight:600;cursor:pointer">حذف</button></sc-if></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{s.types}}" as="t" hint-placeholder-count="4"><button class="seg" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:10px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;min-height:46px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F5C4D" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span style="flex:1">{{s.value}}</span><span style="color:#5A6670;font-size:13px">{{s.hint}}</span></div>
+</div>
+</div>
+</sc-for>
+<button onClick="{{addStop}}" style="align-self:flex-start;height:44px;padding:0 16px;border-radius:10px;border:1px dashed #0F5C4D;background:#FFFFFF;color:#0F5C4D;font-family:inherit;font-weight:700;cursor:pointer">+ إضافة وجهة</button>
+</div>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">تاريخ الاستلام<input value="20 نوفمبر 2026" style="height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">الوقت المفضّل<select style="height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px"><option>8 – 12 صباحاً</option><option>12 – 4 مساءً</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">حالة المركبة<select style="height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px"><option>تعمل</option><option>لا تعمل (تحتاج سطحة)</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;grid-column:1/-1">ملاحظات للناقل<input placeholder="مثال: المفتاح لدى حارس المبنى" style="height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px"></label>
+</section>
+</div>
+
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:17px">عروض الناقلين لهذا المسار</h2>
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="3">
+<button onClick="{{o.pick}}" style="{{o.st}}">
+<span style="display:flex;flex-direction:column;gap:2px;text-align:right"><span style="font-weight:700">{{o.name}}</span><span style="font-size:13px;color:#5A6670">{{o.meta}}</span></span>
+<span class="code" style="font-size:18px">{{o.price}}</span>
+</button>
+</sc-for>
+<span style="font-size:12px;color:#5A6670">الأسعار من جداول تسعير المزوّدين للمدينة ونوع المركبة.</span>
+</section>
+<section style="background:#0E1B24;color:#FFFFFF;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between"><span style="color:#A9B6BF">سعر النقل ({{legs}} مراحل)</span><span>{{sub}}</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#A9B6BF">ضريبة القيمة المضافة 15%</span><span>{{vat}}</span></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #2A3B46;padding-top:12px;font-weight:700;font-size:18px"><span>الإجمالي</span><span style="color:#F2B33D">{{total}}</span></div>
+<a href="ClientOrders.dc.html" style="height:52px;border-radius:12px;background:#F2B33D;color:#0E1B24;font-weight:700;font-size:16px;text-decoration:none;display:flex;align-items:center;justify-content:center">تأكيد الطلب</a>
+</section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1350}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { stops: ['warehouse', 'assess', 'warehouse'], offer: 0 };
+  }
+  renderVals() {
+    const T = {
+      map: { t:'من الخريطة', v:'الرياض، حي السلي، شارع 15', h:'دبوس' },
+      warehouse: { t:'مستودع', v:'مستودعات الشرقية · الرياض، السلي', h:'B-12 متاح' },
+      assess: { t:'مركز تقدير أضرار', v:'مركز تقدير معتمد · الرياض، الملز', h:'يعمل حتى 4 م' },
+      workshop: { t:'ورشة صيانة', v:'ورشة الوكيل · الرياض، طريق خريص', h:'معتمدة' },
+      other: { t:'موقع آخر', v:'من دليل المواقع: معرض الأفق · العليا', h:'موقع معتمد' }
+    };
+    const keys = ['warehouse','assess','workshop','other','map'];
+    const TPL = [
+      { t:'مستودع ← تقدير ← مستودع', s:['warehouse','assess','warehouse'] },
+      { t:'مستودع ← ورشة ← تقدير ← مستودع', s:['warehouse','workshop','assess','warehouse'] },
+      { t:'موقع ← تقدير ← ورشة', s:['map','assess','workshop'] },
+      { t:'مستودع ← موقع آخر', s:['warehouse','other'] }
+    ];
+    const st = this.state.stops;
+    const legs = st.length - 1;
+    const set = (i, k) => { const s = st.slice(); s[i] = k; this.setState({ stops: s }); };
+    const stops = st.map((k, i) => ({
+      n: i + 1,
+      role: i === 0 ? 'الاستلام' : (i === st.length - 1 ? 'الوجهة النهائية' : 'وجهة ' + i),
+      dot: 'width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;' + (i === 0 ? 'background:#0F5C4D;color:#FFFFFF' : (i === st.length - 1 ? 'background:#0E1B24;color:#FFFFFF' : 'background:#F2B33D;color:#0E1B24')),
+      notLast: i < st.length - 1,
+      removable: i > 0 && st.length > 2,
+      remove: () => this.setState({ stops: st.filter((_, j) => j !== i) }),
+      value: T[k].v, hint: T[k].h,
+      types: keys.map(kk => ({ t: T[kk].t, pick: () => set(i, kk), st: kk === k ? 'background:#0E1B24;color:#FFFFFF;border:1px solid #0E1B24' : 'background:#FFFFFF;color:#34424C;border:1px solid #CFCBC0' }))
+    }));
+    const P = [ { name:'النقل الآمن للخدمات اللوجستية', leg:180, meta:'سطحة · وصول خلال 3 ساعات' }, { name:'ناقلات الحجاز', leg:165, meta:'سطحة مغلقة · الغد صباحاً' }, { name:'ساحة الجنوب', leg:150, meta:'ناقلة 8 مركبات · خلال يومين' } ];
+    const fmt = n => n.toLocaleString('en-US') + ' ر.س';
+    const sel = P[this.state.offer];
+    const sub = sel.leg * legs;
+    return {
+      stops, legs,
+      tpls: TPL.map(p => ({ t: p.t, pick: () => this.setState({ stops: p.s.slice() }), st: 'height:36px;padding:0 12px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (p.s.join() === st.join() ? 'background:#E3EFEA;color:#0B4539;border:1px solid #0F5C4D' : 'background:#FFFFFF;color:#34424C;border:1px solid #CFCBC0') })),
+      addStop: () => this.setState({ stops: [...st, 'workshop'] }),
+      offers: P.map((p, i) => ({ name:p.name, meta:p.meta, price: fmt(p.leg * legs), pick: () => this.setState({ offer: i }),
+        st: 'display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:14px;border-radius:12px;cursor:pointer;font-family:inherit;color:#0E1B24;' + (i === this.state.offer ? 'background:#E3EFEA;border:2px solid #0F5C4D' : 'background:#FFFFFF;border:2px solid #E3E1DA') })),
+      sub: fmt(sub), vat: fmt(Math.round(sub * 0.15)), total: fmt(Math.round(sub * 1.15))
+    };
+  }
+}
+</script>
+</body>
+</html>

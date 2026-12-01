@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق السائق — الرحلة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.shot{aspect-ratio:1;border-radius:12px;font-family:inherit;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;display:flex;flex-direction:column;overflow:hidden">
+<div style="background:#0B1620;color:#FFFFFF;padding:22px 20px 26px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><a href="DriverTasks.dc.html" style="font-size:13px;color:#8FA1AD;text-decoration:none">→ مهامي · رحلة متعددة الوجهات</a><span dir="ltr" style="font-family:'Readex Pro',sans-serif;letter-spacing:1.5px;font-weight:600">TR26AK47</span></div>
+<div style="display:flex;gap:6px">
+<sc-for list="{{legs}}" as="l" hint-placeholder-count="3"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="{{l.bar}}"></span><span style="font-size:12px;color:#C9D3DA">{{l.t}}</span></div></sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#8FA1AD">المحطة الحالية</span><span style="font-family:'Readex Pro',sans-serif;font-size:22px;font-weight:600">{{stop.t}}</span><span style="font-size:14px;color:#C9D3DA">{{stop.sub}}</span></div>
+</div>
+<div style="flex:1;margin-top:-12px;background:#F4F3EF;border-radius:18px 18px 0 0;padding:18px 20px;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+<div style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">تويوتا كامري 2024</b><span style="font-size:12px;color:#5A6670">سيدان · أبيض · موقع B-12</span></div>
+<dc-import name="Plate" letters="ABJ" digits="1234" format="standard" width="110" hint-size="110px,55px"></dc-import>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">صور إثبات الاستلام</b><span style="font-size:13px;color:#5A6670">{{done}} من 6</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{shots}}" as="s" hint-placeholder-count="6"><button class="shot" aria-pressed="{{s.on}}" onClick="{{s.toggle}}" style="{{s.st}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{s.icon}}"></path></svg>{{s.t}}</button></sc-for>
+</div>
+<label style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:12px;font-size:14px"><input type="checkbox" checked style="width:20px;height:20px">طابقتُ رقم الهيكل واللوحة مع الطلب</label>
+<div style="margin-top:auto;display:flex;gap:10px">
+<button aria-label="اتصال بالمستودع" style="width:56px;height:56px;border-radius:14px;border:1px solid #DAD7CE;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1B24" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg></button>
+<button onClick="{{next}}" style="{{cta}}">{{ctaLabel}}</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { leg: 0, shots: [true, true, true, false, false, false] }; }
+  renderVals() {
+    const L = [
+      { t:'المستودع', st:'استلام من المستودع', sub:'مستودعات الشرقية · بوابة 1، السلي' },
+      { t:'مركز التقدير', st:'تسليم لمركز التقدير', sub:'مركز تقدير معتمد · الملز' },
+      { t:'العودة', st:'إعادة للمستودع', sub:'مستودعات الشرقية · موقع B-12' }
+    ];
+    const names = ['أمامية','خلفية','يمين','يسار','العداد','الخدش'];
+    const cam = 'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z';
+    const ok = 'M5 12l4 4 10-10';
+    const sh = this.state.shots, n = sh.filter(Boolean).length, leg = this.state.leg;
+    const ready = n === 6;
+    return {
+      legs: L.map((l, i) => ({ t: l.t, bar: 'height:5px;border-radius:3px;background:' + (i < leg ? '#3FB68B' : i === leg ? '#F2B33D' : '#2A4250') })),
+      stop: { t: L[leg].st, sub: L[leg].sub },
+      done: n,
+      shots: names.map((t, i) => ({ t, on: sh[i], icon: sh[i] ? ok : cam,
+        toggle: () => { const s = sh.slice(); s[i] = !s[i]; this.setState({ shots: s }); },
+        st: sh[i] ? 'border:0;background:#0F5C4D;color:#FFFFFF' : 'border:1.5px dashed #A7A399;background:#FFFFFF;color:#34424C' })),
+      ctaLabel: ready ? (leg < 2 ? 'تأكيد والمتابعة للمحطة التالية' : 'تأكيد التسليم وإنهاء الرحلة') : 'أكمل الصور للمتابعة (' + n + '/6)',
+      cta: 'flex:1;height:56px;border-radius:14px;border:0;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;' + (ready ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#DAD7CE;color:#34424C'),
+      next: () => { if (!ready) return; this.setState({ leg: Math.min(2, leg + 1), shots: leg < 2 ? [false, false, false, false, false, false] : sh }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

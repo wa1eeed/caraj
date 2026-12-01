@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السوبر أدمن — المستأجرون</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:13px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#F0EEE8;color:#34424C;margin-left:4px}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="{{activeKey}}" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المستأجرون" page="{{pageName}}" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">{{pageName}}</h1><p style="margin:6px 0 0;color:#5A6670">{{sub}}</p></div>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}} <span style="opacity:0.7">{{t.n}}</span></button></sc-for>
+</div>
+</div>
+
+<section class="card" style="overflow:hidden">
+<div style="padding:12px 16px;border-bottom:1px solid #F0EEE8;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<label style="display:flex;align-items:center;gap:8px;border:1px solid #DAD7CE;border-radius:10px;padding:0 12px;height:40px;flex:1 1 240px;max-width:360px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6670" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input aria-label="بحث" placeholder="الاسم أو السجل أو الجوال" style="border:0;outline:0;font-family:inherit;font-size:14px;flex:1;min-width:0"></label>
+<select aria-label="الحالة" style="height:40px;border:1px solid #DAD7CE;border-radius:10px;padding:0 10px;font-family:inherit;font-size:14px;background:#FFFFFF"><option>كل الحالات</option><option>نشط</option><option>موقوف</option></select>
+<button style="height:40px;padding:0 14px;border:1px solid #DAD7CE;border-radius:10px;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">تصدير</button>
+</div>
+<sc-if value="{{isCo}}" hint-placeholder-val="{{true}}">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">المعرّف</th><th class="th">الشركة</th><th class="th">القطاع</th><th class="th">المستخدمون</th><th class="th">المركبات</th><th class="th">الحساب</th><th class="th">إنفاق الشهر</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">CO26AA02</td><td class="td" style="font-weight:600">شركة الأفق لتأجير السيارات</td><td class="td">تأجير</td><td class="td">9</td><td class="td">38</td><td class="td">آجل · 150 ألف</td><td class="td">38,420 ر.س</td><td class="td"><span style="color:#0B6B4F;font-weight:600">● نشط</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">CO26AA05</td><td class="td" style="font-weight:600">تأمين الخليج</td><td class="td">تأمين</td><td class="td">14</td><td class="td">211</td><td class="td">آجل · 300 ألف</td><td class="td">96,700 ر.س</td><td class="td"><span style="color:#9A5B00;font-weight:600">● قريب من الحد الائتماني</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">CO26AA09</td><td class="td" style="font-weight:600">وكالة الرواد للسيارات</td><td class="td">وكالة</td><td class="td">4</td><td class="td">62</td><td class="td">دفع مسبق</td><td class="td">12,180 ر.س</td><td class="td"><span style="color:#0B6B4F;font-weight:600">● نشط</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">CO26AB01</td><td class="td" style="font-weight:600">أسطول المدينة للنقل</td><td class="td">أسطول</td><td class="td">2</td><td class="td">17</td><td class="td">دفع مسبق</td><td class="td">—</td><td class="td"><span style="color:#5A6670;font-weight:600">● لم يبدأ</span></td></tr>
+</tbody></table></div>
+</sc-if>
+<sc-if value="{{isPv}}" hint-placeholder-val="{{false}}">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">المعرّف</th><th class="th">المزوّد</th><th class="th">الوحدات</th><th class="th">الالتزام بالموعد</th><th class="th">مطالبات مفتوحة</th><th class="th">نموذج الرسوم</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">PV26AA03</td><td class="td" style="font-weight:600">النقل الآمن للخدمات اللوجستية</td><td class="td"><span class="chip">نقل</span><span class="chip">تخزين</span></td><td class="td" style="color:#0B6B4F;font-weight:600">96%</td><td class="td">1</td><td class="td">لكل طلب · 15</td><td class="td"><span style="color:#0B6B4F;font-weight:600">● نشط</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">PV26AA07</td><td class="td" style="font-weight:600">مستودعات الشرقية</td><td class="td"><span class="chip">تخزين</span></td><td class="td" style="color:#0B6B4F;font-weight:600">99%</td><td class="td">0</td><td class="td">شهري · 1,200</td><td class="td"><span style="color:#0B6B4F;font-weight:600">● نشط</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">PV26AB01</td><td class="td" style="font-weight:600">ناقلات الحجاز</td><td class="td"><span class="chip">نقل</span></td><td class="td" style="color:#9A5B00;font-weight:600">88%</td><td class="td">1</td><td class="td">لكل طلب · 12</td><td class="td"><span style="color:#0B6B4F;font-weight:600">● نشط</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">PV26AB04</td><td class="td" style="font-weight:600"><a href="AdminProviderReview.dc.html">مسار لنقل الملكيات</a></td><td class="td"><span class="chip">نقل ملكية</span></td><td class="td">—</td><td class="td">—</td><td class="td">لكل طلب · 20</td><td class="td"><span style="color:#9A5B00;font-weight:600">● مراجعة المستندات</span></td></tr>
+</tbody></table></div>
+</sc-if>
+<sc-if value="{{isInd}}" hint-placeholder-val="{{false}}">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">المعرّف</th><th class="th">الاسم</th><th class="th">الجوال</th><th class="th">السيارات</th><th class="th">الطلبات</th><th class="th">الإنفاق</th><th class="th">انضم</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">US26AK04</td><td class="td" style="font-weight:600">عبدالله الغامدي</td><td class="td" dir="ltr" style="text-align:right">05• ••• 2210</td><td class="td">2</td><td class="td">7</td><td class="td">3,438 ر.س</td><td class="td">أغسطس 2026</td><td class="td"><span style="color:#0B6B4F;font-weight:600">● نشط</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">US26AK19</td><td class="td" style="font-weight:600">سارة القحطاني</td><td class="td" dir="ltr" style="text-align:right">05• ••• 8803</td><td class="td">1</td><td class="td">2</td><td class="td">747 ر.س</td><td class="td">أكتوبر 2026</td><td class="td"><span style="color:#0B6B4F;font-weight:600">● نشط</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">US26AL02</td><td class="td" style="font-weight:600">ماجد العتيبي</td><td class="td" dir="ltr" style="text-align:right">05• ••• 4417</td><td class="td">1</td><td class="td">1</td><td class="td">—</td><td class="td">نوفمبر 2026</td><td class="td"><span style="color:#912018;font-weight:600">● موقوف · تحقق الهوية</span></td></tr>
+</tbody></table></div>
+</sc-if>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":950}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'co' }; }
+  renderVals() {
+    const S = this.state;
+    const T = [['co','الشركات العميلة',142,'companies','حسابات الشركات وحدودها الائتمانية ومستخدموها.'],['pv','مزوّدو الخدمة',86,'providers','المزوّدون ووحداتهم ومؤشرات جودتهم.'],['ind','الأفراد',3960,'individuals','مستخدمو التطبيق وسياراتهم وطلباتهم.']];
+    const cur = T.find(x => x[0] === S.t);
+    return {
+      tabs: T.map(x => ({ t: x[1], n: x[2].toLocaleString('en-US'), pick: () => this.setState({ t: x[0] }), st: 'height:36px;padding:0 14px;border-radius:8px;border:0;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;' + (x[0] === S.t ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      isCo: S.t === 'co', isPv: S.t === 'pv', isInd: S.t === 'ind',
+      pageName: cur[1], sub: cur[4], activeKey: cur[3]
+    };
+  }
+}
+</script>
+</body>
+</html>

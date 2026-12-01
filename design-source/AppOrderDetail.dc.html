@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — تفاصيل طلب وإلغاؤه</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.c{background:#FFFFFF;border-radius:20px}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px"><a href="AppOrders.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><b class="t" style="font-size:20px;font-weight:600;flex:1">طلب نقل</b></div>
+<div style="flex:1;overflow:hidden;padding:14px 20px 20px;display:flex;flex-direction:column;gap:12px">
+<div class="c" style="padding:14px;display:flex;gap:12px;align-items:center"><img src="/_blob/87dde0eb6cf935068264fc2181d57d42" alt="هيونداي إلنترا 2022" style="width:76px;height:56px;border-radius:12px;object-fit:cover"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">هيونداي إلنترا 2022</b><span style="font-size:12px;color:#6A747C" dir="ltr">TR26AM18</span><span style="{{stPill}}">{{st}}</span></span></div>
+<div class="c" style="padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#0F5C4D;margin-top:6px"></span><span style="display:flex;flex-direction:column"><b style="font-size:14px">النرجس · المنزل</b><span style="font-size:12px;color:#6A747C">الاستلام اليوم 2 – 4 م</span></span></div>
+<div style="display:flex;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#0B1620;margin-top:6px"></span><span style="display:flex;flex-direction:column"><b style="font-size:14px">الملز · شارع الستين</b><span style="font-size:12px;color:#6A747C">النقل الآمن · سطحة هيدروليك</span></span></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #F0ECE3;padding-top:8px;font-size:13.5px"><span>المدفوع (محجوز لدى مدار)</span><b class="t">172.50 ر.س</b></div>
+</div>
+<sc-if value="{{idle}}" hint-placeholder-val="{{true}}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<button onClick="{{resched}}" style="height:50px;border-radius:16px;border:1px solid #E6E2D8;background:#FFFFFF;font-family:inherit;font-weight:700;color:#0B1620;cursor:pointer">تغيير الموعد</button>
+<button onClick="{{askCancel}}" style="height:50px;border-radius:16px;border:1px solid #E8B4A8;background:#FFFFFF;font-family:inherit;font-weight:700;color:#912018;cursor:pointer">إلغاء الطلب</button>
+</div>
+<div class="c" style="padding:12px 14px;display:flex;flex-direction:column;gap:6px"><b style="font-size:13.5px">سياسة الإلغاء لهذا الطلب</b>
+<sc-for list="{{policy}}" as="p" hint-placeholder-count="3"><div style="{{p.st}}"><span>{{p.t}}</span><b>{{p.v}}</b></div></sc-for></div>
+</sc-if>
+<sc-if value="{{confirm}}" hint-placeholder-val="{{false}}">
+<div class="c" style="padding:14px;display:flex;flex-direction:column;gap:10px"><b style="font-size:15px">لماذا تلغي؟</b>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{reasons}}" as="r" hint-placeholder-count="4"><button onClick="{{r.pick}}" style="{{r.st}}">{{r.t}}</button></sc-for></div>
+<div style="background:#F6F4EF;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px"><div style="display:flex;justify-content:space-between"><span>رسوم الإلغاء الآن</span><b>{{fee}}</b></div><div style="display:flex;justify-content:space-between"><span>يُعاد إليك</span><b class="t">{{refund}}</b></div><span style="color:#6A747C">{{refundWay}}</span></div>
+<button onClick="{{doCancel}}" style="height:52px;border-radius:16px;border:0;background:#912018;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer">تأكيد الإلغاء</button>
+<button onClick="{{back}}" style="border:0;background:transparent;font-family:inherit;color:#34424C;padding:8px;cursor:pointer">تراجع</button></div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div class="c" style="padding:18px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center"><b class="t" style="font-size:20px;font-weight:600">أُلغي الطلب</b><span style="font-size:13.5px;color:#4A5761;line-height:1.7">{{doneTxt}}</span><a href="AppOrders.dc.html" style="width:100%;height:50px;border-radius:16px;background:#0B1620;color:#FFFFFF;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">طلباتي</a></div>
+</sc-if>
+<sc-if value="{{isResched}}" hint-placeholder-val="{{false}}">
+<div class="c" style="padding:14px;display:flex;flex-direction:column;gap:10px"><b style="font-size:15px">موعد جديد</b>
+<div style="display:flex;gap:6px"><sc-for list="{{slots}}" as="s" hint-placeholder-count="3"><button onClick="{{s.pick}}" style="{{s.st}}">{{s.t}}</button></sc-for></div>
+<span style="font-size:12.5px;color:#6A747C">تغيير الموعد مجاني قبل إسناد السائق، ويصل للناقل فوراً.</span>
+<button onClick="{{back}}" style="height:50px;border-radius:16px;border:0;background:#0B1620;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">حفظ الموعد</button></div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { mode: 'idle', stage: 0, reason: 0, slot: 0 }; }
+  renderVals() {
+    const pill = (bg, c) => 'font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:' + bg + ';color:' + c;
+    const T = { ok:['#E3EFEA','#0B4539'], warn:['#FDF1D6','#6B4700'], bad:['#FBE4DD','#912018'], info:['#E7EEFA','#1D4A8C'], pur:['#F3E8F7','#6B2C85'], neu:['#F0EEE8','#34424C'] };
+    const P = k => pill(T[k][0], T[k][1]);
+    const S = this.state;
+    const fees = [0, 25, 75];
+    const fee = fees[S.stage];
+    const STG = [['مقبول · بانتظار إسناد السائق','info'],['أُسند السائق','warn'],['السائق وصل','warn']];
+    return {
+      st: S.mode === 'done' ? 'ملغى' : STG[S.stage][0], stPill: P(S.mode === 'done' ? 'bad' : STG[S.stage][1]),
+      idle: S.mode === 'idle', confirm: S.mode === 'confirm', done: S.mode === 'done', isResched: S.mode === 'resched',
+      policy: [['قبل إسناد السائق','مجاناً'],['بعد إسناد السائق','25 ر.س'],['بعد وصول السائق','75 ر.س']].map(([t,v], i) => ({ t, v, st: 'display:flex;justify-content:space-between;font-size:13px;' + (i === S.stage ? 'font-weight:700;color:#0B1620' : 'color:#6A747C') })),
+      askCancel: () => this.setState({ mode: 'confirm' }), resched: () => this.setState({ mode: 'resched' }), back: () => this.setState({ mode: 'idle' }),
+      reasons: ['تغيّرت خطتي','وجدت بديلاً','الموعد لا يناسب','أخرى'].map((t, i) => ({ t, pick: () => this.setState({ reason: i }), st: 'height:36px;padding:0 12px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (S.reason === i ? 'background:#0B1620;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#34424C;border:1px solid #E6E2D8') })),
+      fee: fee ? fee + ' ر.س + الضريبة' : 'مجاناً', refund: (172.5 - fee * 1.15).toFixed(2) + ' ر.س',
+      refundWay: 'إلى وسيلة الدفع الأصلية (Apple Pay) خلال 3 – 5 أيام عمل، أو فوراً إلى محفظة مدار.',
+      doCancel: () => this.setState({ mode: 'done' }), doneTxt: 'أُبلغ النقل الآمن. استرداد ' + (172.5 - fee * 1.15).toFixed(2) + ' ر.س بدأ، وستصلك رسالة عند اكتماله.',
+      slots: ['اليوم 4 – 6 م','غداً 8 – 12 ص','غداً 12 – 4 م'].map((t, i) => ({ t, pick: () => this.setState({ slot: i }), st: 'flex:1;height:44px;border-radius:14px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;' + (S.slot === i ? 'background:#0B1620;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#0B1620;border:1px solid #E6E2D8') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — حجز تخزين</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.lbl{font-family:'Readex Pro',sans-serif;font-size:15px;font-weight:600}
+.step{width:44px;height:44px;border-radius:14px;border:0;background:#0B1620;color:#FFFFFF;font-size:22px;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px">
+<a href="AppServices.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<div style="display:flex;flex-direction:column"><b style="font-family:'Readex Pro',sans-serif;font-size:20px;font-weight:600">حجز تخزين</b><span style="font-size:12.5px;color:#6A747C">مستودعات الشرقية · السلي · سيدان</span></div>
+</div>
+
+<div style="flex:1;overflow:hidden;padding:16px 20px 0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">اختر الباقة</span>
+<div role="tablist" aria-label="طريقة الاحتساب" style="display:flex;background:#E9E6DE;border-radius:12px;padding:3px">
+<sc-for list="{{units}}" as="u" hint-placeholder-count="2"><button role="tab" onClick="{{u.pick}}" style="{{u.st}}">{{u.t}}</button></sc-for>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{pkgs}}" as="p" hint-placeholder-count="3">
+<button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.st}}">
+<span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="display:flex;align-items:center;gap:8px"><span style="{{p.radio}}"></span><b style="font-size:16px">{{p.name}}</b><sc-if value="{{p.hot}}" hint-placeholder-val="{{false}}"><span style="font-size:11px;font-weight:700;background:#F2B33D;color:#0B1620;border-radius:999px;padding:2px 8px">الأكثر اختياراً</span></sc-if></span><span><b style="font-family:'Readex Pro',sans-serif;font-size:18px">{{p.price}}</b><span style="font-size:12px;opacity:0.75"> ر.س/{{unitShort}}</span></span></span>
+<sc-if value="{{p.on}}" hint-placeholder-val="{{false}}"><span style="display:flex;flex-wrap:wrap;gap:6px;width:100%"><sc-for list="{{p.feats}}" as="f" hint-placeholder-count="3"><span style="font-size:12px;background:rgba(255,255,255,0.12);border-radius:999px;padding:4px 9px">✓ {{f.t}}</span></sc-for></span></sc-if>
+</button>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">تاريخ البدء</span>
+<div style="display:flex;gap:6px">
+<sc-for list="{{dates}}" as="d" hint-placeholder-count="6"><button onClick="{{d.pick}}" style="{{d.st}}"><span style="font-size:11px;opacity:0.75">{{d.wd}}</span><b style="font-family:'Readex Pro',sans-serif;font-size:18px">{{d.n}}</b><span style="font-size:11px;opacity:0.75">نوف</span></button></sc-for>
+</div></div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;background:#FFFFFF;border-radius:20px;padding:12px 14px">
+<div style="display:flex;flex-direction:column"><span class="lbl">مدة التخزين</span><span style="font-size:12.5px;color:#6A747C">حتى {{endTxt}}</span></div>
+<div style="display:flex;align-items:center;gap:12px"><button class="step" aria-label="زيادة" onClick="{{inc}}">+</button><b style="font-family:'Readex Pro',sans-serif;font-size:20px;min-width:66px;text-align:center">{{qty}} {{unitWord}}</b><button class="step" aria-label="إنقاص" onClick="{{dec}}" style="background:#E9E6DE;color:#0B1620">−</button></div>
+</div>
+</div>
+
+<div style="margin:12px 12px 16px;background:#0B1620;color:#FFFFFF;border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12.5px;color:#8FA1AD">{{pkgName}} · {{qty}} {{unitWord}} · شامل الضريبة</span><b style="font-family:'Readex Pro',sans-serif;font-size:26px;color:#F2B33D">{{total}} <span style="font-size:14px;color:#FFFFFF">ر.س</span></b></div><span style="font-size:12px;color:#8FA1AD;text-align:left">{{sub}} + ضريبة {{vat}}</span></div>
+<button onClick="{{confirm}}" style="height:54px;border-radius:16px;border:0;background:#F2B33D;color:#0B1620;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer">تأكيد الحجز والدفع</button>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:44px;height:44px;border-radius:50%;background:#3FB68B;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="3" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span><div style="display:flex;flex-direction:column"><b>تم الحجز · ST26AD04</b><span style="font-size:12.5px;color:#A9B6BF">أرسلنا الطلب للمستودع. تريد نقل السيارة إليه؟</span></div></div>
+<a href="AppTransport.dc.html" style="height:50px;border-radius:16px;background:#FFFFFF;color:#0B1620;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">اطلب نقلها للمستودع</a>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { pk: 1, unit: 'm', qty: 2, day: 0, done: false }; }
+  renderVals() {
+    const S = this.state;
+    const P = [
+      { name:'أساسي', d:22, m:550, feats:['مظلّة مكشوفة الجوانب','جرد بالصور عند الدخول','حراسة على مدار الساعة'] },
+      { name:'مميّز', d:35, m:850, hot:true, feats:['مظلّة مغطاة بالكامل','تشغيل المحرك أسبوعياً','غسيل خفيف شهرياً','تقرير حالة شهري'] },
+      { name:'نخبة', d:60, m:1500, feats:['مستودع مغلق ومكيّف','غطاء سيارة','بطارية على شاحن ذكي','صور أسبوعية في التطبيق'] }
+    ];
+    const W = ['الجمعة','السبت','الأحد','الاثنين','الثلاثاء','الأربعاء'];
+    const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const start = new Date(2026, 10, 20 + S.day);
+    const end = new Date(start);
+    if (S.unit === 'm') end.setMonth(end.getMonth() + S.qty); else end.setDate(end.getDate() + S.qty);
+    const pk = P[S.pk];
+    const sub = (S.unit === 'm' ? pk.m : pk.d) * S.qty;
+    const vat = Math.round(sub * 0.15 * 100) / 100;
+    const f = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    const unitWord = S.unit === 'm' ? (S.qty === 1 ? 'شهر' : S.qty === 2 ? 'شهران' : S.qty <= 10 ? 'أشهر' : 'شهراً') : (S.qty === 1 ? 'يوم' : S.qty === 2 ? 'يومان' : S.qty <= 10 ? 'أيام' : 'يوماً');
+    return {
+      units: [['d','يومي'],['m','شهري']].map(([k, t]) => ({ t, pick: () => this.setState({ unit: k, qty: k === 'm' ? 1 : 7 }),
+        st: 'height:34px;padding:0 14px;border-radius:9px;border:0;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;' + (S.unit === k ? 'background:#0B1620;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      unitShort: S.unit === 'm' ? 'شهر' : 'يوم',
+      pkgs: P.map((p, i) => ({ name:p.name, hot:!!p.hot, on: i === S.pk, price: f(S.unit === 'm' ? p.m : p.d), feats: p.feats.map(t => ({ t })),
+        pick: () => this.setState({ pk: i }),
+        radio: 'width:18px;height:18px;border-radius:50%;box-sizing:border-box;' + (i === S.pk ? 'border:5px solid #F2B33D;background:#0B1620' : 'border:2px solid #A7A399'),
+        st: 'width:100%;text-align:right;font-family:inherit;cursor:pointer;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;' + (i === S.pk ? 'background:#0F5C4D;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#0B1620;border:1px solid #E6E2D8') })),
+      dates: [0,1,2,3,4,5].map(i => { const dt = new Date(2026, 10, 20 + i); return { n: dt.getDate(), wd: W[i], pick: () => this.setState({ day: i }),
+        st: 'flex:1;height:72px;border-radius:16px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;' + (i === S.day ? 'background:#0B1620;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#0B1620;border:1px solid #E6E2D8') }; }),
+      qty: S.qty, unitWord,
+      endTxt: end.getDate() + ' ' + M[end.getMonth()] + ' ' + end.getFullYear(),
+      inc: () => this.setState({ qty: Math.min(S.unit === 'm' ? 12 : 60, S.qty + 1) }),
+      dec: () => this.setState({ qty: Math.max(1, S.qty - 1) }),
+      pkgName: 'باقة ' + pk.name, sub: f(sub), vat: f(vat), total: f(sub + vat),
+      notDone: !S.done, done: S.done, confirm: () => this.setState({ done: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

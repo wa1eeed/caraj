@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — المزادات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="auctions" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الأسطول" page="المزادات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">المزادات</h1><p style="margin:6px 0 0;color:#5A6670">بيع سيارات الأسطول عبر مزوّدي المزادات المعتمدين، والمزايدة باسم الشركة.</p></div>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;flex-wrap:wrap"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card" style="padding:16px;display:flex;flex-direction:column;gap:4px"><span class="muted">{{k.t}}</span><b class="t" style="font-size:24px;font-weight:600">{{k.v}}</b><span class="muted">{{k.s}}</span></div></sc-for>
+</div>
+<sc-if value="{{isSell}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;overflow:hidden">
+<div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 class="h2">سياراتنا في المزادات</h2><span class="muted">تُحدَّث المزايدات لحظياً</span></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">السيارة</th><th class="th">مزوّد المزاد</th><th class="th">الحد الأدنى</th><th class="th">أعلى مزايدة</th><th class="th">الحالة</th><th class="th"></th></tr></thead><tbody>
+<sc-for list="{{mine}}" as="m" hint-placeholder-count="5"><tr><td class="td"><span style="display:flex;gap:10px;align-items:center"><img src="{{m.img}}" alt="" style="width:56px;height:38px;border-radius:6px;object-fit:cover"><span><b>{{m.car}}</b><br><span class="muted" dir="ltr">{{m.code}}</span></span></span></td><td class="td">{{m.house}}</td><td class="td">{{m.res}}</td><td class="td"><b class="t">{{m.high}}</b><br><span class="muted">{{m.bids}}</span></td><td class="td"><span style="{{m.stSt}}">{{m.st}}</span></td><td class="td"><sc-if value="{{m.decide}}" hint-placeholder-val="{{false}}"><span style="display:flex;gap:6px"><button onClick="{{m.accept}}" class="btn" style="height:34px;padding:0 10px;font-size:13px">قبول</button><button onClick="{{m.reject}}" class="btn2" style="height:34px;padding:0 10px;font-size:13px">إعادة الإدراج</button></span></sc-if></td></tr></sc-for>
+</tbody></table></div>
+</section>
+<aside class="card" style="flex:1 1 320px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">إيداع سيارات للبيع</h2>
+<span class="muted" style="line-height:1.7">اختر من أسطولك. السيارة في مستودع على المنصة تُعرض من مكانها دون نقل.</span>
+<sc-for list="{{fleet}}" as="f" hint-placeholder-count="4"><button onClick="{{f.toggle}}" aria-pressed="{{f.on}}" style="{{f.st}}"><span style="{{f.box}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span><span style="flex:1;display:flex;flex-direction:column;text-align:right"><b style="font-size:13.5px">{{f.car}}</b><span class="muted">{{f.loc}}</span></span></button></sc-for>
+<label class="lbl">مزوّد المزاد<select class="inp"><option>مزادات الخليج للمركبات · عمولة البائع 2.5%</option><option>مزاد الوسطى · عمولة البائع 3%</option></select></label>
+<label class="lbl">الحد الأدنى<select class="inp"><option>حسب تقدير السوق لكل سيارة</option><option>أحدده لكل سيارة</option></select></label>
+<button onClick="{{consign}}" style="{{conSt}}">{{conTxt}}</button>
+<span class="muted">يتطلب اعتماد المالية حسب سلسلة الاعتماد في حسابكم.</span>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{isBuy}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px">
+<sc-for list="{{lots}}" as="l" hint-placeholder-count="6"><section class="card" style="overflow:hidden;display:flex;flex-direction:column">
+<img src="{{l.img}}" alt="{{l.car}}" style="width:100%;height:140px;object-fit:cover">
+<div style="padding:14px;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px">{{l.car}}</b><span class="muted">{{l.meta}}</span>
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><span style="display:flex;flex-direction:column"><span class="muted">أعلى مزايدة</span><b class="t" style="font-size:18px;font-weight:600">{{l.high}}</b></span><span style="{{l.endSt}}">{{l.ends}}</span></div>
+<button onClick="{{l.bid}}" style="{{l.btnSt}}">{{l.btn}}</button></div>
+</section></sc-for>
+</div>
+<aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">أهلية الشركة للمزايدة</h2>
+<span style="font-size:13.5px;color:#0B6B4F;font-weight:600">✓ موثّقة عبر واثق</span>
+<span style="font-size:13.5px;color:#0B6B4F;font-weight:600">✓ العربون بضمان الحد الائتماني (لا دفع مسبق)</span>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span class="muted">سقف المزايدة المتاح</span><b>{{cap}}</b></div>
+<span class="muted" style="line-height:1.7">المزايدة فوق 100,000 ر.س تحتاج اعتماد المدير المالي قبل احتسابها.</span>
+</section>
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px"><h2 class="h2">فزنا بها</h2>
+<sc-for list="{{won}}" as="w" hint-placeholder-count="2"><div style="display:flex;flex-direction:column;gap:2px;border-bottom:1px solid #F0EEE8;padding-bottom:8px"><b style="font-size:14px">{{w.car}} · {{w.price}}</b><span class="muted">{{w.st}}</span></div></sc-for>
+<a href="ClientInvoices.dc.html" style="font-size:13.5px;font-weight:700">الفواتير والسداد ←</a>
+</section>
+</aside>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'sell', pick: { 0: true, 1: true }, sent: false, dec: null, bid: {} }; }
+  renderVals() {
+    const tabSt = on => 'height:38px;padding:0 14px;border-radius:9px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C');    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
+    const S = this.state;
+    const C='/_blob/6d485106e211762173ac5fb3b6aa5a2b', U='/_blob/e34437368822e8a6b94c734485efe088', P='/_blob/e707456bcb8a495925d826341bb0492d', H='/_blob/da36afb06c9937311bd591e342fe68ea', E='/_blob/87dde0eb6cf935068264fc2181d57d42', TA='/_blob/1b433e0a25fbb6803d3da0e8d0d9fe43', SU='/_blob/933e76f73803321549c1c644d62843e7';
+    const dec = S.dec;
+    const M = [
+      ['AU26AB14','تويوتا كامري GLE 2024',C,'مزادات الخليج','88,000','87,000','42 مزايدة','live'],
+      ['AU26AB15','هيونداي توسان 2023',U,'مزادات الخليج','71,000','73,500','28 مزايدة','live'],
+      ['AU26AB11','شيفروليه تاهو 2020',TA,'مزادات الخليج','118,000','112,000','انتهى','below'],
+      ['AU26AB31','تويوتا هايلكس 2022',H,'مزادات الخليج','68,000','—','ديسمبر','ready'],
+      ['AU26AA90','نيسان صني 2020',SU,'مزادات الخليج','28,000','31,500','بِيعت','sold']
+    ];
+    const ST = { live:['في مزاد جارٍ','ok'], below:['تحت الحد · قرارك خلال 24 س','warn'], ready:['مجدولة','info'], sold:['مباعة · بانتظار التسليم','neu'], acc:['قبلتم · بانتظار سداد المشتري','ok'], rel:['ستُعاد في مزاد ديسمبر','info'] };
+    const FL = [['هيونداي إلنترا 2022','مستودعات الشرقية · B-04'],['كيا سيراتو 2021','لدى الشركة · فرع العليا'],['تويوتا يارس 2020','مستودعات الشرقية · A-11'],['هيونداي أكسنت 2021','لدى الشركة · فرع الدمام']];
+    const n = Object.values(S.pick).filter(Boolean).length;
+    const L = [['تويوتا كامري GLE 2024',C,'لوت 14 · 18,420 كم · فحص 9.1','87,000','1:14 د'],['نيسان باترول 2021',P,'لوت 16 · 96,000 كم · فحص 8.9','158,000','3:14 د'],['تويوتا هايلكس 2022',H,'لوت 17 · 71,200 كم · فحص 8.2','64,500','4:14 د'],['هيونداي إلنترا 2022',E,'لوت 18 · 47,300 كم · فحص 8.4','49,000','5:14 د']];
+    return {
+      tabs: [['sell','نبيع'],['buy','نشتري']].map(([k,t]) => ({ t, on: S.tab === k, pick: () => this.setState({ tab: k }), st: tabSt(S.tab === k) })),
+      isSell: S.tab === 'sell', isBuy: S.tab === 'buy',
+      kpis: S.tab === 'sell' ? [ { t:'سيارات معروضة', v:'4', s:'لدى مزوّد واحد' }, { t:'عائد هذا الشهر', v:'312,400 ر.س', s:'بعد العمولات' }, { t:'بانتظار قراركم', v: dec ? '0' : '1', s:'تحت الحد الأدنى' }, { t:'متوسط البيع للتقدير', v:'102%', s:'من السعر المتوقع' } ]
+        : [ { t:'مزادات مفتوحة', v:'3', s:'لدى مزوّدين معتمدين' }, { t:'مزايداتنا النشطة', v:'2', s:'' }, { t:'فزنا هذا الشهر', v:'2', s:'' }, { t:'سقف المزايدة', v:'250,000 ر.س', s:'من الحد الائتماني' } ],
+      mine: M.map((m, i) => { const k = i === 2 && dec ? dec : m[7]; return { code: m[0], car: m[1], img: m[2], house: m[3], res: m[4] + ' ر.س', high: m[5] === '—' ? '—' : m[5] + ' ر.س', bids: m[6], st: ST[k][0], stSt: pill(ST[k][1]),
+        decide: k === 'below', accept: () => this.setState({ dec: 'acc' }), reject: () => this.setState({ dec: 'rel' }) }; }),
+      fleet: FL.map(([car,loc], i) => { const on = !!S.pick[i]; return { car, loc, on, toggle: () => this.setState({ pick: { ...S.pick, [i]: !on } }),
+        st: 'display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;cursor:pointer;font-family:inherit;color:#0E1B24;' + (on ? 'background:#F1F7F4;border:1px solid #B9D6CB' : 'background:#FFFFFF;border:1px solid #E6E4DE'),
+        box: 'width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;' + (on ? 'background:#0F5C4D' : 'background:#FFFFFF;border:1.5px solid #A7A399') }; }),
+      consign: () => { if (n) this.setState({ sent: true }); }, conTxt: S.sent ? '✓ أُرسل ' + n + ' إيداع · AR26AA12' : 'إيداع ' + n + ' سيارة',
+      conSt: 'height:46px;border-radius:12px;border:0;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;' + (S.sent ? 'background:#E3EFEA;color:#0B4539' : n ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#DAD7CE;color:#34424C'),
+      lots: L.map(([car,img,meta,high,ends], i) => { const b = S.bid[i]; const h = parseInt(high.replace(/,/g,'')) + (b ? 500 : 0); return { car, img, meta, high: fmt(h), ends: 'يُغلق بعد ' + ends, endSt: 'font-size:12.5px;font-weight:700;color:#912018',
+        bid: () => this.setState({ bid: { ...S.bid, [i]: true } }), btn: b ? '✓ أنتم الأعلى' : 'زايد بـ ' + fmt(h + 500), btnSt: 'height:40px;border-radius:10px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;margin-top:4px;' + (b ? 'background:#E3EFEA;color:#0B4539;border:0' : 'background:#0B1620;color:#FFFFFF;border:0') }; }),
+      cap: '250,000 ر.س',
+      won: [ { car:'تويوتا كورولا 2022', price:'54,000 ر.س', st:'مسدّدة · نقل الملكية OT26AA51 جارٍ' }, { car:'هيونداي سوناتا 2021', price:'47,500 ر.س', st:'بانتظار السداد · يُخصم من الحد الائتماني' } ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المشرف — سجل التدقيق</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="audit" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المشرف العام" page="سجل التدقيق" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">سجل التدقيق</h1><p style="margin:6px 0 0;color:#5A6670">كل إجراء حسّاس على المنصة: من، ماذا، متى، ومن أي جهاز.</p></div>
+
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;flex-wrap:wrap"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+<select style="height:40px;border-radius:10px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-size:14px;padding:0 10px;color:#0E1B24"><option>كل المستأجرين</option><option>شركة الأفق · CO26AB02</option><option>النقل الآمن · PV26AA03</option></select>
+<select style="height:40px;border-radius:10px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-size:14px;padding:0 10px;color:#0E1B24"><option>آخر 7 أيام</option><option>اليوم</option><option>آخر 30 يوماً</option></select>
+<span style="flex:1"></span><button style="height:40px;padding:0 14px;border-radius:10px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">تصدير CSV موقّع</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 620px;min-width:0;overflow:hidden">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">الوقت</th><th class="th">المنفّذ</th><th class="th">الإجراء</th><th class="th">الكائن</th><th class="th">المستأجر</th><th class="th">النتيجة</th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10"><tr onClick="{{r.pick}}" style="{{r.rowSt}}"><td class="td" style="white-space:nowrap" dir="ltr">{{r.at}}</td><td class="td"><span style="display:flex;flex-direction:column"><b style="font-size:13.5px">{{r.who}}</b><span class="muted" style="font-size:12px">{{r.role}}</span></span></td><td class="td">{{r.act}}</td><td class="td" dir="ltr" style="font-weight:600">{{r.obj}}</td><td class="td">{{r.ten}}</td><td class="td"><span style="{{r.pill}}">{{r.res}}</span></td></tr></sc-for>
+</tbody></table></div>
+</section>
+<aside class="card" style="flex:1 1 340px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:12px">
+<span class="muted" dir="ltr" style="text-align:right">{{d.id}}</span>
+<h2 class="h2">{{d.act}}</h2>
+<sc-for list="{{d.meta}}" as="m" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:10px;font-size:13.5px;border-bottom:1px solid #F0EEE8;padding-bottom:6px"><span class="muted">{{m.t}}</span><b style="text-align:left">{{m.v}}</b></div></sc-for>
+<b style="font-size:13.5px">التغيير</b>
+<sc-for list="{{d.diff}}" as="x" hint-placeholder-count="2"><div style="display:flex;flex-direction:column;gap:4px;font-size:13px"><span class="muted">{{x.k}}</span><span style="background:#FBE4DD;color:#912018;border-radius:8px;padding:6px 8px;text-decoration:line-through">{{x.a}}</span><span style="background:#E3EFEA;color:#0B4539;border-radius:8px;padding:6px 8px">{{x.b}}</span></div></sc-for>
+<div style="background:#F6F5F1;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.7;color:#34424C">السجل للإضافة فقط: لا يُعدَّل ولا يُحذف حتى من المشرف العام. كل قيد يحمل بصمة القيد السابق (سلسلة SHA-256) ويُحفظ 5 سنوات.</div>
+<span class="muted" dir="ltr" style="font-size:11.5px;text-align:right">hash 9f2c…e41a ← prev 77b0…c3d9</span>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'all', sel: 0 }; }
+  renderVals() {
+    const tabSt = on => 'height:38px;padding:0 14px;border-radius:9px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C');    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
+    const S = this.state;
+    const R = [
+      ['imp','2026-11-28 10:42','وليد','مشرف عام','دخول بصلاحية عرض نيابةً عن العميل','CO26AB02','شركة الأفق','ok','جلسة IMP-7731 · تذكرة SP26AC62 · 30 دقيقة · قراءة فقط · أُشعر العميل',[['صلاحية الجلسة','لا يوجد','قراءة فقط حتى 11:12']]],
+      ['fin','2026-11-28 09:15','سارة القحطاني','مالية المنصة','اعتماد تسوية أسبوعية','SE26AW47','النقل الآمن','ok','95,475 ر.س · بعد خصم الرسوم والمطالبة المحجوزة',[['الحالة','بانتظار الاعتماد','مُعتمدة · مُرسلة للبنك']]],
+      ['cfg','2026-11-27 16:03','وليد','مشرف عام','تعديل رسوم المنصة','fee.storage','كل المزوّدين','ok','يسري من 1 ديسمبر · أُشعر 41 مزوّداً',[['رسوم التخزين','4 %','5 %']]],
+      ['auth','2026-11-27 14:20','نورة السبيعي','مديرة عمليات','دخول ناجح','US26AA02','شركة الأفق','ok','iPhone · الرياض · رمز SMS',[]],
+      ['auth','2026-11-27 14:18','نورة السبيعي','مديرة عمليات','رمز تحقق خاطئ','US26AA02','شركة الأفق','warn','محاولة 2 من 5',[]],
+      ['ent','2026-11-26 11:00','وليد','مشرف عام','اعتماد وحدة المزادات','PV26AA12','مزادات الخليج','ok','بعد مراجعة الترخيص والضمان',[['mod.auctions','review','on']]],
+      ['role','2026-11-25 13:40','خالد المطيري','مدير المنشأة','تغيير صلاحية عضو','US26AC17','النقل الآمن','ok','',[['الدور','مُرسِل','مشرف عمليات']]],
+      ['fin','2026-11-24 12:05','النظام','مهمة مجدولة','حجز مبلغ مطالبة من المستحقات','CL26AA05','النقل الآمن','info','1,200 ر.س محجوزة حتى القرار',[]],
+      ['auth','2026-11-23 02:11','مجهول','—','حظر مؤقت بعد 5 محاولات','+966 55 ••• 0193','—','bad','IP 185.•••.12 · 15 دقيقة',[]],
+      ['api','2026-11-22 08:30','مفتاح API','تكامل ERP','تدوير مفتاح','key_live_••31','شركة الأفق','ok','المفتاح القديم صالح 24 ساعة',[]]
+    ];
+    const RES = { ok:'نجح', warn:'تحذير', bad:'مرفوض', info:'نظام' };
+    const F = [['all','الكل'],['auth','الدخول'],['fin','المالية'],['cfg','الإعدادات والصلاحيات'],['imp','الدخول النيابي']];
+    const inF = r => S.tab === 'all' || r[0] === S.tab || (S.tab === 'cfg' && ['cfg','ent','role','api'].includes(r[0]));
+    const list = R.map((r, i) => [r, i]).filter(([r]) => inF(r));
+    const cur = R[S.sel];
+    return {
+      tabs: F.map(([k,t]) => ({ t, on: S.tab === k, pick: () => this.setState({ tab: k }), st: tabSt(S.tab === k) })),
+      rows: list.map(([r, i]) => ({ at: r[1], who: r[2], role: r[3], act: r[4], obj: r[5], ten: r[6], res: RES[r[7]], pill: pill(r[7]), pick: () => this.setState({ sel: i }), rowSt: 'cursor:pointer;' + (S.sel === i ? 'background:#F1F7F4' : '') })),
+      d: { id: 'AUD-26-' + (884120 - S.sel * 37), act: cur[4], meta: [['المنفّذ', cur[2] + ' · ' + cur[3]], ['الكائن', cur[5]], ['المستأجر', cur[6]], ['الوقت', cur[1]], ['تفاصيل', cur[8] || '—']].map(([t,v]) => ({ t, v })), diff: cur[9].map(([k,a,b]) => ({ k, a, b })) }
+    };
+  }
+}
+</script>
+</body>
+</html>

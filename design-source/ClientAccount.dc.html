@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — الحساب والفوترة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:11px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:11px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.mini{height:38px;border:1px solid #CFCBC0;border-radius:8px;padding:0 10px;font-family:inherit;font-size:14px;background:#FFFFFF}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="account" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المالية" page="الحساب والفوترة" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">الحساب والفوترة</h1><p style="margin:6px 0 0;color:#5A6670">حساب آجل بكشف شهري، ومراكز تكلفة، وسلسلة اعتماد قبل إرسال الطلبات.</p></div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+<section class="card" style="flex:1 1 360px;padding:22px;display:flex;flex-direction:column;gap:14px;background:#0B1620;border-color:#0B1620;color:#FFFFFF">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#A9B6BF">الحد الائتماني</span><span style="font-size:12px;background:#173B33;color:#BFE3D5;border-radius:999px;padding:4px 10px;font-weight:600">آجل 30 يوماً</span></div>
+<b style="font-family:'Readex Pro',sans-serif;font-size:34px;font-weight:600">150,000 <span style="font-size:16px;color:#A9B6BF">ر.س</span></b>
+<div style="height:10px;border-radius:5px;background:#1E3341;overflow:hidden"><div style="width:26%;height:100%;background:#F2B33D"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>المستخدم 38,420</span><span style="color:#BFE3D5">المتاح 111,580</span></div>
+<div style="border-top:1px solid #1E3341;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:13.5px;color:#A9B6BF">كشف نوفمبر يصدر 30 نوفمبر · السداد حتى 30 ديسمبر</span><button style="height:40px;padding:0 14px;border-radius:10px;border:0;background:#F2B33D;color:#0B1620;font-family:inherit;font-weight:700;cursor:pointer">سداد مبكر</button></div>
+</section>
+<section class="card" style="flex:1 1 360px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:17px">طرق الدفع</h2>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border:2px solid #0F5C4D;border-radius:12px"><span style="display:flex;flex-direction:column"><b>حساب آجل · كشف شهري</b><span style="font-size:12.5px;color:#5A6670">الافتراضي لكل الطلبات</span></span><span style="font-size:12px;font-weight:700;color:#0B4539;background:#E3EFEA;border-radius:999px;padding:4px 10px">مفعّل</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #E6E4DE;border-radius:12px"><span style="display:flex;flex-direction:column"><b>تحويل بنكي · SADAD</b><span style="font-size:12.5px;color:#5A6670">لسداد الكشف الشهري</span></span><span style="font-size:13px;color:#5A6670">رقم الفوترة 0091 •••• 44</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #E6E4DE;border-radius:12px"><span style="display:flex;flex-direction:column"><b>بطاقة الشركة</b><span style="font-size:12.5px;color:#5A6670">للطلبات خارج الحد</span></span><span dir="ltr" style="font-size:13px;color:#5A6670">•••• 4417</span></div>
+</section>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 520px;min-width:0;overflow:hidden">
+<div style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #F0EEE8"><h2 style="margin:0;font-size:17px">الكشف الجاري · نوفمبر</h2><a href="AccountStatement.dc.html" style="height:36px;padding:0 12px;border:1px solid #DAD7CE;border-radius:9px;background:#FFFFFF;font-weight:600;display:inline-flex;align-items:center;text-decoration:none;color:#0E1B24">كشف الحساب PDF</a></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">التاريخ</th><th class="th">الطلب</th><th class="th">مركز التكلفة</th><th class="th">المزوّد</th><th class="th">المبلغ مع الضريبة</th></tr></thead>
+<tbody>
+<tr><td class="td">19 نوفمبر</td><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">TR26AM05</td><td class="td">فرع الدمام</td><td class="td">ناقلات الحجاز</td><td class="td" style="font-weight:600">1,138.50</td></tr>
+<tr><td class="td">18 نوفمبر</td><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">OT26AA47</td><td class="td">المبيعات المستعملة</td><td class="td">مزادات الخليج</td><td class="td" style="font-weight:600">402.50</td></tr>
+<tr><td class="td">12 نوفمبر</td><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">ST26AC12</td><td class="td">أسطول الرياض</td><td class="td">مستودعات الشرقية</td><td class="td" style="font-weight:600">258.75</td></tr>
+<tr><td class="td">12 نوفمبر</td><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">TR26AK31</td><td class="td">أسطول الرياض</td><td class="td">النقل الآمن</td><td class="td" style="font-weight:600">207.00</td></tr>
+<tr><td class="td">9 نوفمبر</td><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">TR26AJ88</td><td class="td">فرع القصيم</td><td class="td">ساحة الجنوب</td><td class="td" style="font-weight:600">747.50</td></tr>
+</tbody></table></div>
+<div style="padding:12px 20px;font-size:13px;color:#5A6670">يظهر هنا 5 من 52 حركة. الإجمالي حتى اليوم 38,420 ر.س.</div>
+</section>
+
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:16px">مراكز التكلفة</h2><button style="height:32px;padding:0 10px;border-radius:8px;border:1px dashed #0F5C4D;background:#FFFFFF;color:#0F5C4D;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer">+ مركز</button></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>أسطول الرياض</span><span>21,300 / 30,000</span></div>
+<div style="height:6px;border-radius:3px;background:#EEECE6;overflow:hidden"><div style="width:71%;height:100%;background:#0F5C4D"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>فرع الدمام</span><span>9,870 / 10,000</span></div>
+<div style="height:6px;border-radius:3px;background:#EEECE6;overflow:hidden"><div style="width:99%;height:100%;background:#D4502F"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>المبيعات المستعملة</span><span>7,250 / 25,000</span></div>
+<div style="height:6px;border-radius:3px;background:#EEECE6;overflow:hidden"><div style="width:29%;height:100%;background:#0F5C4D"></div></div>
+</section>
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px">سلسلة الاعتماد</h2>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px"><span style="background:#F4F3EF;border-radius:10px;padding:8px 12px">الموظف يطلب</span><span style="color:#A7A399">←</span><span style="background:#F4F3EF;border-radius:10px;padding:8px 12px">مدير الفرع</span><span style="color:#A7A399">←</span><span style="background:#F4F3EF;border-radius:10px;padding:8px 12px">المالية فوق 5,000</span></div>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px">يحتاج اعتماداً كل طلب أعلى من <input class="mini" value="1,000 ر.س" style="width:110px"></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked style="width:18px;height:18px">إيقاف الطلب إذا تجاوز ميزانية مركز التكلفة</label>
+<a href="ClientBulk.dc.html" style="font-weight:600;font-size:14px">3 طلبات بانتظار اعتمادك ←</a>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

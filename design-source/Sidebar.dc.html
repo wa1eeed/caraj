@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>القائمة الجانبية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav dir="rtl" aria-label="القائمة الرئيسية" style="width:100%;min-height:900px;height:100%;box-sizing:border-box;background:#0B1620;color:#C9D3DA;font-family:'IBM Plex Sans Arabic',sans-serif;padding:20px 14px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<span style="width:36px;height:36px;border-radius:10px;background:#0F5C4D;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5" fill="#F2B33D"></circle></svg></span>
+<span style="font-family:'Readex Pro',sans-serif;font-weight:700;font-size:21px;color:#FFFFFF">مدار</span>
+<span style="margin-right:auto;font-size:11px;font-weight:700;color:#0B1620;background:#F2B33D;border-radius:6px;padding:3px 8px">{{cfg.label}}</span>
+</div>
+
+<div style="background:#132330;border:1px solid #1E3341;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:32px;height:32px;border-radius:8px;background:#1F5E50;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0">{{cfg.initial}}</span>
+<span style="display:flex;flex-direction:column;min-width:0"><span style="color:#FFFFFF;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{cfg.org}}</span><span style="font-size:12px;color:#8FA1AD">{{cfg.sub}}</span></span>
+</div>
+<sc-if value="{{hasMods}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{cfg.mods}}" as="m" hint-placeholder-count="2"><span style="font-size:11px;font-weight:600;color:#BFE3D5;background:#173B33;border-radius:999px;padding:2px 8px">{{m.t}}</span></sc-for></div>
+</sc-if>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:2px;flex:1">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<sc-if value="{{g.hasTitle}}" hint-placeholder-val="{{true}}"><span style="font-size:11px;letter-spacing:0.3px;color:#6F8492;padding:14px 12px 6px;font-weight:600">{{g.t}}</span></sc-if>
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="3">
+<a href="{{i.href}}" style="{{i.st}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{i.d}}"></path></svg>
+<span style="flex:1">{{i.t}}</span>
+<sc-if value="{{i.hasBadge}}" hint-placeholder-val="{{false}}"><span style="background:#F2B33D;color:#0B1620;border-radius:999px;font-size:11px;font-weight:700;padding:1px 8px">{{i.badge}}</span></sc-if>
+</a>
+</sc-for>
+</sc-for>
+</div>
+
+<div style="border-top:1px solid #1E3341;padding-top:14px;display:flex;align-items:center;gap:10px;padding-inline:8px">
+<span style="width:34px;height:34px;border-radius:50%;background:#2A4250;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">{{cfg.userInitial}}</span>
+<a href="AccountSettings.dc.html" aria-label="إعدادات الحساب" style="display:flex;flex-direction:column;flex:1;min-width:0;text-decoration:none"><span style="color:#FFFFFF;font-size:14px;font-weight:600">{{cfg.user}}</span><span style="font-size:12px;color:#8FA1AD">{{cfg.role}}</span></a>
+<a href="Login.dc.html" aria-label="تسجيل الخروج وتبديل الحساب" style="color:#8FA1AD;display:flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></a>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"portal":{"editor":"enum","options":["admin","client","provider","storage","auction","assess"],"default":"admin"},"active":{"editor":"text","default":"overview"},"modules":{"editor":"text","default":""},"$preview":{"width":264,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = {
+      overview:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+      home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+      building:'M4 21V5l8-2v18M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2',
+      users:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M17 11a3 3 0 100-6M22 21a6 6 0 00-5-5.9',
+      inbox:'M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5',
+      list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+      receipt:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+      car:'M4 15l1.5-5A2 2 0 017.4 8.5h9.2a2 2 0 011.9 1.5L20 15v4H4zM7 19v2M17 19v2',
+      pin:'M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
+      coins:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
+      hash:'M5 9h14M5 15h14M10 4L8 20M16 4l-2 16',
+      shield:'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z',
+      plus:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 8v8M8 12h8',
+      truck:'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19.5a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17 19.5a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',
+      warehouse:'M3 10l9-6 9 6v10H3zM7 20v-6h10v6M7 17h10',
+      tag:'M3 12V4h8l10 10-8 8zM7.5 8.5h.01',
+      gavel:'M14 4l6 6M11 7l6 6M14 10l-9 9M13 21h8',
+      doc:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
+      layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5',
+      clip:'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 13l2 2 4-4',
+      grid:'M4 4h16v16H4zM4 10h16M10 4v16'
+    };
+    const C = {
+      admin: { label:'المشرف العام', org:'منصة مدار', sub:'إدارة كل المستأجرين', initial:'م', user:'وليد', userInitial:'و', role:'مشرف عام', mods:[], groups:[
+        ['', [['overview','نظرة عامة','overview','AdminOverview.dc.html']]],
+        ['المستأجرون', [['companies','الشركات العميلة','building','AdminTenants.dc.html'],['providers','مزوّدو الخدمة','layers','AdminTenants.dc.html'],['individuals','الأفراد','users','AdminTenants.dc.html'],['regs','طلبات التسجيل والتحقق','inbox','AdminProviderReview.dc.html',7]]],
+        ['العمليات', [['orders','كل الطلبات','list','AdminOrders.dc.html'],['claims','المطالبات والنزاعات','shield','AdminClaims.dc.html',3],['auctions','رقابة المزادات','gavel','AdminAuctions.dc.html']]],
+        ['المالية', [['finance','التسويات والمدفوعات','coins','AdminFinance.dc.html'],['invoices','الفواتير','receipt','AdminFinance.dc.html']]],
+        ['إعدادات المنصة', [['catalog','كتالوج المركبات','car','AdminCatalog.dc.html'],['cities','المدن والمواقع المعتمدة','pin','AdminLocations.dc.html'],['fees','رسوم المزوّدين','coins','AdminBilling.dc.html'],['bundles','الباقات المجمّعة','layers','AdminBundles.dc.html'],['ids','ترقيم المعرّفات','hash','AdminBilling.dc.html'],['roles','السياسات والإشعارات والأدوار','shield','AdminPolicies.dc.html'],['entitlements','الخطط والإضافات والصلاحيات','layers','AdminEntitlements.dc.html'],['integrations','بوابة التكاملات','hash','AdminIntegrations.dc.html']]],
+        ['الدعم والرقابة', [['support','تذاكر الدعم','inbox','AdminSupport.dc.html',23],['audit','سجل التدقيق','list','AdminAuditLog.dc.html']]]
+      ]},
+      client: { label:'بوابة العميل', org:'شركة الأفق لتأجير السيارات', sub:'حساب شركة', initial:'أ', user:'نورة السبيعي', userInitial:'ن', role:'مديرة العمليات', mods:[], groups:[
+        ['', [['home','الرئيسية','home','ClientHome.dc.html'],['new','طلب جديد','plus','ClientRequest.dc.html']]],
+        ['الأسطول', [['vehicles','مركباتي','car','ClientVehicles.dc.html'],['orders','الطلبات','list','ClientOrders.dc.html',3],['bulk','الطلبات الجماعية والاعتمادات','layers','ClientBulk.dc.html',2],['auctions','المزادات (بيع وشراء)','gavel','ClientAuctions.dc.html'],['claims','المطالبات','shield','ClientClaims.dc.html']]],
+        ['المالية', [['invoices','الفواتير','receipt','ClientInvoices.dc.html'],['account','الحساب والفوترة','coins','ClientAccount.dc.html'],['reports','التقارير','grid','ClientReports.dc.html']]],
+        ['الحساب', [['team','الفريق والصلاحيات','shield','Team.dc.html'],['support','المساعدة والتذاكر','inbox','SupportCenter.dc.html']]]
+      ]},
+      provider: { label:'بوابة المزوّد', org:'النقل الآمن للخدمات اللوجستية', sub:'PV26AA03', initial:'ن', user:'خالد المطيري', userInitial:'خ', role:'مدير المنشأة', pv:true, defMods:'t,s', home:'ProviderHome.dc.html' },
+      storage: { label:'بوابة المزوّد', org:'مستودعات الشرقية', sub:'PV26AA07 · فرع السلي', initial:'ش', user:'أحمد الزهراني', userInitial:'أ', role:'مشرف المستودع', pv:true, defMods:'s', home:'WarehouseBays.dc.html', incoming:true },
+      auction: { label:'بوابة المزوّد', org:'مزادات الخليج للمركبات', sub:'PV26AA12', initial:'خ', user:'سعد العنزي', userInitial:'س', role:'مدير المنشأة', pv:true, defMods:'a,o', home:'Auctions.dc.html' },
+      assess: { label:'مركز التقدير', org:'مركز تقدير معتمد · الملز', sub:'تقدير الأضرار وإصدار التقارير', initial:'ت', user:'ماجد', userInitial:'م', role:'مقدّر أول', mods:[], groups:[
+        ['', [['today','مركبات اليوم','car','AssessmentPortal.dc.html',4]]],
+        ['التقارير', [['reports','تقارير التقدير','doc','AssessmentPortal.dc.html'],['handover','التسليم للناقلين','clip','AssessmentPortal.dc.html']]],
+        ['المنشأة', [['team','الفريق والصلاحيات','shield','Team.dc.html'],['billing','الكشف والتسويات','receipt','ProviderFinance.dc.html']]]
+      ]}
+    };
+    const cfg0 = C[this.props.portal] || C.admin;
+    let cfg = cfg0;
+    if (cfg0.pv) {
+      // Provider portals are built from the tenant's ACTIVE modules (entitlement engine):
+      // t = transport, s = storage, a = auctions, o = ownership transfer. A module that is not active shows no menu items.
+      const on = String(this.props.modules || cfg0.defMods).split(',').map(x => x.trim()).filter(Boolean);
+      const has = k => on.includes(k);
+      const MOD = {
+        t: ['النقل', [['tracking','التتبّع المباشر','pin','ProviderTracking.dc.html'],['transport','طلبات النقل','list','TransportOrders.dc.html',5],['fleet','السائقون والشاحنات','truck','ProviderFleet.dc.html']]],
+        s: ['التخزين', [['intake','بانتظار الاستلام','inbox','WarehouseIntake.dc.html',4],['stored','المركبات المخزّنة','warehouse','WarehouseVehicle.dc.html'],['bays','خريطة المواقع','grid','WarehouseBays.dc.html'],['exits','الخروج والفوترة الشهرية','clip','WarehouseExits.dc.html',2],['packages','باقات التخزين','layers','StoragePackages.dc.html']]],
+        a: ['المزادات', [['auctions','المزادات والإدراجات','gavel','Auctions.dc.html'],['live','التشغيل المباشر','pin','AuctionLive.dc.html'],['lots','السيارات (اللوتات)','car','AuctionLots.dc.html'],['listreq','طلبات الأفراد والشركات','inbox','AuctionRequests.dc.html',3],['events','إنشاء المزادات ونتائجها','plus','AuctionEvents.dc.html'],['sales','ما بعد البيع','receipt','AuctionSales.dc.html',4],['bidders','المزايدون','users','AuctionBidders.dc.html']]],
+        o: ['نقل الملكية', [['ownership','طلبات نقل الملكية','doc','Ownership.dc.html',2],['docs','المستندات والأتعاب','clip','OwnershipDocs.dc.html']]]
+      };
+      const NAMES = { t:'نقل', s:'تخزين', a:'مزادات', o:'نقل ملكية' };
+      const top = [['home','الرئيسية','home',cfg0.home]];
+      if (cfg0.incoming || (!has('t') && has('s'))) top.push(['incoming','الطلبات الواردة','inbox','ProviderHome.dc.html',2]);
+      if (has('t') || has('s')) top.push(['neworder', has('t') ? 'طلب يدوي جديد' : 'طلب تخزين يدوي','plus','ProviderNewOrder.dc.html']);
+      top.push(['customers','العملاء','users','ProviderCustomers.dc.html']);
+      const org = [];
+      if (has('t') || has('s')) org.push(['pricing','إعدادات التسعير','tag','ProviderPricing.dc.html']);
+      if (has('a')) org.push(['auctionpricing','تسعير المزادات','tag','AuctionPricing.dc.html']);
+      org.push(['team','الفريق والصلاحيات','shield','Team.dc.html'],['billing','الكشف والتسويات','receipt','ProviderFinance.dc.html'],['claims','المطالبات','shield','ProviderClaims.dc.html',1],['services','الخدمات المفعّلة والإضافات','layers','ProviderServices.dc.html']);
+      cfg = { ...cfg0, mods: ['t','s','a','o'].filter(has).map(k => ({ t: NAMES[k] })), groups: [['', top]].concat(['t','s','a','o'].filter(has).map(k => MOD[k]), [['المنشأة', org], ['الحساب', [['notifications','الإشعارات','inbox','NotificationsCenter.dc.html',4],['settings','إعدادات الحساب','shield','AccountSettings.dc.html'],['support','المساعدة والتذاكر','list','SupportCenter.dc.html']]]]) };
+    }
+    const act = this.props.active ?? 'overview';
+    const base = 'display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:500;';
+    return {
+      cfg, hasMods: cfg.mods.length > 0,
+      groups: cfg.groups.map(([t, items]) => ({ t, hasTitle: !!t, items: items.map(([k, label, ic, href, badge]) => ({
+        t: label, href, d: I[ic], hasBadge: !!badge, badge,
+        st: base + (k === act ? 'background:#173B33;color:#FFFFFF;box-shadow:inset -3px 0 0 #3FB68B' : 'color:#C9D3DA')
+      })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

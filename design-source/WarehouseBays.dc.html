@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المستودع — خريطة المواقع</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:0.5px;font-weight:600}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#34424C}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="storage" active="bays" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="التخزين" page="خريطة المواقع · فرع السلي" action="+ طلب تخزين يدوي" action-href="ProviderNewOrder.dc.html" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">خريطة المواقع</h1><p style="margin:6px 0 0;color:#5A6670">كل موقع برقم ثابت. اضغط موقعاً لترى المركبة وسجلها.</p></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap" aria-label="دليل الألوان">
+<span class="lg"><span style="width:14px;height:14px;border-radius:4px;background:#0F5C4D"></span>مشغول {{c.occ}}</span>
+<span class="lg"><span style="width:14px;height:14px;border-radius:4px;background:#FFFFFF;border:1.5px solid #CFCBC0;box-sizing:border-box"></span>متاح {{c.free}}</span>
+<span class="lg"><span style="width:14px;height:14px;border-radius:4px;background:#3F8EDB"></span>محجوز لمركبة قادمة {{c.res}}</span>
+<span class="lg"><span style="width:14px;height:14px;border-radius:4px;background:#F2B33D"></span>خارج مؤقتاً {{c.out}}</span>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:18px;overflow-x:auto">
+<sc-for list="{{zones}}" as="z" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">{{z.name}}</b><span style="font-size:12.5px;color:#5A6670">{{z.meta}}</span></div>
+<sc-for list="{{z.rows}}" as="r" hint-placeholder-count="2">
+<div style="display:grid;grid-template-columns:repeat(12,minmax(44px,1fr));gap:6px">
+<sc-for list="{{r.bays}}" as="b" hint-placeholder-count="12"><button aria-label="{{b.label}}" onClick="{{b.pick}}" style="{{b.st}}">{{b.code}}</button></sc-for>
+</div>
+</sc-for>
+<sc-if value="{{z.lane}}" hint-placeholder-val="{{true}}"><div style="height:22px;border-radius:6px;background:repeating-linear-gradient(90deg,#E6E4DE 0 24px,transparent 24px 40px);opacity:0.8" aria-hidden="true"></div></sc-if>
+</div>
+</sc-for>
+</section>
+
+<aside class="card" style="flex:1 1 320px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="background:#0B1620;color:#F2B33D;border-radius:10px;padding:8px 14px" class="code"><span dir="ltr" style="font-size:24px">{{sel.code}}</span></span><span style="{{sel.badge}}">{{sel.stateTxt}}</span></div>
+<sc-if value="{{sel.hasCar}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="display:flex;flex-direction:column"><b style="font-size:17px">{{sel.car}}</b><span style="font-size:13px;color:#5A6670">{{sel.client}}</span></div><dc-import name="Plate" letters="{{sel.l}}" digits="{{sel.d}}" format="standard" width="110" hint-size="110px,55px"></dc-import></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:13px">
+<div style="background:#F4F3EF;border-radius:10px;padding:10px;display:flex;flex-direction:column"><span style="color:#5A6670">تاريخ الدخول</span><b>{{sel.since}}</b></div>
+<div style="background:#F4F3EF;border-radius:10px;padding:10px;display:flex;flex-direction:column"><span style="color:#5A6670">المستحق حتى اليوم</span><b>{{sel.due}}</b></div>
+</div>
+<a href="WarehouseVehicle.dc.html" style="display:flex;align-items:center;justify-content:center;height:44px;border-radius:10px;background:#0F5C4D;color:#FFFFFF;text-decoration:none;font-weight:700">فتح ملف المركبة والسجل</a>
+</div>
+</sc-if>
+<sc-if value="{{sel.empty}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:10px;color:#34424C;font-size:14px"><span>{{sel.emptyTxt}}</span><button style="height:44px;border-radius:10px;border:1px dashed #0F5C4D;background:#FFFFFF;color:#0F5C4D;font-family:inherit;font-weight:700;cursor:pointer">تخصيص لمركبة واردة</button></div>
+</sc-if>
+<div style="border-top:1px solid #F0EEE8;padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">الإشغال</span><b>{{c.pct}}</b></div>
+<div style="height:8px;border-radius:4px;background:#EEECE6;overflow:hidden"><div style="{{c.bar}}"></div></div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 'B-12' }; }
+  renderVals() {
+    const cars = [
+      ['تويوتا كامري GLE 2024','شركة الأفق','ABJ','1234','12 نوفمبر','225 ر.س'],
+      ['هيونداي توسان 2023','شركة الأفق','KZD','5580','3 نوفمبر','595 ر.س'],
+      ['نيسان صني 2021','تأمين الخليج','SED','9','28 أكتوبر','550 ر.س'],
+      ['كيا سبورتاج 2022','تأمين الخليج','RKN','7731','15 نوفمبر','140 ر.س'],
+      ['تويوتا يارس 2023','فرد','BAN','5120','10 نوفمبر','225 ر.س']
+    ];
+    // deterministic layout of states
+    const stateAt = (z, i) => {
+      if (z === 'B' && i === 11) return 'occ';
+      if ((i * 7 + z.charCodeAt(0)) % 11 === 0) return 'free';
+      if ((i * 5 + z.charCodeAt(0)) % 17 === 0) return 'res';
+      if ((i * 3 + z.charCodeAt(0)) % 23 === 0) return 'out';
+      return 'occ';
+    };
+    const Z = [ { k:'A', name:'المنطقة A · مظلّة السيارات الصغيرة', n:24 }, { k:'B', name:'المنطقة B · مظلّة 2', n:24 }, { k:'C', name:'المنطقة C · الدفع الرباعي والبيك أب', n:24 } ];
+    const fill = { occ:'background:#0F5C4D;color:#FFFFFF;border:0', free:'background:#FFFFFF;color:#5A6670;border:1.5px solid #CFCBC0', res:'background:#3F8EDB;color:#FFFFFF;border:0', out:'background:#F2B33D;color:#0E1B24;border:0' };
+    const txt = { occ:'مشغول', free:'متاح', res:'محجوز لمركبة قادمة', out:'خارج مؤقتاً · رحلة تقدير' };
+    const all = [];
+    const zones = Z.map(z => {
+      const bays = [];
+      for (let i = 0; i < z.n; i++) {
+        const code = z.k + '-' + String(i + 1).padStart(2, '0');
+        const s = stateAt(z.k, i);
+        const car = cars[(i + z.k.charCodeAt(0)) % cars.length];
+        const b = { code, s, car: code === 'B-12' ? cars[0] : car };
+        all.push(b);
+        const on = code === this.state.sel;
+        bays.push({ code, label: 'الموقع ' + code + ' · ' + txt[s], pick: () => this.setState({ sel: code }),
+          st: 'height:44px;border-radius:8px;font-family:\'Readex Pro\',sans-serif;font-size:11.5px;font-weight:600;cursor:pointer;' + fill[s] + (on ? ';outline:3px solid #0B1620;outline-offset:2px' : '') });
+      }
+      const occ = all.filter(b => b.code[0] === z.k && b.s !== 'free').length;
+      return { name: z.name, meta: occ + ' من ' + z.n + ' مستخدم', lane: z.k !== 'C', rows: [ { bays: bays.slice(0, 12) }, { bays: bays.slice(12) } ] };
+    });
+    const cnt = k => all.filter(b => b.s === k).length;
+    const pct = Math.round((all.length - cnt('free')) / all.length * 100);
+    const s = all.find(b => b.code === this.state.sel) || all[0];
+    const has = s.s === 'occ' || s.s === 'out';
+    const badges = { occ:'background:#E3EFEA;color:#0B4539', free:'background:#F0EEE8;color:#34424C', res:'background:#E7EEFA;color:#1D4A8C', out:'background:#FDF1D6;color:#6B4700' };
+    return {
+      zones,
+      c: { occ: cnt('occ'), free: cnt('free'), res: cnt('res'), out: cnt('out'), pct: pct + '%', bar: 'height:100%;background:#0F5C4D;width:' + pct + '%' },
+      sel: { code: s.code, stateTxt: txt[s.s], badge: 'font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;' + badges[s.s],
+        hasCar: has, empty: !has, emptyTxt: s.s === 'res' ? 'محجوز لطلب ST26AC31 · تصل المركبة بعد 2 م.' : 'الموقع متاح لاستقبال مركبة.',
+        car: s.car[0], client: s.car[1], l: s.car[2], d: s.car[3], since: s.car[4], due: s.car[5] }
+    };
+  }
+}
+</script>
+</body>
+</html>

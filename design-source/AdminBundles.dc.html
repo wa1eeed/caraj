@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السوبر أدمن — الباقات المجمّعة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:46px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px;background:#FFFFFF;color:#0E1B24}
+.seg{height:40px;padding:0 12px;border-radius:10px;font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+.h{font-size:15px;font-weight:700;margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="bundles" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="إعدادات المنصة" page="الباقات المجمّعة" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">الباقات المجمّعة</h1><p style="margin:6px 0 0;color:#5A6670">رحلات من عدة خدمات تُطلب بضغطة واحدة. تظهر في صفحة الخدمات بالتطبيق وفي بوابة الشركات.</p></div>
+<button style="height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">حفظ ونشر</button>
+</div>
+
+<div role="tablist" style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}"><span>{{t.name}}</span><span style="font-size:12px;opacity:0.75">{{t.sub}}</span></button></sc-for>
+<button style="height:58px;padding:0 18px;border-radius:12px;border:1.5px dashed #0F5C4D;background:#FFFFFF;color:#0F5C4D;font-family:inherit;font-weight:700;cursor:pointer">+ باقة جديدة</button>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:22px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+<label class="lbl">اسم الباقة<input class="inp" value="{{b.name}}" onChange="{{setName}}"></label>
+<label class="lbl">وصف قصير<input class="inp" value="{{b.desc}}" onChange="{{setDesc}}"></label>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><p class="h">خطوات الرحلة بالترتيب</p><span style="font-size:13px;color:#5A6670">كل خطوة تُنشئ طلباً مرتبطاً بنفس رقم الرحلة</span></div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<span style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 12px;border-radius:12px;background:#F4F3EF;border:1px solid #E6E4DE;font-size:14px;font-weight:600"><span style="width:24px;height:24px;border-radius:50%;background:#0B1620;color:#FFFFFF;font-size:12px;display:flex;align-items:center;justify-content:center">{{s.n}}</span>{{s.t}}<button onClick="{{s.remove}}" aria-label="{{s.removeLabel}}" style="width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:#912018;cursor:pointer;font-size:16px">×</button></span>
+</sc-for>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:13px;color:#5A6670;align-self:center;margin-left:4px">إضافة خطوة:</span><sc-for list="{{lib}}" as="l" hint-placeholder-count="6"><button onClick="{{l.add}}" style="height:36px;padding:0 12px;border-radius:999px;border:1px dashed #A7A399;background:#FFFFFF;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">+ {{l.t}}</button></sc-for></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:10px"><p class="h">الخصم</p>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{dtypes}}" as="d" hint-placeholder-count="3"><button class="seg" onClick="{{d.pick}}" style="{{d.st}}">{{d.t}}</button></sc-for></div>
+<sc-if value="{{showPct}}" hint-placeholder-val="{{true}}"><label class="lbl">النسبة من إجمالي الرحلة (%)<input class="inp" dir="ltr" inputmode="numeric" value="{{b.pct}}" onChange="{{setPct}}" style="text-align:right;width:160px"></label></sc-if>
+<sc-if value="{{showFree}}" hint-placeholder-val="{{false}}"><span style="font-size:13.5px;color:#34424C">تُخصم كامل قيمة خطوة النقل الأولى من فاتورة العميل.</span></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><p class="h">من يتحمّل الخصم</p>
+<div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{funders}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="{{f.st}}"><span style="{{f.radio}}"></span><span style="display:flex;flex-direction:column;text-align:right"><b style="font-size:14px">{{f.t}}</b><span style="font-size:12.5px;color:#5A6670">{{f.d}}</span></span></button></sc-for></div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:8px"><p class="h">لمن تظهر</p>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked="{{b.app}}" onChange="{{toggleApp}}" style="width:18px;height:18px">الأفراد · تطبيق الجوال</label>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked="{{b.biz}}" onChange="{{toggleBiz}}" style="width:18px;height:18px">الشركات · بوابة العميل</label></div>
+<div style="display:flex;flex-direction:column;gap:8px"><p class="h">المزوّدون المشاركون</p>
+<span style="font-size:14px;color:#34424C">{{b.provs}}</span><span style="font-size:12.5px;color:#5A6670">يُدعى المزوّد للمشاركة ويوافق من لوحته إن كان يتحمّل جزءاً من الخصم.</span></div>
+</div>
+</section>
+
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:13px;color:#5A6670;font-weight:600">معاينة في التطبيق</span>
+<div style="background:#F6F4EF;border-radius:28px;padding:18px;border:1px solid #E6E4DE">
+<div style="background:#FFFFFF;border-radius:22px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;border:1px solid #ECE7DC">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14.5px">{{b.name}}</b><span style="font-size:11px;font-weight:700;background:#E3EFEA;color:#0B4539;border-radius:999px;padding:3px 8px">{{saveTag}}</span></div>
+<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11.5px;font-weight:600;color:#34424C"><sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><span>{{s.t}}</span><sc-if value="{{s.more}}" hint-placeholder-val="{{true}}"><span style="color:#A7A399">←</span></sc-if></sc-for></div>
+<span style="font-size:12px;color:#6A747C">{{b.desc}}</span>
+</div>
+</div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;font-size:14px">
+<b style="font-size:14px">أداء الباقة · آخر 30 يوماً</b>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">رحلات مطلوبة</span><b>{{b.uses}}</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">تكلفة الخصم على المنصة</span><b>{{b.cost}}</b></div>
+<sc-if value="{{hidden}}" hint-placeholder-val="{{false}}"><span style="color:#9A5B00;font-weight:600;font-size:13px">الباقة غير منشورة لأي فئة.</span></sc-if>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { sel: 0, b: [
+      { name:'مسافر', desc:'نقل للمستودع، تخزين، ثم إعادة للمنزل في الموعد', steps:['نقل','تخزين','نقل'], dt:'pct', pct:12, fund:'shared', app:true, biz:true, provs:'النقل الآمن · مستودعات الشرقية', uses:64, cost:'3,410 ر.س' },
+      { name:'بيع بلا عناء', desc:'نفحصها في منزلك وننقلها للساحة مجاناً', steps:['فحص','نقل','إدراج في مزاد'], dt:'free', pct:0, fund:'platform', app:true, biz:false, provs:'مزادات الخليج · النقل الآمن', uses:21, cost:'3,150 ر.س' },
+      { name:'صيانة', desc:'نوصلها للورشة وتعود لك بعد الإصلاح', steps:['نقل','انتظار','نقل'], dt:'pct', pct:8, fund:'provider', app:true, biz:true, provs:'النقل الآمن · ناقلات الحجاز', uses:38, cost:'0 ر.س' }
+    ] };
+  }
+  renderVals() {
+    const S = this.state, i = S.sel, b = S.b[i];
+    const upd = patch => { const a = S.b.slice(); a[i] = { ...b, ...patch }; this.setState({ b: a }); };
+    const LIB = ['نقل','تخزين','فحص','إدراج في مزاد','نقل ملكية','انتظار'];
+    const DT = [['pct','نسبة مئوية'],['free','نقل مجاني'],['none','بلا خصم']];
+    const F = [['platform','المنصة','يُخصم من رسوم المنصة على المزوّد'],['shared','مناصفة مع المزوّد','نصف من رسوم المنصة ونصف من سعر المزوّد'],['provider','المزوّد','يقدّمه المزوّد ضمن تسعيره بعد موافقته']];
+    const on = 'background:#0B1620;color:#FFFFFF;border:0', off = 'background:#FFFFFF;color:#0E1B24;border:1px solid #DAD7CE';
+    const tag = b.dt === 'pct' ? 'وفّر ' + b.pct + '%' : b.dt === 'free' ? 'نقل مجاني' : 'بلا خصم';
+    return {
+      tabs: S.b.map((x, k) => ({ name: x.name || 'بلا اسم', sub: (x.dt === 'pct' ? x.pct + '%' : x.dt === 'free' ? 'نقل مجاني' : 'بلا خصم') + ' · ' + x.steps.length + ' خطوات',
+        pick: () => this.setState({ sel: k }), st: 'height:58px;padding:0 18px;border-radius:12px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;' + (k === i ? on : off) })),
+      b, saveTag: tag,
+      setName: e => upd({ name: e.target.value }), setDesc: e => upd({ desc: e.target.value }),
+      setPct: e => upd({ pct: Math.min(50, parseInt(String(e.target.value).replace(/\D/g, ''), 10) || 0) }),
+      steps: b.steps.map((t, k) => ({ t, n: k + 1, more: k < b.steps.length - 1, removeLabel: 'حذف خطوة ' + t, remove: () => upd({ steps: b.steps.filter((_, j) => j !== k) }) })),
+      lib: LIB.map(t => ({ t, add: () => upd({ steps: b.steps.concat([t]) }) })),
+      dtypes: DT.map(([k, t]) => ({ t, pick: () => upd({ dt: k }), st: k === b.dt ? on : off })),
+      showPct: b.dt === 'pct', showFree: b.dt === 'free',
+      funders: F.map(([k, t, d]) => ({ t, d, pick: () => upd({ fund: k }),
+        radio: 'width:18px;height:18px;border-radius:50%;box-sizing:border-box;flex-shrink:0;' + (k === b.fund ? 'border:5px solid #0F5C4D' : 'border:2px solid #A7A399'),
+        st: 'display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-family:inherit;cursor:pointer;width:100%;' + (k === b.fund ? 'background:#F1F7F4;border:1px solid #0F5C4D' : 'background:#FFFFFF;border:1px solid #E6E4DE') })),
+      toggleApp: () => upd({ app: !b.app }), toggleBiz: () => upd({ biz: !b.biz }),
+      hidden: !b.app && !b.biz
+    };
+  }
+}
+</script>
+</body>
+</html>

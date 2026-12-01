@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — الطلبات الجماعية والاعتمادات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:11px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:11px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px}
+.sm{height:36px;padding:0 12px;border-radius:9px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="bulk" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الأسطول" page="الطلبات الجماعية والاعتمادات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">الطلبات الجماعية والاعتمادات</h1><p style="margin:6px 0 0;color:#5A6670">ارفع أسطولك من ملف واحد، أو أنشئ طلبات لعشرات المركبات دفعة واحدة.</p></div>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for>
+</div>
+</div>
+
+<sc-if value="{{isUp}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:1 1 320px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="border:2px dashed #A7A399;border-radius:14px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0F5C4D" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"></path></svg><b>fleet_riyadh_nov.xlsx</b><span style="font-size:13px;color:#5A6670">24 صفاً · رُفع قبل دقيقة</span><button class="sm" style="border:1px solid #DAD7CE;background:#FFFFFF;margin-top:4px">استبدال الملف</button></div>
+<a href="#" style="font-size:13.5px;font-weight:600">تنزيل القالب الفارغ (Excel)</a>
+<div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">ماذا نفعل بهذه المركبات؟</b>
+<sc-for list="{{acts}}" as="a" hint-placeholder-count="3"><button onClick="{{a.pick}}" style="{{a.st}}"><span style="{{a.radio}}"></span><span style="display:flex;flex-direction:column;text-align:right"><b style="font-size:14px">{{a.t}}</b><span style="font-size:12.5px;color:#5A6670">{{a.d}}</span></span></button></sc-for>
+</div>
+<button style="height:48px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">{{go}}</button>
+</section>
+<section class="card" style="flex:999 1 560px;min-width:0;overflow:hidden">
+<div style="padding:14px 18px;display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid #F0EEE8;font-size:14px"><span style="color:#0B6B4F;font-weight:700">✓ 21 جاهزة</span><span style="color:#9A5B00;font-weight:700">2 تحتاج تأكيد</span><span style="color:#912018;font-weight:700">1 خطأ</span></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">#</th><th class="th">اللوحة</th><th class="th">الطراز كما في الملف</th><th class="th">مطابقة الكتالوج</th><th class="th">رقم الهيكل</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<tr><td class="td">1</td><td class="td"><dc-import name="Plate" letters="ABJ" digits="1234" format="standard" width="80" hint-size="80px,40px"></dc-import></td><td class="td">Camry GLE 2024</td><td class="td">تويوتا › كامري › GLE</td><td class="td code" dir="ltr" style="text-align:right">4T1B11HK5RU123456</td><td class="td"><span style="color:#0B6B4F;font-weight:600">✓ جاهزة</span></td></tr>
+<tr><td class="td">2</td><td class="td"><dc-import name="Plate" letters="KZD" digits="5580" format="standard" width="80" hint-size="80px,40px"></dc-import></td><td class="td">Tuscon 2023</td><td class="td"><span style="background:#FDF1D6;border-radius:6px;padding:2px 6px">هيونداي › توسان ؟</span></td><td class="td code" dir="ltr" style="text-align:right">KM8J33A40PU221904</td><td class="td"><button class="sm" style="border:1px solid #E0A526;background:#FDF6E7;color:#6B4700">تأكيد المطابقة</button></td></tr>
+<tr><td class="td">3</td><td class="td"><dc-import name="Plate" letters="TNR" digits="3307" format="standard" width="80" hint-size="80px,40px"></dc-import></td><td class="td">Hilux GLX 2022</td><td class="td">تويوتا › هايلكس › GLX</td><td class="td code" dir="ltr" style="text-align:right">MR0HA3CD6N0098124</td><td class="td"><span style="color:#0B6B4F;font-weight:600">✓ جاهزة</span></td></tr>
+<tr><td class="td">4</td><td class="td"><span style="font-size:13px;color:#912018" dir="ltr">ABQ 12</span></td><td class="td">Elantra 2022</td><td class="td">هيونداي › إلنترا</td><td class="td code" dir="ltr" style="text-align:right">KMHLS41DXNU117745</td><td class="td"><span style="color:#912018;font-weight:600">حرف Q غير معتمد في اللوحات</span></td></tr>
+<tr><td class="td">5</td><td class="td"><dc-import name="Plate" letters="NTR" digits="219" format="standard" width="80" hint-size="80px,40px"></dc-import></td><td class="td">Patrol LE</td><td class="td"><span style="background:#FDF1D6;border-radius:6px;padding:2px 6px">سنة الصنع ناقصة</span></td><td class="td code" dir="ltr" style="text-align:right">JN8AY2NE9M9381102</td><td class="td"><button class="sm" style="border:1px solid #E0A526;background:#FDF6E7;color:#6B4700">اختيار السنة</button></td></tr>
+</tbody></table></div>
+<div style="padding:12px 18px;font-size:13px;color:#5A6670">يظهر هنا 5 من 24 صفاً. الحروف والأرقام تُطبَّع آلياً إلى الشكل المعتمد للوحات.</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isAp}}" hint-placeholder-val="{{false}}">
+<section class="card" style="overflow:hidden">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الطلب</th><th class="th">طلبه</th><th class="th">الخدمة</th><th class="th">المركبات</th><th class="th">مركز التكلفة</th><th class="th">المبلغ</th><th class="th">سبب الاعتماد</th><th class="th"></th></tr></thead>
+<tbody><sc-for list="{{ap}}" as="r" hint-placeholder-count="3"><tr>
+<td class="td code" dir="ltr" style="text-align:right">{{r.id}}</td><td class="td">{{r.by}}</td><td class="td">{{r.svc}}</td><td class="td">{{r.n}}</td><td class="td">{{r.cc}}</td><td class="td" style="font-weight:700">{{r.amt}}</td><td class="td" style="color:#5A6670">{{r.why}}</td>
+<td class="td"><sc-if value="{{r.open}}" hint-placeholder-val="{{true}}"><div style="display:flex;gap:6px"><button class="sm" onClick="{{r.no}}" style="border:1px solid #F0C9C3;background:#FFFFFF;color:#912018">رفض</button><button class="sm" onClick="{{r.ok}}" style="border:0;background:#0F5C4D;color:#FFFFFF">اعتماد</button></div></sc-if><sc-if value="{{r.closed}}" hint-placeholder-val="{{false}}"><span style="{{r.badge}}">{{r.res}}</span></sc-if></td>
+</tr></sc-for></tbody>
+</table></div>
+</section>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'up', a: 1, res: {} }; }
+  renderVals() {
+    const S = this.state;
+    const T = [['up','رفع جماعي'],['ap','بانتظار اعتمادي (3)']];
+    const A = [['إضافة إلى أسطولي فقط','تُنشأ ملفات المركبات بلا طلبات'],['نقل جماعي','من الفرع إلى مستودع واحد · عروض لكل الدفعة'],['تخزين جماعي','باقة واحدة لكل المركبات · تاريخ دخول موحّد']];
+    const goTxt = ['إضافة 21 مركبة','طلب عروض نقل لـ 21 مركبة','طلب عروض تخزين لـ 21 مركبة'];
+    const AP = [
+      ['TR26AM21','ريم · فرع الدمام','نقل جماعي','6','فرع الدمام','4,830 ر.س','يتجاوز ميزانية المركز'],
+      ['ST26AD07','سلطان · أسطول الرياض','تخزين شهري','12','أسطول الرياض','11,730 ر.س','أعلى من 5,000 · المالية'],
+      ['TR26AM22','ريم · فرع الدمام','نقل','1','فرع الدمام','1,138.50 ر.س','أعلى من 1,000'],
+      ['ST26AC45','النقل الآمن · أنشأه المزوّد','تخزين شهري','1','فرع العليا','690 ر.س','طلب من المزوّد · تأكيدكم مطلوب']
+    ];
+    return {
+      tabs: T.map(([k, t]) => ({ t, pick: () => this.setState({ t: k }), st: 'height:36px;padding:0 14px;border-radius:8px;border:0;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;' + (k === S.t ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      isUp: S.t === 'up', isAp: S.t === 'ap',
+      acts: A.map(([t, d], i) => ({ t, d, pick: () => this.setState({ a: i }),
+        radio: 'width:18px;height:18px;border-radius:50%;box-sizing:border-box;flex-shrink:0;' + (i === S.a ? 'border:5px solid #0F5C4D' : 'border:2px solid #A7A399'),
+        st: 'display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-family:inherit;cursor:pointer;width:100%;' + (i === S.a ? 'background:#F1F7F4;border:1px solid #0F5C4D' : 'background:#FFFFFF;border:1px solid #E6E4DE') })),
+      go: goTxt[S.a],
+      ap: AP.map(r => { const v = S.res[r[0]]; return { id:r[0], by:r[1], svc:r[2], n:r[3], cc:r[4], amt:r[5], why:r[6], open: !v, closed: !!v,
+        res: v === 'ok' ? 'معتمد · أُرسل للمزوّدين' : 'مرفوض · أُشعر مقدّم الطلب',
+        badge: 'font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;' + (v === 'ok' ? 'background:#E3EFEA;color:#0B4539' : 'background:#F0EEE8;color:#5A6670'),
+        ok: () => this.setState({ res: { ...S.res, [r[0]]: 'ok' } }), no: () => this.setState({ res: { ...S.res, [r[0]]: 'no' } }) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

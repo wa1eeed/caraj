@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — إدارة التخزين</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.c{background:#FFFFFF;border-radius:20px}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px"><a href="AppTrack.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><b class="t" style="font-size:20px;font-weight:600;flex:1">تخزين توسان</b></div>
+<div style="flex:1;overflow:hidden;padding:14px 20px 20px;display:flex;flex-direction:column;gap:12px">
+<div class="c" style="overflow:hidden"><img src="/_blob/e34437368822e8a6b94c734485efe088" alt="هيونداي توسان 2023" style="width:100%;height:150px;object-fit:cover">
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">هيونداي توسان 2023</b><span style="{{stPill}}">{{st}}</span></div>
+<span style="font-size:12.5px;color:#6A747C"><span dir="ltr">ST26AC31</span> · مستودعات الشرقية · الموقع C-03 · باقة مميّز</span>
+<a href="AppStorageRenewal.dc.html" style="font-size:12.5px;color:#0F5C4D;font-weight:600;text-decoration:none">التجديد التلقائي 2 ديسمبر · مدى •• 4410 ←</a>
+<div style="display:flex;justify-content:space-between;font-size:13px"><span>من 2 نوفمبر حتى {{end}}</span><b>{{left}}</b></div>
+<div style="height:8px;border-radius:4px;background:#F0ECE3;overflow:hidden"><div style="{{bar}}"></div></div>
+</div></div>
+<sc-if value="{{choose}}" hint-placeholder-val="{{true}}">
+<div class="c" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+<b style="font-size:15px">ماذا تريد؟</b>
+<sc-for list="{{acts}}" as="a" hint-placeholder-count="3"><button onClick="{{a.pick}}" style="{{a.st}}"><b style="font-size:14px">{{a.t}}</b><span style="font-size:12px;color:#6A747C">{{a.d}}</span></button></sc-for>
+</div>
+<div class="c" style="padding:12px 14px;display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">آخر ما حدث</b><span style="font-size:12.5px;color:#4A5761">• فحص الدخول: 8 صور · لا أضرار جديدة · 2 نوفمبر</span><span style="font-size:12.5px;color:#4A5761">• غسيل شهري ضمن الباقة · 16 نوفمبر</span></div>
+</sc-if>
+<sc-if value="{{isExt}}" hint-placeholder-val="{{false}}">
+<div class="c" style="padding:14px;display:flex;flex-direction:column;gap:10px"><b style="font-size:15px">تمديد الباقة</b>
+<div style="display:flex;gap:6px"><sc-for list="{{months}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" style="{{m.st}}">{{m.t}}</button></sc-for></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>{{extTxt}}</span><b class="t">{{extAmt}}</b></div>
+<a href="AppCheckout.dc.html" style="height:52px;border-radius:16px;background:#0B1620;color:#FFFFFF;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">الدفع والتمديد</a>
+<button onClick="{{back}}" style="border:0;background:transparent;font-family:inherit;color:#34424C;padding:8px;cursor:pointer">رجوع</button></div>
+</sc-if>
+<sc-if value="{{isOut}}" hint-placeholder-val="{{false}}">
+<div class="c" style="padding:14px;display:flex;flex-direction:column;gap:10px"><b style="font-size:15px">{{outTitle}}</b>
+<span style="font-size:13px;color:#4A5761;line-height:1.7">{{outBody}}</span>
+<div style="background:#F6F4EF;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px"><span>الموعد: الأحد 1 ديسمبر · 4 – 6 م</span><span>{{outFee}}</span></div>
+<a href="{{outHref}}" style="height:52px;border-radius:16px;background:#0B1620;color:#FFFFFF;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">{{outCta}}</a>
+<button onClick="{{back}}" style="border:0;background:transparent;font-family:inherit;color:#34424C;padding:8px;cursor:pointer">رجوع</button></div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { mode: 'choose', m: 1 }; }
+  renderVals() {
+    const pill = (bg, c) => 'font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:' + bg + ';color:' + c;
+    const T = { ok:['#E3EFEA','#0B4539'], warn:['#FDF1D6','#6B4700'], bad:['#FBE4DD','#912018'], info:['#E7EEFA','#1D4A8C'], pur:['#F3E8F7','#6B2C85'], neu:['#F0EEE8','#34424C'] };
+    const P = k => pill(T[k][0], T[k][1]);
+    const S = this.state;
+    const A = [['ext','تمديد الباقة','شهر أو أكثر بنفس السعر · 850 ر.س/شهر'],['pick','سأستلمها بنفسي','حجز موعد وتصريح خروج برمز تحقق'],['deliver','أوصلوها لي','طلب نقل من المستودع إلى عنوانك']];
+    const out = S.mode === 'pick' || S.mode === 'deliver';
+    return {
+      st: 'في المستودع', stPill: P('ok'), end: '2 ديسمبر', left: 'تبقّى 3 أيام', bar: 'height:100%;border-radius:4px;background:#D98A1F;width:90%',
+      choose: S.mode === 'choose', isExt: S.mode === 'ext', isOut: out,
+      acts: A.map(([k,t,d]) => ({ t, d, pick: () => this.setState({ mode: k }), st: 'display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:right;padding:12px 14px;border-radius:16px;border:1px solid #E6E2D8;background:#FFFFFF;font-family:inherit;color:#0B1620;cursor:pointer' })),
+      months: [1,2,3].map(n => ({ t: n === 1 ? 'شهر' : n === 2 ? 'شهران' : '3 أشهر', pick: () => this.setState({ m: n }), st: 'flex:1;height:44px;border-radius:14px;font-family:inherit;font-weight:700;cursor:pointer;' + (S.m === n ? 'background:#0B1620;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#0B1620;border:1px solid #E6E2D8') })),
+      extTxt: 'حتى ' + ['2 يناير','2 فبراير','2 مارس'][S.m - 1] + ' · + الضريبة', extAmt: (850 * S.m).toLocaleString('en-US') + ' ر.س',
+      back: () => this.setState({ mode: 'choose' }),
+      outTitle: S.mode === 'pick' ? 'استلام من المستودع' : 'توصيل إلى عنوانك',
+      outBody: S.mode === 'pick' ? 'يجهّز المستودع سيارتك عند البوابة. يصلك رمز تحقق، تعطيه للموظف بعد معاينة السيارة، ويُغلق التخزين.' : 'نُنشئ طلب نقل من المستودع إلى «المنزل». يسلّم المستودعُ السيارة للسائق برمز، وتستلمها أنت برمز آخر.',
+      outFee: S.mode === 'pick' ? 'بلا رسوم إضافية' : 'النقل 150 ر.س + الضريبة · من النقل الآمن',
+      outHref: S.mode === 'pick' ? 'AppTrack.dc.html' : 'AppCheckout.dc.html', outCta: S.mode === 'pick' ? 'تأكيد الموعد' : 'متابعة للدفع'
+    };
+  }
+}
+</script>
+</body>
+</html>

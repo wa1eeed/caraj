@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اللوحة السعودية — الأنواع والأحجام</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="width:1100px;height:660px;box-sizing:border-box;padding:40px;background:#F4F3EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:26px;font-weight:600">مكوّن اللوحة السعودية</h1><span style="color:#5A6670;font-size:14px">SVG متجه · النسبة من viewBox · الأرقام العربية مشتقّة</span></div>
+<div style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:18px;padding:32px;display:flex;flex-direction:column;align-items:center;gap:12px">
+<dc-import name="Plate" letters="KTE" digits="4040" format="standard" width="420" hint-size="420px,210px"></dc-import>
+<span style="font-size:13px;color:#5A6670">خصوصي · اعتيادية · 420px · ك ط ع ← KTE</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px"><dc-import name="Plate" letters="ZEA" digits="999" format="standard" width="220" hint-size="220px,110px"></dc-import><span style="font-size:13px;color:#5A6670">اعتيادية · خصوصي · شريط أبيض</span></div>
+<div style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px"><dc-import name="Plate" letters="XXX" digits="777" type="transport" format="standard" width="220" hint-size="220px,110px"></dc-import><span style="font-size:13px;color:#5A6670">اعتيادية · نقل خفيف · شريط أزرق</span></div>
+<div style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px"><dc-import name="Plate" letters="TBE" digits="3150" type="truck" format="standard" width="220" hint-size="220px,110px"></dc-import><span style="font-size:13px;color:#5A6670">اعتيادية · شاحنة · شريط أصفر</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":660}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

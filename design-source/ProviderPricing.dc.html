@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزوّد — إعدادات التسعير</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.nv{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;color:#C3CDD4;text-decoration:none;font-size:15px;font-weight:500}
+.nv:hover{background:#1B2C36;color:#FFFFFF}
+.nh{font-size:12px;color:#8696A1;padding:14px 14px 4px;font-weight:600}
+.th{text-align:right;font-size:13px;color:#5A6670;font-weight:600;padding:12px 16px;border-bottom:1px solid #E6E4DE;white-space:nowrap}
+.td{padding:10px 16px;border-bottom:1px solid #EEECE6;font-size:14px;white-space:nowrap}
+.mini{height:40px;width:120px;border:1px solid #CFCBC0;border-radius:8px;padding:0 10px;font-family:inherit;font-size:14px;background:#FFFFFF}
+.tabb{height:44px;padding:0 18px;border-radius:10px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="provider" active="pricing" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المنشأة" page="إعدادات التسعير" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">إعدادات التسعير</h1><p style="margin:6px 0 0;color:#5A6670">أسعارك تظهر للعميل عند الطلب، وفي تفاصيل المركبة لديك ولدى العميل ومشرف المنصة.</p></div>
+<button style="height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">حفظ التغييرات</button>
+</div>
+<div role="tablist" style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button class="tabb" role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for>
+</div>
+
+<sc-if value="{{isT}}" hint-placeholder-val="{{true}}">
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;overflow:hidden">
+<div style="padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<div><h2 style="margin:0;font-size:18px">أسعار النقل بين المدن</h2><span style="color:#5A6670;font-size:13px">المدن من القائمة المعتمدة لدى المنصة · السعر للمركبة الواحدة</span></div>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked="{{vat}}" onChange="{{toggleVat}}" style="width:18px;height:18px">احتساب ضريبة القيمة المضافة 15%</label>
+</div>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">من</th><th class="th">إلى</th><th class="th">سيدان</th><th class="th">دفع رباعي / بيك أب</th><th class="th">رحلة تقدير (ذهاب وعودة)</th><th class="th">{{vatHead}}</th><th class="th">مفعّل</th></tr></thead>
+<tbody>
+<sc-for list="{{routes}}" as="r" hint-placeholder-count="6">
+<tr><td class="td"><select class="mini"><option>{{r.from}}</option></select></td><td class="td"><select class="mini"><option>{{r.to}}</option></select></td><td class="td"><input class="mini" value="{{r.a}}"></td><td class="td"><input class="mini" value="{{r.b}}"></td><td class="td"><input class="mini" value="{{r.c}}"></td><td class="td" style="color:#5A6670">{{r.inc}}</td><td class="td"><input type="checkbox" checked aria-label="مفعّل" style="width:18px;height:18px"></td></tr>
+</sc-for>
+</tbody></table>
+</div>
+<div style="padding:16px 20px"><button style="height:42px;padding:0 16px;border-radius:10px;border:1px dashed #0F5C4D;background:#FFFFFF;color:#0F5C4D;font-family:inherit;font-weight:700;cursor:pointer">+ إضافة مسار</button></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isS}}" hint-placeholder-val="{{false}}">
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;overflow:hidden">
+<div style="padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<div><h2 style="margin:0;font-size:18px">أسعار التخزين حسب نوع المركبة</h2><span style="color:#5A6670;font-size:13px">أنواع المركبات من كتالوج المنصة · الأسعار غير شاملة للضريبة</span></div>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked="{{vat}}" onChange="{{toggleVat}}" style="width:18px;height:18px">احتساب ضريبة القيمة المضافة 15%</label>
+</div>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">نوع المركبة</th><th class="th">السعر اليومي</th><th class="th">السعر الشهري</th><th class="th">شامل الضريبة (يومي / شهري)</th><th class="th">الاحتساب الافتراضي</th></tr></thead>
+<tbody>
+<sc-for list="{{storage}}" as="s" hint-placeholder-count="5">
+<tr><td class="td" style="font-weight:600">{{s.t}}</td><td class="td"><input class="mini" value="{{s.d}}"></td><td class="td"><input class="mini" value="{{s.m}}"></td><td class="td" style="color:#5A6670">{{s.inc}}</td><td class="td"><select class="mini"><option>يومي حتى 25 يوماً ثم شهري</option><option>يومي</option><option>شهري</option></select></td></tr>
+</sc-for>
+</tbody></table>
+</div>
+<div style="padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">رسوم الدخول والجرد<input class="mini" value="50 ر.س" style="width:auto"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">تجهيز خروج مؤقت<input class="mini" value="30 ر.س" style="width:auto"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">أيام السماح المجانية<input class="mini" value="0" style="width:auto"></label>
+</div>
+</section>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 't', vat: true }; }
+  renderVals() {
+    const v = this.state.vat;
+    const f = n => n.toLocaleString('en-US') + ' ر.س';
+    const inc = n => v ? f(Math.round(n * 1.15)) : '—';
+    const R = [['الرياض','الرياض',180,240,300],['الرياض','الخرج',260,320,0],['الرياض','القصيم',650,780,0],['الرياض','الدمام',850,990,0],['الرياض','جدة',1450,1700,0],['الدمام','الخبر',150,200,260]];
+    const S = [['سيدان',25,600],['هاتشباك',22,550],['دفع رباعي SUV',35,850],['بيك أب',35,850],['فان',45,1100]];
+    const tabs = [{ k:'t', t:'النقل' }, { k:'s', t:'التخزين' }];
+    return {
+      tabs: tabs.map(t => ({ t: t.t, pick: () => this.setState({ tab: t.k }), st: t.k === this.state.tab ? 'background:#0E1B24;color:#FFFFFF;border:1px solid #0E1B24' : 'background:#FFFFFF;color:#0E1B24;border:1px solid #CFCBC0' })),
+      isT: this.state.tab === 't', isS: this.state.tab === 's',
+      vat: v, toggleVat: () => this.setState({ vat: !v }),
+      vatHead: v ? 'سيدان شامل الضريبة' : 'الضريبة غير مفعّلة',
+      routes: R.map(r => ({ from:r[0], to:r[1], a:f(r[2]), b:f(r[3]), c: r[4] ? f(r[4]) : '—', inc: inc(r[2]) })),
+      storage: S.map(s => ({ t:s[0], d:f(s[1]), m:f(s[2]), inc: v ? f(Math.round(s[1]*1.15)) + ' / ' + f(Math.round(s[2]*1.15)) : '—' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

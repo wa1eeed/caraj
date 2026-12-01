@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — فتح مطالبة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.lbl{font-size:14px;font-weight:700}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px">
+<a href="AppCarFile.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<div style="display:flex;flex-direction:column"><b class="t" style="font-size:20px;font-weight:600">الإبلاغ عن مشكلة</b><span style="font-size:12.5px;color:#6A747C">TR26AM09 · سُلّمت أمس 4:31 م</span></div>
+</div>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{true}}">
+<div style="flex:1;padding:16px 20px 0;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+<div style="display:flex;gap:6px"><sc-for list="{{types}}" as="k" hint-placeholder-count="3"><button onClick="{{k.pick}}" style="{{k.st}}">{{k.t}}</button></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">قارن بصور الاستلام</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="position:relative;border-radius:14px;overflow:hidden;height:118px"><img src="/_blob/87dde0eb6cf935068264fc2181d57d42" alt="صورة الاستلام" style="width:100%;height:100%;object-fit:cover"><span style="position:absolute;bottom:6px;right:6px;background:rgba(11,22,32,0.85);color:#FFFFFF;border-radius:8px;padding:2px 8px;font-size:11px">الاستلام · 9:10 ص</span></div>
+<button onClick="{{addPhoto}}" style="{{photoSt}}"><sc-if value="{{hasPhoto}}" hint-placeholder-val="{{false}}"><img src="/_blob/87dde0eb6cf935068264fc2181d57d42" alt="صورتك بعد التسليم" style="width:100%;height:100%;object-fit:cover"><span aria-hidden="true" style="position:absolute;right:58%;top:46%;width:40px;height:40px;border-radius:50%;border:3px solid #D4502F"></span></sc-if><sc-if value="{{noPhoto}}" hint-placeholder-val="{{true}}"><span style="font-size:22px">＋</span><span style="font-size:12px;font-weight:600">صوّر الضرر الآن</span></sc-if></button>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">أين الضرر؟</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{zones}}" as="z" hint-placeholder-count="6"><button onClick="{{z.toggle}}" aria-pressed="{{z.on}}" style="{{z.st}}">{{z.t}}</button></sc-for></div></div>
+<label style="display:flex;flex-direction:column;gap:6px" class="lbl">تقدير تكلفة الإصلاح (اختياري)<input value="1,200 ر.س" style="height:46px;border:1px solid #E6E2D8;border-radius:14px;padding:0 12px;font-family:inherit;font-size:15px;background:#FFFFFF"></label>
+<div style="background:#FDF6E7;border-radius:16px;padding:12px;font-size:12.5px;color:#4A3A12;line-height:1.7">يُرسل البلاغ للمزوّد مع صور الاستلام والتسليم. القرار خلال 5 أيام عمل، والتعويض يصل لمحفظتك أو بطاقتك.</div>
+</div>
+<div style="margin:10px 12px 16px"><button onClick="{{send}}" style="width:100%;height:56px;border-radius:18px;border:0;background:#0B1620;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer">إرسال البلاغ</button></div>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;padding:30px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<span style="width:88px;height:88px;border-radius:50%;background:#FDF1D6;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6B4700" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path></svg></span>
+<b class="t" style="font-size:23px;font-weight:600">استلمنا بلاغك · CL26AA05</b>
+<span style="font-size:14.5px;color:#4A5761;line-height:1.8">أرسلنا الصور للنقل الآمن، وسنبلغك بالقرار قبل 27 نوفمبر. المبلغ المعلّق للناقل موقوف حتى يُحسم البلاغ.</span>
+<a href="AppClaimDecision.dc.html" style="margin-top:auto;width:100%;height:54px;border-radius:18px;background:#0B1620;color:#FFFFFF;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">متابعة البلاغ والقرار</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { k: 0, z: { 'الباب الأمامي الأيمن': true }, photo: false, sent: false }; }
+  renderVals() {
+    const S = this.state;
+    const K = ['ضرر في السيارة','تأخير','أخرى'];
+    const Z = ['الصدام الأمامي','الصدام الخلفي','الباب الأمامي الأيمن','الباب الأمامي الأيسر','الجنوط','الزجاج'];
+    const on = 'background:#0B1620;color:#FFFFFF;border:0', off = 'background:#FFFFFF;color:#0B1620;border:1px solid #E6E2D8';
+    return {
+      open: !S.sent, sent: S.sent, send: () => this.setState({ sent: true }),
+      types: K.map((t, i) => ({ t, pick: () => this.setState({ k: i }), st: 'flex:1;height:42px;border-radius:14px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;' + (i === S.k ? on : off) })),
+      zones: Z.map(t => ({ t, on: !!S.z[t], toggle: () => this.setState({ z: { ...S.z, [t]: !S.z[t] } }), st: 'height:38px;padding:0 12px;border-radius:12px;font-family:inherit;font-weight:600;font-size:12.5px;cursor:pointer;' + (S.z[t] ? 'background:#D4502F;color:#FFFFFF;border:0' : off) })),
+      hasPhoto: S.photo, noPhoto: !S.photo, addPhoto: () => this.setState({ photo: !S.photo }),
+      photoSt: 'position:relative;height:118px;border-radius:14px;overflow:hidden;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;color:#34424C;' + (S.photo ? 'border:0;background:#E4E2DB' : 'border:1.5px dashed #A7A399;background:#FFFFFF')
+    };
+  }
+}
+</script>
+</body>
+</html>

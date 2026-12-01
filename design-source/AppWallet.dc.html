@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — رصيد مدار</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.c{background:#FFFFFF;border-radius:20px}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px"><a href="AppProfile.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><b class="t" style="font-size:20px;font-weight:600;flex:1">رصيد مدار</b></div>
+<div style="flex:1;overflow:hidden;padding:14px 20px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="background:#0B1620;color:#FFFFFF;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12.5px;color:#8FA1AD">الرصيد المتاح</span><b class="t" style="font-size:34px;font-weight:600">350.00 ر.س</b>
+<span style="font-size:12.5px;color:#C9D3DA;line-height:1.6">رصيد من استردادات وتعويضات. يُستخدم في أي طلب، أو يُعاد إلى بطاقتك الأصلية.</span>
+<div style="display:flex;gap:8px"><button onClick="{{refund}}" style="flex:1;height:44px;border-radius:14px;border:0;background:#F2B33D;color:#0B1620;font-family:inherit;font-weight:700;cursor:pointer">{{refundTxt}}</button></div>
+</div>
+<div style="display:flex;gap:6px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+<div class="c" style="overflow:hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid #F0ECE3">
+<span style="{{r.ic}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="{{r.path}}"></path></svg></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:13.5px">{{r.t}}</b><span style="font-size:11.5px;color:#6A747C">{{r.d}}</span></span>
+<b class="t" style="{{r.amtSt}}">{{r.amt}}</b></div></sc-for>
+</div>
+<span style="font-size:11.5px;color:#6A747C;line-height:1.7">الرصيد ليس محفظة دفع مسبق ولا يُشحن نقداً. يُعاد أي رصيد غير مستخدم لوسيلة الدفع الأصلية عند طلبك أو عند إغلاق الحساب.</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: 'all', req: false }; }
+  renderVals() {
+    const S = this.state;
+    const IN = 'M12 5v14M5 12l7 7 7-7', OUT = 'M12 19V5M5 12l7-7 7 7';
+    const R = [['in','تعويض مطالبة CL26AA02','قرار المنصة · 14 نوفمبر',350],['in','استرداد إلغاء TR26AK12','بعد رسوم 25 ر.س · 2 نوفمبر',143.75],['out','استُخدم في تمديد ST26AB40','28 أكتوبر',-143.75]];
+    const F = [['all','الكل'],['in','إضافات'],['out','استخدامات']];
+    return {
+      refund: () => this.setState({ req: true }), refundTxt: S.req ? '✓ طلب الإعادة للبطاقة · 3 – 5 أيام' : 'إعادة الرصيد لبطاقتي',
+      tabs: F.map(([k,t]) => ({ t, pick: () => this.setState({ f: k }), st: 'height:36px;padding:0 14px;border-radius:999px;border:0;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (S.f === k ? 'background:#0B1620;color:#FFFFFF' : 'background:#FFFFFF;color:#34424C') })),
+      rows: R.filter(r => S.f === 'all' || r[0] === S.f).map(([k,t,d,a]) => ({ t, d, path: k === 'in' ? IN : OUT,
+        ic: 'width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;' + (k === 'in' ? 'background:#E3EFEA;color:#0F5C4D' : 'background:#F0ECE3;color:#34424C'),
+        amt: (a > 0 ? '+ ' : '− ') + Math.abs(a).toFixed(2), amtSt: 'font-size:14px;font-weight:600;color:' + (a > 0 ? '#0B6B4F' : '#0B1620') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

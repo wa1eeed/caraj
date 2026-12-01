@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزوّد — طلب يدوي جديد</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="provider" active="neworder" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الطلبات" page="طلب يدوي جديد" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">طلب يدوي جديد</h1><p style="margin:6px 0 0;color:#5A6670">لعميل حضر مباشرة أو مركبة لديك أصلاً: شركة مسجّلة، شركة غير مسجّلة، أو فرد. يُعامل كأي طلب في المنصة.</p></div>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;flex-wrap:wrap"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="h2">1. العميل</h2><span class="muted">لمن تحتفظ بالمركبة أو تنقلها</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ctypes}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+
+<sc-if value="{{isReg}}" hint-placeholder-val="{{true}}">
+<label class="lbl">ابحث في الشركات المسجّلة<input class="inp" value="الأفق" aria-describedby="regh"><span id="regh" class="muted" style="font-weight:400">بالاسم أو السجل التجاري أو رقم العميل CO</span></label>
+<sc-for list="{{regs}}" as="r" hint-placeholder-count="2"><button onClick="{{r.pick}}" style="{{r.st}}"><span style="{{r.box}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span><span style="flex:1;display:flex;flex-direction:column"><b>{{r.t}}</b><span class="muted">{{r.d}}</span></span><span style="{{r.pill}}">{{r.tag}}</span></button></sc-for>
+<div style="background:#E7EEFA;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:#1D4A8C"><b>يتطلب تأكيد الشركة.</b> يصل الطلب لبوابة شركة الأفق (نورة السبيعي) لتأكيده قبل بدء الاحتساب. الفوترة على حسابها الآجل في مدار حسب سلسلة اعتمادها.</div>
+</sc-if>
+
+<sc-if value="{{isExtCo}}" hint-placeholder-val="{{false}}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<label class="lbl">اسم المنشأة<input class="inp" value="مؤسسة الريان لتأجير السيارات"></label>
+<label class="lbl">السجل التجاري<input class="inp" value="1010 447 812"><span style="{{crSt}}">{{crTxt}}</span></label>
+<label class="lbl">الرقم الضريبي<input class="inp" value="3104 5521 8800 003"></label>
+<label class="lbl">اسم المسؤول<input class="inp" value="ماجد السبيعي"></label>
+<label class="lbl">جوال المسؤول<input class="inp" dir="ltr" value="+966 55 904 1182" style="text-align:right"></label>
+<label class="lbl">البريد للفواتير<input class="inp" dir="ltr" value="accounts@alrayan.sa" style="text-align:right"></label>
+</div>
+<button onClick="{{verifyCr}}" class="btn2" style="align-self:flex-start;height:38px">التحقق من السجل عبر واثق</button>
+</sc-if>
+
+<sc-if value="{{isInd}}" hint-placeholder-val="{{false}}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<label class="lbl">الاسم الكامل<input class="inp" value="سلطان بن فهد العنزي"></label>
+<label class="lbl">رقم الهوية أو الإقامة<input class="inp" dir="ltr" value="10•• ••• 4471" style="text-align:right"><span class="muted" style="font-weight:400">يُحفظ مشفّراً ويظهر مقنّعاً</span></label>
+<label class="lbl">الجوال<input class="inp" dir="ltr" value="+966 50 771 2093" style="text-align:right"></label>
+<label class="lbl">البريد (اختياري)<input class="inp" dir="ltr" placeholder="name@email.com" style="text-align:right"></label>
+</div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#FAFAF8;border-radius:12px;padding:12px 14px">
+<span style="flex:1;min-width:220px;font-size:13.5px;line-height:1.7"><b>موافقة العميل برمز تحقق.</b> يصل للعميل رمز عبر Authentica يؤكد به رقمه وموافقته على الشروط وحفظ بياناته.</span>
+<button onClick="{{otp}}" style="{{otpSt}}">{{otpTxt}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{notReg}}" hint-placeholder-val="{{false}}">
+<button onClick="{{invT}}" aria-pressed="{{inv}}" style="{{invSt}}"><span style="{{invBox}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span><span style="flex:1;display:flex;flex-direction:column;text-align:right"><b>{{invTitle}}</b><span class="muted">{{invDesc}}</span></span></button>
+<span class="muted">عملاء سابقون: <a href="ProviderCustomers.dc.html">اختر من قائمة عملائك</a> بدل إعادة الإدخال.</span>
+</sc-if>
+</section>
+
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2">2. المركبة</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label class="lbl">رقم الهيكل (VIN)<input class="inp" dir="ltr" value="KMHLS41DXNU117745" style="text-align:right"><span style="font-size:12.5px;color:#0B6B4F;font-weight:600">✓ فُكّ تلقائياً: هيونداي إلنترا 2022</span></label>
+<label class="lbl">الماركة والطراز<select class="inp"><option>هيونداي · إلنترا · Smart</option></select></label>
+<label class="lbl">سنة الصنع<input class="inp" value="2022"></label>
+<label class="lbl">نوع الهيكل<select class="inp"><option>سيدان</option><option>دفع رباعي SUV</option><option>بيك أب</option></select></label>
+<label class="lbl">اللون<input class="inp" value="رمادي"></label>
+<label class="lbl">نوع اللوحة<select class="inp"><option>خصوصي</option><option>نقل خفيف</option><option>شاحنة</option></select></label>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+<label class="lbl" style="width:140px">حروف اللوحة<input class="inp" dir="ltr" value="RKB" style="text-align:right"></label>
+<label class="lbl" style="width:140px">أرقام اللوحة<input class="inp" dir="ltr" value="7340" style="text-align:right"></label>
+<dc-import name="Plate" letters="RKB" digits="7340" format="standard" width="110" hint-size="110px,55px"></dc-import>
+<span class="muted" style="flex:1;min-width:200px">إن كانت المركبة مسجّلة في المنصة لعميل آخر يُرفض الإدخال ويُطلب تحويلها من مالكها.</span>
+</div>
+</section>
+
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2">3. تفاصيل {{svcName}}</h2>
+<sc-if value="{{isSt}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{units}}" as="u" hint-placeholder-count="3"><button onClick="{{u.pick}}" style="{{u.st}}">{{u.t}}</button></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label class="lbl">تاريخ الدخول<input class="inp" value="اليوم · 19 نوفمبر 2026"></label>
+<label class="lbl">المدة المتوقعة<input class="inp" value="{{durVal}}"></label>
+<label class="lbl">السعر (من جدول تسعيرك)<input class="inp" value="{{rateVal}}"><span class="muted" style="font-weight:400">تعديله يتطلب سبباً ويظهر للعميل</span></label>
+<label class="lbl">المستودع والموقع<select class="inp"><option>فرع السلي · يُحدد عند الجرد</option></select></label>
+</div>
+</sc-if>
+<sc-if value="{{isOt}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{otTypes}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" style="{{o.st}}">{{o.t}}</button></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label class="lbl">العميل هو<select class="inp"><option>البائع (مالك المركبة)</option><option>المشتري</option></select></label>
+<label class="lbl">الطرف الآخر<input class="inp" value="فيصل الحربي"></label>
+<label class="lbl">جوال الطرف الآخر<input class="inp" dir="ltr" value="+966 54 ••• 3310" style="text-align:right"></label>
+<label class="lbl">سعر البيع (للعقد)<input class="inp" value="44,000 ر.س"></label>
+</div>
+<span class="muted">يُرسل لكل طرف رابط لرفع مستنداته والتوقيع عبر النفاذ. لا يُرفع الطلب للجهة قبل اكتمال المستندات الإلزامية لهذا النوع (من «المستندات والأتعاب»).</span>
+</sc-if>
+<sc-if value="{{isTr}}" hint-placeholder-val="{{false}}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label class="lbl">من<input class="inp" value="الرياض · حي الملقا"></label>
+<label class="lbl">إلى<input class="inp" value="الرياض · مستودعات الشرقية، السلي"></label>
+<label class="lbl">الموعد<input class="inp" value="اليوم · 4 – 6 م"></label>
+<label class="lbl">السعر (من جدول المدن)<input class="inp" value="180 ر.س · سيدان داخل الرياض"></label>
+</div>
+<span class="muted">للمسارات متعددة الوجهات أو الطلبات المتكررة اطلب من العميل استخدام بوابته أو التطبيق.</span>
+</sc-if>
+<label class="lbl">ملاحظات داخلية<input class="inp" placeholder="مثال: المفتاح الاحتياطي مع العميل"></label>
+</section>
+
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">4. الفوترة والدفع</h2>
+<sc-for list="{{pays}}" as="p" hint-placeholder-count="3"><button onClick="{{p.pick}}" style="{{p.st}}"><span style="{{p.dot}}"></span><span style="flex:1;display:flex;flex-direction:column;text-align:right"><b>{{p.t}}</b><span class="muted">{{p.d}}</span></span></button></sc-for>
+</section>
+</div>
+
+<aside class="card" style="flex:1 1 320px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:10px;position:sticky;top:20px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h2">ملخص الطلب</h2><b class="t" dir="ltr">{{code}}</b></div>
+<sc-for list="{{sum}}" as="x" hint-placeholder-count="6"><div style="{{x.st}}"><span>{{x.t}}</span><b style="text-align:left">{{x.v}}</b></div></sc-for>
+<span class="muted" style="line-height:1.7">{{feeNote}}</span>
+<div style="display:flex;flex-direction:column;gap:4px"><sc-for list="{{checks}}" as="k" hint-placeholder-count="4"><span style="{{k.st}}">{{k.m}} {{k.t}}</span></sc-for></div>
+<sc-if value="{{ready}}" hint-placeholder-val="{{false}}"><a href="{{nextHref}}" class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none;height:48px">{{nextTxt}}</a></sc-if>
+<sc-if value="{{notReady}}" hint-placeholder-val="{{true}}"><span style="height:48px;border-radius:10px;background:#DAD7CE;color:#34424C;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px">{{blockTxt}}</span></sc-if>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1550}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { svc: 'st', ott: 0, ct: 'ind', reg: 0, cr: false, otp: false, inv: true, unit: 'month', pay: 0 }; }
+  renderVals() {
+    const tabSt = on => 'height:38px;padding:0 14px;border-radius:9px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C');    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';    const seg = (on) => 'height:40px;padding:0 14px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#0E1B24;color:#FFFFFF;border:1px solid #0E1B24' : 'background:#FFFFFF;color:#34424C;border:1px solid #CFCBC0');
+    const chk = on => 'width:22px;height:22px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;' + (on ? 'background:#0F5C4D' : 'background:#FFFFFF;border:1.5px solid #A7A399');
+    const rowBtn = 'display:flex;align-items:flex-start;gap:10px;text-align:right;padding:12px 14px;border-radius:12px;border:1px solid #E6E4DE;background:#FFFFFF;font-family:inherit;color:#0E1B24;cursor:pointer;font-size:13.5px;line-height:1.6';
+    const S = this.state, st = S.svc === 'st', ot = S.svc === 'ot';
+    const OTT = [['شركة إلى فرد',350],['شركة إلى شركة',350],['مركبة مرهونة',500]];
+    const CT = [['reg','شركة مسجّلة في مدار'],['ext','شركة غير مسجّلة'],['ind','عميل فرد']];
+    const R = [['شركة الأفق لتأجير السيارات','CO26AB02 · الرياض · حساب آجل','عميل لديك'],['تأمين الخليج','CO26AA05 · الرياض · حساب آجل','جديد عليك']];
+    const U = [['day','يومي · 25 ر.س'],['month','شهري · 600 ر.س'],['pkg','باقة للأفراد']];
+    const unitPrice = { day: 25, month: 600, pkg: 850 }[S.unit];
+    const qty = S.unit === 'day' ? 10 : 1;
+    const net = st ? unitPrice * qty : ot ? OTT[S.ott][1] : 180;
+    const vat = net * 0.15;
+    const PAYS = S.ct === 'reg' ? [['على حساب الشركة في مدار','آجل 30 يوماً · فاتورة شهرية إلكترونية · بعد تأكيد الشركة']] :
+      [['رابط دفع عبر مدار','يُرسل للعميل برسالة · يُحجز المبلغ حتى التسليم'], [st ? 'الدفع عند الخروج' : 'الدفع عند التسليم','تُحتسب المستحقات ويُسلَّم رابط الدفع قبل الخروج · لا خروج قبل السداد'], ['تحويل بنكي أو نقداً (يُسجَّل يدوياً)','تصدر الفاتورة من المنصة ويُرفق إثبات الدفع']];
+    const pay = Math.min(S.pay, PAYS.length - 1);
+    const custOk = S.ct === 'reg' ? true : S.ct === 'ext' ? S.cr : S.otp;
+    const checks = [['بيانات العميل', custOk], ['المركبة: VIN واللوحة', true], [st ? 'مدة وسعر التخزين' : ot ? 'نوع العملية والطرف الآخر' : 'المسار والموعد', true], ['طريقة الفوترة', true]];
+    const ready = checks.every(c => c[1]);
+    const custName = S.ct === 'reg' ? R[S.reg][0] : S.ct === 'ext' ? 'مؤسسة الريان لتأجير السيارات (غير مسجّلة)' : 'سلطان بن فهد العنزي (فرد)';
+    return {
+      tabs: [['st','طلب تخزين'],['tr','طلب نقل'],['ot','نقل ملكية']].map(([k,t]) => ({ t, on: S.svc === k, pick: () => this.setState({ svc: k }), st: tabSt(S.svc === k) })),
+      isSt: st, isTr: S.svc === 'tr', isOt: ot, svcName: st ? 'التخزين' : ot ? 'نقل الملكية' : 'النقل',
+      otTypes: OTT.map(([t], i) => ({ t, pick: () => this.setState({ ott: i }), st: seg(S.ott === i) })),
+      ctypes: CT.map(([k,t]) => ({ t, on: S.ct === k, pick: () => this.setState({ ct: k, pay: 0 }), st: seg(S.ct === k) })),
+      isReg: S.ct === 'reg', isExtCo: S.ct === 'ext', isInd: S.ct === 'ind', notReg: S.ct !== 'reg',
+      regs: R.map(([t,d,tag], i) => { const on = S.reg === i; return { t, d, tag, pill: pill(i === 0 ? 'ok' : 'info'), pick: () => this.setState({ reg: i }), box: chk(on), st: rowBtn + ';align-items:center;' + (on ? 'background:#F1F7F4;border-color:#B9D6CB' : '') }; }),
+      crTxt: S.cr ? '✓ سجل نشط · مطابق للاسم (واثق)' : 'لم يُتحقق بعد', crSt: 'font-size:12.5px;font-weight:600;color:' + (S.cr ? '#0B6B4F' : '#9A5B00'),
+      verifyCr: () => this.setState({ cr: true }),
+      otp: () => this.setState({ otp: true }), otpTxt: S.otp ? '✓ وافق العميل · 09:42 ص' : 'إرسال رمز الموافقة',
+      otpSt: 'height:40px;padding:0 14px;border-radius:10px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;' + (S.otp ? 'background:#E3EFEA;color:#0B4539;border:0' : 'background:#0F5C4D;color:#FFFFFF;border:0'),
+      inv: S.inv, invT: () => this.setState({ inv: !S.inv }), invBox: chk(S.inv), invSt: rowBtn + ';align-items:center;' + (S.inv ? 'background:#F1F7F4;border-color:#B9D6CB' : ''),
+      invTitle: S.ct === 'ind' ? 'دعوة العميل لتطبيق مدار' : 'دعوة المنشأة للتسجيل في مدار',
+      invDesc: S.ct === 'ind' ? 'يرى سيارته وصور الجرد وفواتيره ويطلب الخروج من التطبيق. يُربط الطلب بحسابه تلقائياً برقم الجوال.' : 'عند تسجيلها تُربط طلباتها ومركباتها لديك بحسابها تلقائياً بالسجل التجاري.',
+      units: U.filter(u => S.ct === 'ind' || u[0] !== 'pkg').map(([k,t]) => ({ t: k === 'pkg' ? 'باقة مميّز · 850 ر.س/شهر' : t, pick: () => this.setState({ unit: k }), st: seg(S.unit === k) })),
+      durVal: S.unit === 'day' ? '10 أيام' : 'شهر قابل للتجديد', rateVal: S.unit === 'day' ? '25 ر.س / يوم · سيدان' : S.unit === 'pkg' ? '850 ر.س / شهر · باقة مميّز' : '600 ر.س / شهر · سيدان',
+      pays: PAYS.map(([t,d], i) => ({ t, d, pick: () => this.setState({ pay: i }), dot: 'width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:3px;' + (pay === i ? 'border:6px solid #0F5C4D' : 'border:2px solid #A7A399'), st: rowBtn + (pay === i ? ';background:#F1F7F4;border-color:#B9D6CB' : '') })),
+      code: st ? 'ST26AC45' : ot ? 'OT26AA53' : 'TR26AM31',
+      sum: [ ['العميل', custName], ['المركبة', 'هيونداي إلنترا 2022 · RKB 7340'], [st ? 'السعر' : ot ? 'العملية' : 'المسار', st ? (S.unit === 'day' ? '25 × 10 أيام' : S.unit === 'pkg' ? 'باقة مميّز شهرياً' : '600 شهرياً') : ot ? OTT[S.ott][0] + ' · أتعاب' : 'الملقا ← السلي'], ['قبل الضريبة', fmt(net)], ['الضريبة 15%', fmt(vat)], ['الإجمالي', fmt(net + vat)] ]
+        .map(([t,v], i) => ({ t, v, st: 'display:flex;justify-content:space-between;gap:10px;font-size:13.5px;' + (i === 5 ? 'border-top:1px solid #E6E4DE;padding-top:8px;font-size:15px' : '') })),
+      feeNote: (st ? 'رسوم المنصة على هذا الطلب: 5% من إيراد التخزين' : ot ? 'رسوم المنصة على هذا الطلب: 20 ر.س + الضريبة' : 'رسوم المنصة على هذا الطلب: 15 ر.س + الضريبة') + '، تُخصم في التسوية. الطلب اليدوي يُعامل كأي طلب: له رقم وسجل وفاتورة إلكترونية. تظهر تبويبات الخدمات حسب الوحدات المفعّلة لمنشأتك.',
+      checks: checks.map(([t,v]) => ({ t, m: v ? '✓' : '○', st: 'font-size:13px;color:' + (v ? '#0B6B4F' : '#9A5B00') })),
+      ready, notReady: !ready,
+      blockTxt: S.ct === 'ind' ? 'بانتظار موافقة العميل برمز التحقق' : 'تحقق من السجل التجاري أولاً',
+      nextHref: st ? 'WarehouseIntake.dc.html' : ot ? 'Ownership.dc.html' : 'ProviderTracking.dc.html',
+      nextTxt: S.ct === 'reg' ? 'إرسال للشركة للتأكيد' : st ? 'حفظ ومتابعة لجرد الدخول' : ot ? 'حفظ وطلب المستندات من الطرفين' : 'حفظ وإسناد سائق'
+    };
+  }
+}
+</script>
+</body>
+</html>

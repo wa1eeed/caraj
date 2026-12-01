@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المستودع — الخروج والفوترة الشهرية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:11px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px}
+.sm{height:36px;padding:0 12px;border-radius:9px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="storage" active="exits" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="التخزين" page="الخروج والفوترة" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">الخروج والفوترة الشهرية</h1><p style="margin:6px 0 0;color:#5A6670">لا تخرج مركبة إلا لطرف موثّق: ناقل مسند أو مشترٍ أو مالك، برمز تحقق يصله على جواله.</p></div>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for>
+</div>
+</div>
+<sc-if value="{{isEx}}" hint-placeholder-val="{{true}}">
+<section class="card" style="overflow:hidden">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">المركبة</th><th class="th">الموقع</th><th class="th">نوع الخروج</th><th class="th">يستلمها</th><th class="th">الموعد</th><th class="th">الإجراء</th></tr></thead>
+<tbody><sc-for list="{{ex}}" as="e" hint-placeholder-count="4"><tr>
+<td class="td"><div style="display:flex;align-items:center;gap:10px"><img src="{{e.img}}" alt="" style="width:64px;height:42px;border-radius:8px;object-fit:cover"><span style="display:flex;flex-direction:column"><b>{{e.car}}</b><span class="code" dir="ltr" style="font-size:12px;color:#5A6670;text-align:right">{{e.id}}</span></span></div></td>
+<td class="td code" dir="ltr" style="text-align:right">{{e.bay}}</td><td class="td"><span style="{{e.kindSt}}">{{e.kind}}</span></td><td class="td">{{e.who}}</td><td class="td">{{e.when}}</td>
+<td class="td"><button class="sm" onClick="{{e.next}}" style="{{e.btnSt}}">{{e.btn}}</button></td>
+</tr></sc-for></tbody>
+</table></div>
+<div style="padding:12px 18px;font-size:13px;color:#5A6670">الخروج النهائي يغلق احتساب التخزين ويُضاف لفاتورة الشهر. الخروج المؤقت لا يوقف الاحتساب.</div>
+</section>
+</sc-if>
+<sc-if value="{{isBill}}" hint-placeholder-val="{{false}}">
+<section class="card" style="overflow:hidden">
+<div style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #F0EEE8"><div><h2 style="margin:0;font-size:17px">فواتير التخزين · نوفمبر 2026</h2><span style="font-size:13px;color:#5A6670">تُصدر آلياً آخر يوم في الشهر. المسوّدات قابلة للمراجعة قبلها.</span></div><button onClick="{{issue}}" style="{{issueSt}}">{{issueTxt}}</button></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">العميل</th><th class="th">المركبات</th><th class="th">أيام التخزين</th><th class="th">الباقات</th><th class="th">خدمات إضافية</th><th class="th">الإجمالي مع الضريبة</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<tr><td class="td" style="font-weight:600">تأمين الخليج</td><td class="td">118</td><td class="td">3,240</td><td class="td">شهري · أساسي</td><td class="td">جرد دخول × 22</td><td class="td" style="font-weight:700">76,590 ر.س</td><td class="td"><span style="{{billSt}}">{{billTxt}}</span></td></tr>
+<tr><td class="td" style="font-weight:600">شركة الأفق</td><td class="td">11</td><td class="td">236</td><td class="td">يومي</td><td class="td">خروج مؤقت × 2</td><td class="td" style="font-weight:700">6,859 ر.س</td><td class="td"><span style="{{billSt}}">{{billTxt}}</span></td></tr>
+<tr><td class="td" style="font-weight:600">أفراد · 83 عميلاً</td><td class="td">83</td><td class="td">1,910</td><td class="td">مدفوعة مسبقاً</td><td class="td">—</td><td class="td" style="font-weight:700">مُحصّلة</td><td class="td"><span style="font-size:12px;font-weight:700;color:#0B4539;background:#E3EFEA;border-radius:999px;padding:4px 10px">لا تحتاج فاتورة</span></td></tr>
+</tbody></table></div>
+</section>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":950}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'ex', st: { 1: 1 }, issued: false }; }
+  renderVals() {
+    const S = this.state;
+    const I = { camry:'/_blob/6d485106e211762173ac5fb3b6aa5a2b', tucson:'/_blob/e34437368822e8a6b94c734485efe088', patrol:'/_blob/e707456bcb8a495925d826341bb0492d', elantra:'/_blob/87dde0eb6cf935068264fc2181d57d42' };
+    const E = [
+      ['كامري 2024','TR26AK47','B-12','مؤقت · تقدير','فهد العتيبي · النقل الآمن','اليوم 08:30',I.camry,'tmp'],
+      ['توسان 2023','AU26AB15','C-04','نهائي · بيع مزاد','المشتري عبر ناقل','بعد سداد المشتري',I.tucson,'fin'],
+      ['باترول 2021','ST26AB77','C-11','نهائي · طلب المالك','تأمين الخليج · ناقلات الحجاز','غداً 10:00',I.patrol,'fin'],
+      ['إلنترا 2022','ST26AD04','A-19','نهائي · نهاية الباقة','عبدالله الغامدي بنفسه','22 يناير',I.elantra,'fin']
+    ];
+    const FLOW = [['تجهيز للخروج','background:#FFFFFF;color:#0E1B24;border:1px solid #DAD7CE'],['تحقق برمز وتسليم','background:#0F5C4D;color:#FFFFFF;border:0'],['خرجت ✓','background:#E3EFEA;color:#0B4539;border:0']];
+    const T = [['ex','طلبات الخروج (4)'],['bill','الفوترة الشهرية']];
+    return {
+      tabs: T.map(([k, t]) => ({ t, pick: () => this.setState({ t: k }), st: 'height:36px;padding:0 14px;border-radius:8px;border:0;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;' + (k === S.t ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      isEx: S.t === 'ex', isBill: S.t === 'bill',
+      ex: E.map((e, i) => { const k = S.st[i] || 0; return { car:e[0], id:e[1], bay:e[2], kind:e[3], who:e[4], when:e[5], img:e[6],
+        kindSt: 'font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;' + (e[7] === 'tmp' ? 'background:#FDF1D6;color:#6B4700' : 'background:#E7EEFA;color:#1D4A8C'),
+        btn: FLOW[k][0], btnSt: FLOW[k][1], next: () => this.setState({ st: { ...S.st, [i]: Math.min(2, k + 1) } }) }; }),
+      issue: () => this.setState({ issued: true }), issueTxt: S.issued ? 'أُصدرت وأُرسلت ✓' : 'إصدار الفواتير الآن',
+      issueSt: 'height:42px;padding:0 16px;border-radius:10px;border:0;font-family:inherit;font-weight:700;cursor:pointer;' + (S.issued ? 'background:#E3EFEA;color:#0B4539' : 'background:#0F5C4D;color:#FFFFFF'),
+      billTxt: S.issued ? 'أُصدرت' : 'مسودة', billSt: 'font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;' + (S.issued ? 'background:#E3EFEA;color:#0B4539' : 'background:#F0EEE8;color:#34424C')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — إضافة مركبة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="vehicles" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الأسطول" page="إضافة مركبة" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">إضافة مركبة</h1><p style="margin:6px 0 0;color:#5A6670">مركبة واحدة برقم الهيكل، أو عدة مركبات من ملف. كل مركبة يُنشأ لها ملف واحد يتبعها في كل الخدمات.</p></div>
+
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2">بيانات المركبة</h2>
+<div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap"><label class="lbl" style="flex:1;min-width:240px">رقم الهيكل (VIN)<input class="inp" dir="ltr" value="5NPLS4AG2PH098812" style="text-align:right"></label><button onClick="{{decode}}" class="btn2">فكّ رقم الهيكل</button></div>
+<sc-if value="{{decoded}}" hint-placeholder-val="{{true}}"><span style="font-size:13px;color:#0B6B4F;font-weight:600">✓ من الكتالوج: هيونداي إلنترا 2023 · Smart · سيدان · بنزين · أوتوماتيك</span></sc-if>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label class="lbl">الماركة<select class="inp"><option>هيونداي</option></select></label>
+<label class="lbl">الطراز<select class="inp"><option>إلنترا</option></select></label>
+<label class="lbl">الفئة<select class="inp"><option>Smart</option></select></label>
+<label class="lbl">السنة<input class="inp" value="2023"></label>
+<label class="lbl">اللون<input class="inp" value="أبيض"></label>
+<label class="lbl">العداد (كم)<input class="inp" value="21,300"></label>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+<label class="lbl" style="width:120px">حروف اللوحة<input class="inp" dir="ltr" value="{{pl}}" style="text-align:right"></label>
+<label class="lbl" style="width:120px">الأرقام<input class="inp" dir="ltr" value="5214" style="text-align:right"></label>
+<label class="lbl" style="width:150px">نوع اللوحة<select class="inp"><option>خصوصي</option><option>نقل خفيف</option><option>شاحنة</option></select></label>
+<dc-import name="Plate" letters="BHN" digits="5214" format="standard" width="110" hint-size="110px,55px"></dc-import>
+</div>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">أين المركبة الآن؟</h2>
+<sc-for list="{{locs}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" style="{{l.st}}"><b style="font-size:14px">{{l.t}}</b><span class="muted">{{l.d}}</span></button></sc-for>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label class="lbl">مركز التكلفة<select class="inp"><option>فرع العليا</option><option>فرع الدمام</option></select></label>
+<label class="lbl">المسؤول عنها<select class="inp"><option>نورة السبيعي</option></select></label>
+</div>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">المستندات</h2>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="3"><button onClick="{{d.toggle}}" style="{{d.st}}"><span style="flex:1;display:flex;flex-direction:column;text-align:right"><b style="font-size:14px">{{d.t}}</b><span class="muted">{{d.s}}</span></span><span style="font-weight:700;color:#0F5C4D">{{d.a}}</span></button></sc-for>
+</section>
+</div>
+<aside class="card" style="flex:1 1 300px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">ملف المركبة</h2>
+<span class="muted">يُنشأ لها معرّف ثابت <b dir="ltr">VH26AD07</b> وسجل زمني يجمع كل خدماتها لاحقاً.</span>
+<button onClick="{{save}}" style="{{saveSt}}">{{saveTxt}}</button>
+<a href="ClientVehicles.dc.html" class="btn2" style="display:flex;align-items:center;justify-content:center;text-decoration:none">إلغاء</a>
+<div style="border-top:1px solid #F0EEE8;padding-top:10px;display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">إضافة عدة مركبات</b><span class="muted">قالب Excel: رقم الهيكل، اللوحة، الموقع، مركز التكلفة. تُطابق الماركة والطراز من الكتالوج تلقائياً، وتظهر الأخطاء لكل سطر قبل الحفظ.</span><a href="ClientBulk.dc.html" style="font-weight:700;font-size:13.5px">رفع ملف المركبات ←</a></div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { dec: true, loc: 0, docs: { reg: true }, saved: false }; }
+  renderVals() {
+    const S = this.state;
+    const L = [['لدى الشركة','فرع العليا · شارع التحلية'],['في مستودع على المنصة','اختر المستودع والموقع: يُربط بملفها لديهم إن كانت مسجّلة عندهم'],['في مكان آخر','عنوان أو موقع على الخريطة']];
+    const D = [['reg','الاستمارة','PDF أو صورة · تنتهي 2027/03'],['ins','وثيقة التأمين','اختياري'],['auth','تفويض قيادة','لموظف أو سائق محدد · اختياري']];
+    return {
+      decoded: S.dec, decode: () => this.setState({ dec: true }), pl: 'BHN',
+      locs: L.map(([t,d], i) => ({ t, d, pick: () => this.setState({ loc: i }), st: 'display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:right;padding:12px 14px;border-radius:12px;cursor:pointer;font-family:inherit;color:#0E1B24;' + (S.loc === i ? 'background:#F1F7F4;border:1.5px solid #0F5C4D' : 'background:#FFFFFF;border:1px solid #E6E4DE') })),
+      docs: D.map(([k,t,s0]) => { const on = !!S.docs[k]; return { t, s: on ? '✓ مرفوع · ' + s0 : s0, a: on ? 'استبدال' : 'رفع', toggle: () => this.setState({ docs: { ...S.docs, [k]: !on } }), st: 'display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;cursor:pointer;font-family:inherit;color:#0E1B24;' + (on ? 'background:#F1F7F4;border:1px solid #B9D6CB' : 'background:#FFFFFF;border:1.5px dashed #CFCBC0') }; }),
+      save: () => this.setState({ saved: true }), saveTxt: S.saved ? '✓ أُضيفت · VH26AD07' : 'حفظ المركبة',
+      saveSt: 'height:46px;border-radius:12px;border:0;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;' + (S.saved ? 'background:#E3EFEA;color:#0B4539' : 'background:#0F5C4D;color:#FFFFFF')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السوبر أدمن — كتالوج المركبات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.nv{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;color:#C3CDD4;text-decoration:none;font-size:15px;font-weight:500}
+.nv:hover{background:#1B2C36;color:#FFFFFF}
+.nh{font-size:12px;color:#8696A1;padding:14px 14px 4px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:right;font-family:inherit;font-size:15px;min-height:48px;padding:0 14px;border-radius:10px;cursor:pointer;border:0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px}
+.colh{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid #EEECE6}
+.add{height:34px;padding:0 12px;border-radius:8px;border:1px dashed #0F5C4D;background:#FFFFFF;color:#0F5C4D;font-family:inherit;font-weight:600;cursor:pointer;font-size:13px}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="catalog" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="إعدادات المنصة" page="كتالوج المركبات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">كتالوج المركبات</h1><p style="margin:6px 0 0;color:#5A6670">البراند ← الطراز ← الفئة والمواصفات. ما يُربط هنا يُعبّأ تلقائياً في نماذج كل المستخدمين.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button style="height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">استيراد من ملف</button>
+<button style="height:44px;padding:0 16px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">+ براند جديد</button>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;align-items:start">
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;overflow:hidden">
+<div class="colh"><h2 style="margin:0;font-size:16px">البراندات</h2><button class="add">+ إضافة</button></div>
+<div style="padding:8px;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{brands}}" as="b" hint-placeholder-count="5">
+<sc-if value="{{b.on}}" hint-placeholder-val="{{false}}"><button class="row" onClick="{{b.pick}}" style="background:#0E1B24;color:#FFFFFF;font-weight:600"><span>{{b.ar}} · {{b.en}}</span><span style="font-size:13px;color:#A9B6BF">{{b.count}} طرازات</span></button></sc-if>
+<sc-if value="{{b.off}}" hint-placeholder-val="{{true}}"><button class="row" onClick="{{b.pick}}" style="background:#FFFFFF;color:#0E1B24"><span>{{b.ar}} · {{b.en}}</span><span style="font-size:13px;color:#5A6670">{{b.count}} طرازات</span></button></sc-if>
+</sc-for>
+</div>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;overflow:hidden">
+<div class="colh"><h2 style="margin:0;font-size:16px">طرازات {{brand.ar}}</h2><button class="add">+ طراز</button></div>
+<div style="padding:8px;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{models}}" as="m" hint-placeholder-count="3">
+<sc-if value="{{m.on}}" hint-placeholder-val="{{false}}"><button class="row" onClick="{{m.pick}}" style="background:#E3EFEA;color:#0B4539;font-weight:700"><span>{{m.name}}</span><span style="font-size:13px">{{m.body}}</span></button></sc-if>
+<sc-if value="{{m.off}}" hint-placeholder-val="{{true}}"><button class="row" onClick="{{m.pick}}" style="background:#FFFFFF;color:#0E1B24"><span>{{m.name}}</span><span style="font-size:13px;color:#5A6670">{{m.body}}</span></button></sc-if>
+</sc-for>
+</div>
+</section>
+
+<section style="grid-column:span 2;min-width:0;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;overflow:hidden">
+<div class="colh"><h2 style="margin:0;font-size:16px">{{brand.ar}} › {{model.name}} — العلاقات المرتبطة</h2><button style="height:36px;padding:0 14px;border-radius:8px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">حفظ</button></div>
+<div style="padding:20px;display:flex;flex-direction:column;gap:22px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C">الاسم بالعربية<input value="{{model.name}}" style="height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C">الاسم بالإنجليزية<input dir="ltr" value="{{model.en}}" style="height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px;text-align:right"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C">سنوات الصنع<input dir="ltr" value="{{model.years}}" style="height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px;text-align:right"></label>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;font-size:14px">شكل الهيكل <span style="color:#5A6670;font-weight:500">(يُعبّأ تلقائياً ولا يُعدّله العميل)</span></span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{bodies}}" as="x" hint-placeholder-count="6"><span class="pill" style="{{x.st}}">{{x.t}}</span></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;font-size:14px">أنواع الوقود المسموحة</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{fuels}}" as="x" hint-placeholder-count="5"><span class="pill" style="{{x.st}}">{{x.t}}</span></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;font-size:14px">ناقل الحركة</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{trans}}" as="x" hint-placeholder-count="3"><span class="pill" style="{{x.st}}">{{x.t}}</span></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;font-size:14px">الفئات (Trims)</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{model.trims}}" as="x" hint-placeholder-count="4"><span class="pill" dir="ltr" style="background:#F0EEE8;color:#0E1B24">{{x.t}}</span></sc-for><button class="add">+ فئة</button></div></div>
+<div style="background:#F4F3EF;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;font-size:14px">معاينة: ما يراه العميل عند اختيار هذا الطراز</span>
+<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:#34424C">
+<span style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:8px;padding:8px 12px">الشكل: <b>{{model.body}}</b> (مقفل)</span>
+<span style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:8px;padding:8px 12px">الوقود: قائمة من {{fuelCount}}</span>
+<span style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:8px;padding:8px 12px">ناقل الحركة: قائمة من {{transCount}}</span>
+<span style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:8px;padding:8px 12px">التسعير يُحتسب حسب: <b>{{model.body}}</b></span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { b: 0, m: 0 }; }
+  renderVals() {
+    const B = [
+      { ar:'تويوتا', en:'Toyota', models:[
+        { name:'كامري', en:'Camry', body:'سيدان', years:'2018 – 2026', fuel:['بنزين','هايبرد'], tr:['أوتوماتيك'], trims:['LE','GLE','SE','Grande'] },
+        { name:'لاندكروزر', en:'Land Cruiser', body:'دفع رباعي SUV', years:'2016 – 2026', fuel:['بنزين','ديزل'], tr:['أوتوماتيك'], trims:['GX','GXR','VX','VXR'] },
+        { name:'هايلكس', en:'Hilux', body:'بيك أب', years:'2016 – 2026', fuel:['بنزين','ديزل'], tr:['أوتوماتيك','يدوي'], trims:['Single Cab','Double Cab','GLX'] } ] },
+      { ar:'هيونداي', en:'Hyundai', models:[
+        { name:'إلنترا', en:'Elantra', body:'سيدان', years:'2019 – 2026', fuel:['بنزين'], tr:['أوتوماتيك'], trims:['Smart','Comfort','Premium'] },
+        { name:'توسان', en:'Tucson', body:'دفع رباعي SUV', years:'2019 – 2026', fuel:['بنزين','هايبرد'], tr:['أوتوماتيك'], trims:['Smart','Comfort','Limited'] } ] },
+      { ar:'نيسان', en:'Nissan', models:[
+        { name:'باترول', en:'Patrol', body:'دفع رباعي SUV', years:'2015 – 2026', fuel:['بنزين'], tr:['أوتوماتيك'], trims:['XE','SE','LE','Platinum'] },
+        { name:'صني', en:'Sunny', body:'سيدان', years:'2018 – 2026', fuel:['بنزين'], tr:['أوتوماتيك','يدوي'], trims:['S','SV','SL'] },
+        { name:'نافارا', en:'Navara', body:'بيك أب', years:'2017 – 2026', fuel:['بنزين','ديزل'], tr:['أوتوماتيك','يدوي'], trims:['SE','LE'] } ] },
+      { ar:'إيسوزو', en:'Isuzu', models:[
+        { name:'دي ماكس', en:'D-Max', body:'بيك أب', years:'2018 – 2026', fuel:['ديزل','بنزين'], tr:['يدوي','أوتوماتيك'], trims:['S','LS'] } ] },
+      { ar:'شيفروليه', en:'Chevrolet', models:[
+        { name:'تاهو', en:'Tahoe', body:'دفع رباعي SUV', years:'2017 – 2026', fuel:['بنزين'], tr:['أوتوماتيك'], trims:['LS','LT','Z71','High Country'] } ] }
+    ];
+    const bi = this.state.b, mi = Math.min(this.state.m, B[bi].models.length - 1);
+    const model = B[bi].models[mi];
+    const on = 'background:#0F5C4D;color:#FFFFFF';
+    const off = 'background:#FFFFFF;color:#5A6670;border:1px solid #CFCBC0';
+    const pills = (all, sel) => all.map(t => ({ t, st: sel.includes(t) ? on : off }));
+    return {
+      brands: B.map((b, i) => ({ ar:b.ar, en:b.en, count:b.models.length, on:i===bi, off:i!==bi, pick:() => this.setState({ b:i, m:0 }) })),
+      brand: B[bi],
+      models: B[bi].models.map((m, i) => ({ name:m.name, body:m.body, on:i===mi, off:i!==mi, pick:() => this.setState({ m:i }) })),
+      model: { ...model, trims: model.trims.map(t => ({ t })) },
+      bodies: pills(['سيدان','هاتشباك','دفع رباعي SUV','بيك أب','فان','كوبيه'], [model.body]),
+      fuels: pills(['بنزين','ديزل','هايبرد','كهربائي','غاز'], model.fuel),
+      trans: pills(['أوتوماتيك','يدوي','CVT'], model.tr),
+      fuelCount: model.fuel.join(' / '),
+      transCount: model.tr.join(' / ')
+    };
+  }
+}
+</script>
+</body>
+</html>

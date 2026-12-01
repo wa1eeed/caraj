@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — سيارة في المزاد</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.chip{font-size:12px;font-weight:600;background:#FFFFFF;border-radius:999px;padding:6px 10px;display:inline-flex;align-items:center;gap:5px}
+.btn{height:54px;border-radius:18px;border:0;font-family:inherit;font-weight:700;font-size:15.5px;cursor:pointer;width:100%}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;height:250px;flex-shrink:0">
+<img src="/_blob/6d485106e211762173ac5fb3b6aa5a2b" alt="تويوتا كامري GLE 2024" style="width:100%;height:100%;object-fit:cover;display:block">
+<a href="AppAuctions.dc.html" aria-label="رجوع" style="position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<span style="position:absolute;top:22px;left:16px;background:#D4502F;color:#FFFFFF;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700">{{timer}}</span>
+<span style="position:absolute;bottom:12px;left:12px;background:rgba(11,22,32,0.8);color:#FFFFFF;border-radius:999px;padding:5px 10px;font-size:12px">1 / 14 صورة</span>
+</div>
+<div style="flex:1;margin-top:-22px;position:relative;background:#F6F4EF;border-radius:26px 26px 0 0;padding:18px 20px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><b class="t" style="font-size:21px;font-weight:600">تويوتا كامري GLE 2024</b><div style="font-size:12.5px;color:#6A747C;margin-top:2px">AU26AB14 · مزادات الخليج · الرياض</div></div></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">18,420 كم</span><span class="chip">بنزين · أوتوماتيك</span><span class="chip">أبيض لؤلؤي</span><span class="chip" style="color:#0B4539">✓ تقرير فحص</span></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center"><span style="width:44px;height:44px;border-radius:12px;background:#E3EFEA;color:#0B4539;display:flex;align-items:center;justify-content:center;font-family:'Readex Pro',sans-serif;font-weight:700">9.1</span><span style="flex:1;font-size:13px;line-height:1.6"><b>تقرير الفحص:</b> المحرك والقير سليمان · خدش سطحي في الصدام الخلفي · <a href="#" style="font-weight:600">التقرير كاملاً</a></span></div>
+
+<div style="background:#0B1620;color:#FFFFFF;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#8FA1AD">{{bidLabel}}</span><b class="t" style="font-size:28px;color:#F2B33D">{{cur}}</b></div><span style="font-size:12.5px;color:{{meColor}};font-weight:700">{{meTxt}}</span></div>
+
+<sc-if value="{{sDep}}" hint-placeholder-val="{{true}}">
+<span style="font-size:13px;color:#A9B6BF;line-height:1.7">للمزايدة ادفع عربوناً مسترداً 2,000 ر.س. يُسترد آلياً إن لم تفز، ويُخصم من السعر إن فزت.</span>
+<button class="btn" onClick="{{payDep}}" style="background:#F2B33D;color:#0B1620">ادفع العربون والمزايدة</button>
+</sc-if>
+<sc-if value="{{sBid}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;align-items:center;gap:10px"><button aria-label="إنقاص" onClick="{{down}}" style="width:52px;height:52px;border-radius:16px;border:0;background:#1E3341;color:#FFFFFF;font-size:22px;cursor:pointer">−</button><b class="t" style="flex:1;text-align:center;font-size:22px">{{my}}</b><button aria-label="زيادة" onClick="{{up}}" style="width:52px;height:52px;border-radius:16px;border:0;background:#1E3341;color:#FFFFFF;font-size:22px;cursor:pointer">+</button></div>
+<button class="btn" onClick="{{place}}" style="background:#F2B33D;color:#0B1620">زايد بـ {{my}}</button>
+<button onClick="{{end}}" style="border:0;background:transparent;color:#8FA1AD;font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline">محاكاة انتهاء المزاد</button>
+</sc-if>
+<sc-if value="{{sWon}}" hint-placeholder-val="{{false}}">
+<span style="font-size:13.5px;color:#BFE3D5;line-height:1.7">فزت بالسيارة. سدّد المتبقي خلال 48 ساعة، ويتولّى مزوّد المزاد نقل الملكية باسمك.</span>
+<div style="display:flex;justify-content:space-between;font-size:13.5px"><span style="color:#A9B6BF">المتبقي بعد العربون + العمولة</span><b>{{rest}}</b></div>
+<div style="display:flex;gap:6px"><sc-for list="{{deliv}}" as="d" hint-placeholder-count="2"><button onClick="{{d.pick}}" style="{{d.st}}">{{d.t}}</button></sc-for></div>
+<a href="AppCheckout.dc.html" style="height:54px;border-radius:18px;background:#F2B33D;color:#0B1620;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">سداد المتبقي</a>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { s: 'dep', top: 87000, my: 87500, mine: false, dv: 0 }; }
+  renderVals() {
+    const S = this.state;
+    const f = n => n.toLocaleString('en-US') + ' ر.س';
+    const fee = Math.round(S.top * 0.025);
+    return {
+      sDep: S.s === 'dep', sBid: S.s === 'bid', sWon: S.s === 'won',
+      timer: S.s === 'won' ? 'انتهى المزاد' : 'ينتهي بعد 2ي 11س',
+      bidLabel: S.s === 'won' ? 'سعر الفوز' : 'أعلى مزايدة · 42 مزايدة',
+      cur: f(S.top), my: f(S.my),
+      meTxt: S.s === 'won' ? 'أنت الفائز' : S.mine ? 'أنت الأعلى الآن' : S.s === 'bid' ? 'لم تزايد بعد' : '',
+      meColor: S.mine || S.s === 'won' ? '#3FB68B' : '#A9B6BF',
+      payDep: () => this.setState({ s: 'bid' }),
+      up: () => this.setState({ my: S.my + 500 }), down: () => this.setState({ my: Math.max(S.top + 500, S.my - 500) }),
+      place: () => this.setState({ top: S.my, mine: true, my: S.my + 500 }),
+      end: () => this.setState({ s: S.mine ? 'won' : 'bid' }),
+      rest: f(S.top - 2000 + fee) + ' (عمولة المشتري 2.5%)',
+      deliv: ['أستلمها بنفسي','انقلها لمنزلي +180'].map((t, i) => ({ t, pick: () => this.setState({ dv: i }), st: 'flex:1;height:42px;border-radius:12px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;' + (i === S.dv ? 'background:#FFFFFF;color:#0B1620;border:0' : 'background:transparent;color:#FFFFFF;border:1px solid #2A3B47') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مدار — تسجيل الدخول</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.ps{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid #E6E4DE;background:#FFFFFF;text-decoration:none;color:#0E1B24;min-height:44px}
+.ps:hover{border-color:#0F5C4D;background:#F7FBF9;color:#0E1B24}
+.pi{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<section style="flex:1 1 480px;background:#0B1620;color:#FFFFFF;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;box-sizing:border-box">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#FFFFFF"><span style="width:40px;height:40px;border-radius:12px;background:#0F5C4D;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5" fill="#F2B33D"></circle></svg></span><span style="font-family:'Readex Pro',sans-serif;font-weight:700;font-size:24px">مدار</span></a>
+<div style="display:flex;flex-direction:column;gap:24px;max-width:520px">
+<h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:44px;line-height:1.25;font-weight:600">منصة واحدة لكل أطراف رحلة المركبة.</h1>
+<p style="margin:0;color:#A9B6BF;font-size:18px;line-height:1.8">العملاء والناقلون والمستودعات وشركات المزادات ونقل الملكية، كلٌّ في لوحته وبصلاحياته، على ملف مركبة واحد.</p>
+<div style="background:#132330;border:1px solid #1E3341;border-radius:18px;padding:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+<dc-import name="Plate" letters="ZEA" digits="999" format="standard" width="150" hint-size="150px,75px"></dc-import>
+<div style="display:flex;flex-direction:column;gap:4px;font-size:14px"><span style="color:#A9B6BF">آخر حركة</span><b>دخلت مستودعات الشرقية · B-12</b><span style="color:#A9B6BF">ST26AC12 · قبل 4 دقائق</span></div>
+</div>
+</div>
+<span style="color:#6F8492;font-size:13px">نموذج أولي للعرض · البيانات تجريبية</span>
+</section>
+
+<section style="flex:1 1 520px;padding:56px;display:flex;flex-direction:column;gap:28px;box-sizing:border-box;max-width:720px">
+<div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:30px;font-weight:600">تسجيل الدخول</h2><p style="margin:0;color:#5A6670">برقم الجوال أو البريد المسجّل لدى منشأتك.</p></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">الجوال أو البريد الإلكتروني<input dir="ltr" placeholder="05XXXXXXXX" style="height:50px;border:1px solid #CFCBC0;border-radius:12px;padding:0 14px;font-family:inherit;font-size:16px;text-align:right;background:#FFFFFF"></label>
+<button style="height:52px;border-radius:12px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer">إرسال رمز التحقق</button>
+<a href="AuthRecovery.dc.html" style="font-size:14px;font-weight:600">الدخول بالبريد وكلمة المرور · نسيت كلمة المرور؟</a>
+<span style="font-size:13px;color:#5A6670">لا تملك حساباً؟ <a href="Register.dc.html">سجّل منشأتك كمزوّد</a> أو <a href="ClientHome.dc.html">افتح حساب شركة</a></span>
+</div>
+<div style="display:flex;align-items:center;gap:12px;color:#5A6670;font-size:13px"><span style="flex:1;height:1px;background:#E6E4DE"></span>أو جرّب النموذج كأحد الأطراف<span style="flex:1;height:1px;background:#E6E4DE"></span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+<a class="ps" href="ClientHome.dc.html"><span class="pi" style="background:#E3EFEA;color:#0B4539"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12"></path></svg></span><span><b>شركة عميلة</b><br><span style="font-size:13px;color:#5A6670">نورة · شركة الأفق لتأجير السيارات</span></span></a>
+<a class="ps" href="ProviderHome.dc.html"><span class="pi" style="background:#FDF1D6;color:#6B4700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"></path></svg></span><span><b>ناقل</b><br><span style="font-size:13px;color:#5A6670">خالد · النقل الآمن (نقل + تخزين)</span></span></a>
+<a class="ps" href="WarehouseBays.dc.html"><span class="pi" style="background:#E7EEFA;color:#1D4A8C"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3zM7 20v-6h10v6"></path></svg></span><span><b>مستودع</b><br><span style="font-size:13px;color:#5A6670">أحمد · مستودعات الشرقية</span></span></a>
+<a class="ps" href="Auctions.dc.html"><span class="pi" style="background:#F3E8F7;color:#6B2C85"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6M11 7l6 6M14 10l-9 9M13 21h8"></path></svg></span><span><b>مزادات ونقل ملكية</b><br><span style="font-size:13px;color:#5A6670">سعد · مزادات الخليج</span></span></a>
+<a class="ps" href="AdminOverview.dc.html"><span class="pi" style="background:#0B1620;color:#F2B33D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path></svg></span><span><b>مشرف المنصة</b><br><span style="font-size:13px;color:#5A6670">وليد · السوبر أدمن</span></span></a>
+<a class="ps" href="AppHome.dc.html"><span class="pi" style="background:#F0EEE8;color:#34424C"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg></span><span><b>فرد · التطبيق</b><br><span style="font-size:13px;color:#5A6670">عبدالله · سيارة واحدة</span></span></a>
+<a class="ps" href="AppSignup.dc.html"><span class="pi" style="background:#FDF1D6;color:#6B4700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span><b>فرد جديد · التسجيل</b><br><span style="font-size:13px;color:#5A6670">الترحيب ورمز التحقق</span></span></a>
+<a class="ps" href="DriverTasks.dc.html"><span class="pi" style="background:#F0EEE8;color:#34424C"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0116 0"></path></svg></span><span><b>سائق</b><br><span style="font-size:13px;color:#5A6670">فهد · تطبيق السائق</span></span></a>
+<a class="ps" href="AssessmentPortal.dc.html"><span class="pi" style="background:#FBE4DD;color:#912018"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M9 13l2 2 4-4"></path></svg></span><span><b>مركز تقدير</b><br><span style="font-size:13px;color:#5A6670">ماجد · مركز تقدير معتمد</span></span></a>
+<a class="ps" href="Workflow.dc.html"><span class="pi" style="background:#F0EEE8;color:#34424C"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h6v4H4zM14 14h6v4h-6zM7 10v6h7"></path></svg></span><span><b>رحلة العمل</b><br><span style="font-size:13px;color:#5A6670">المخطط الكامل للمنصة</span></span></a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

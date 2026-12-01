@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزوّد — الرئيسية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.num{font-family:'Readex Pro',sans-serif;font-size:30px;font-weight:600;line-height:1.1}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="provider" active="home" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="النقل الآمن" page="الرئيسية" action="فتح التتبّع المباشر" action-href="ProviderTracking.dc.html" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">صباح الخير، خالد</h1><p style="margin:6px 0 0;color:#5A6670">الخميس 19 نوفمبر · لديك {{pending}} طلبات جديدة بانتظار ردّك.</p></div>
+<div style="display:flex;gap:8px;align-items:center;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:8px 12px;font-size:13px"><span style="width:8px;height:8px;border-radius:50%;background:#3FB68B"></span>تستقبل الطلبات الآن<button style="margin-right:8px;height:32px;padding:0 10px;border-radius:8px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-size:13px;cursor:pointer">إيقاف مؤقت</button></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px">
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px"><span style="color:#5A6670;font-size:13px">رحلات اليوم</span><span class="num">14</span><span style="font-size:12.5px;color:#5A6670">8 مكتملة · 6 جارية</span></div>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px"><span style="color:#5A6670;font-size:13px">الالتزام بموعد الاستلام</span><span class="num" style="color:#0B6B4F">96%</span><span style="font-size:12.5px;color:#5A6670">آخر 30 يوماً</span></div>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px"><span style="color:#5A6670;font-size:13px">المركبات في المستودع</span><span class="num">212</span><span style="font-size:12.5px;color:#5A6670">من 260 موقعاً · إشغال 82%</span></div>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px;background:#0B1620;border-color:#0B1620;color:#FFFFFF"><span style="color:#A9B6BF;font-size:13px">إيراد الشهر (قبل الضريبة)</span><span class="num" style="color:#F2B33D">86,450 ر.س</span><span style="font-size:12.5px;color:#A9B6BF">رسوم المنصة المستحقة: 6,180 ر.س</span></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 520px;min-width:0;overflow:hidden">
+<div style="padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #F0EEE8"><h2 style="margin:0;font-size:18px">طلبات واردة</h2><span style="font-size:13px;color:#5A6670">يُعاد الطلب للعميل إن لم تردّ خلال 15 دقيقة</span></div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{inbox}}" as="r" hint-placeholder-count="4">
+<div style="padding:16px 20px;border-bottom:1px solid #F0EEE8;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+<span style="{{r.icon}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{r.path}}"></path></svg></span>
+<div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="code" dir="ltr">{{r.id}}</span><span style="font-size:12px;font-weight:600;color:#5A6670;background:#F0EEE8;border-radius:999px;padding:2px 8px">{{r.svc}}</span><span style="font-size:12px;color:#5A6670">{{r.client}}</span><sc-if value="{{r.ind}}" hint-placeholder-val="{{false}}"><span style="font-size:11.5px;font-weight:700;color:#6B2C85;background:#F3E8F7;border-radius:999px;padding:2px 9px;display:inline-flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect></svg>عميل فرد</span></sc-if></div>
+<span style="font-size:14px">{{r.detail}}</span>
+<span style="font-size:12.5px;color:#5A6670">{{r.car}} · {{r.when}}</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:110px"><b style="font-size:16px">{{r.price}}</b><span style="{{r.timerSt}}">{{r.timer}}</span></div>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;gap:8px"><button onClick="{{r.decline}}" style="height:42px;padding:0 14px;border-radius:10px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">اعتذار</button><button onClick="{{r.accept}}" style="height:42px;padding:0 16px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">قبول</button></div>
+</sc-if>
+<sc-if value="{{r.closed}}" hint-placeholder-val="{{false}}"><span style="{{r.resultSt}}">{{r.result}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<a href="ProviderTracking.dc.html" class="card" style="display:block;text-decoration:none;color:#FFFFFF;background:#16212A;border-color:#16212A;overflow:hidden">
+<div style="height:150px;position:relative">
+<svg aria-hidden="true" width="100%" height="150" viewBox="0 0 400 150" preserveAspectRatio="none" style="display:block"><rect width="400" height="150" fill="#16212A"></rect><path d="M0 60 L400 50 M0 110 L400 120 M90 0 L110 150 M260 0 L240 150" stroke="#24333F" stroke-width="5"></path><ellipse cx="190" cy="80" rx="140" ry="58" stroke="#2C3E4D" stroke-width="5" fill="none"></ellipse><polyline points="300,120 250,96 210,80 170,70" fill="none" stroke="#F2B33D" stroke-width="4" stroke-linecap="round"></polyline></svg>
+<span style="position:absolute;left:42%;top:44%;width:16px;height:16px;border-radius:50%;background:#F2B33D;border:3px solid #16212A"></span>
+<span style="position:absolute;left:22%;top:30%;width:16px;height:16px;border-radius:50%;background:#3FB68B;border:3px solid #16212A"></span>
+<span style="position:absolute;left:66%;top:62%;width:16px;height:16px;border-radius:50%;background:#3FB68B;border:3px solid #16212A"></span>
+</div>
+<div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><span style="display:flex;flex-direction:column"><b>التتبّع المباشر</b><span style="font-size:13px;color:#A9B6BF">3 في رحلة · 2 متاح · 3 غير متصل</span></span><span style="color:#F2B33D;font-weight:700">فتح ←</span></div>
+</a>
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px">يحتاج انتباهك</h2>
+<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;background:#D4502F;margin-top:8px;flex-shrink:0"></span><span>رخصة سلمان القحطاني تنتهي في <b>2 ديسمبر</b>.</span></div>
+<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;background:#E0A526;margin-top:8px;flex-shrink:0"></span><span><b>4 مركبات</b> بانتظار جرد الدخول في المستودع.</span></div>
+<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;background:#E0A526;margin-top:8px;flex-shrink:0"></span><span>طلبا خروج مؤقت للتقدير يُجهَّزان اليوم.</span></div>
+<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;background:#3F8EDB;margin-top:8px;flex-shrink:0"></span><span>فاتورة رسوم المنصة لشهر أكتوبر <b>مدفوعة</b>.</span></div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { res: {} }; }
+  renderVals() {
+    const P = { tr:'M3 7h11v9H3zM14 10h4l3 3v3h-7z', st:'M3 10l9-6 9 6v10H3zM7 20v-6h10v6', as:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2' };
+    const I = [
+      { id:'TR26AM18', k:'tr', svc:'نقل', client:'عبدالله الغامدي', ind:true, detail:'النرجس ← الملز، شارع الستين', car:'هيونداي إلنترا · سيدان', when:'اليوم خلال ساعتين', price:'150 ر.س', mins:14 },
+      { id:'TR26AM11', k:'tr', svc:'نقل', client:'شركة الأفق', detail:'النرجس ← مستودعات الشرقية · السلي', car:'هيونداي سوناتا · سيدان', when:'اليوم 10:00 – 12:00', price:'180 ر.س', mins:12 },
+      { id:'ST26AC31', k:'st', svc:'تخزين', client:'تأمين الخليج', detail:'3 مركبات · تخزين شهري · تصل اليوم', car:'سيدان ×2 · دفع رباعي ×1', when:'دخول بعد 2 م', price:'2,050 ر.س/شهر', mins:9 },
+      { id:'TR26AM15', k:'as', svc:'رحلة تقدير', client:'شركة الأفق', detail:'المستودع ← مركز تقدير الملز ← المستودع', car:'نيسان باترول · دفع رباعي', when:'غداً 08:30', price:'380 ر.س', mins:4 },
+      { id:'TR26AM16', k:'tr', svc:'نقل', client:'سارة القحطاني', ind:true, detail:'الرياض ← القصيم', car:'تويوتا كامري · سيدان', when:'السبت صباحاً', price:'650 ر.س', mins:14 }
+    ];
+    const R = this.state.res;
+    const set = (id, v) => this.setState({ res: { ...R, [id]: v } });
+    return {
+      pending: I.filter(r => !R[r.id]).length,
+      inbox: I.map(r => ({ ...r, ind: !!r.ind, path: P[r.k],
+        icon: 'width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;' + (r.k === 'st' ? 'background:#E7EEFA;color:#1D4A8C' : r.k === 'as' ? 'background:#F3E8F7;color:#6B2C85' : 'background:#E3EFEA;color:#0B4539'),
+        timer: R[r.id] ? '' : 'متبقٍ ' + r.mins + ' د',
+        timerSt: 'font-size:12px;font-weight:600;color:' + (r.mins <= 5 ? '#912018' : '#5A6670'),
+        open: !R[r.id], closed: !!R[r.id],
+        result: R[r.id] === 'ok' ? 'مقبول · أُسند في التتبّع' : 'تم الاعتذار',
+        resultSt: 'font-size:13px;font-weight:700;padding:8px 12px;border-radius:10px;' + (R[r.id] === 'ok' ? 'background:#E3EFEA;color:#0B4539' : 'background:#F0EEE8;color:#5A6670'),
+        accept: () => set(r.id, 'ok'), decline: () => set(r.id, 'no') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

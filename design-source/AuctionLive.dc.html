@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزادات — التشغيل المباشر</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="auction" active="live" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المزادات" page="التشغيل المباشر" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">مزاد سيارات التأجير · نوفمبر</h1><p style="margin:6px 0 0;color:#5A6670">تشغيل مباشر: اللوت الحالي، المزايدات لحظياً، الحد الأدنى، وأدوات التحكم. كل إجراء يُسجَّل.</p></div>
+<span style="font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#FBE4DD;color:#912018;font-size:13px;padding:6px 12px">● مباشر الآن</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="5"><div class="card" style="padding:14px 16px;display:flex;flex-direction:column;gap:2px"><span class="muted">{{k.t}}</span><b class="t" style="font-size:22px;font-weight:600">{{k.v}}</b></div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;overflow:hidden">
+<div style="background:#0B1620;color:#FFFFFF;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<img src="{{cur.img}}" alt="{{cur.car}}" style="width:150px;height:96px;border-radius:12px;object-fit:cover">
+<div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12.5px;color:#8FA1AD">اللوت الحالي · {{cur.lot}} · <span dir="ltr">{{cur.code}}</span></span><b class="t" style="font-size:21px;font-weight:600">{{cur.car}}</b><span style="{{resSt}}">{{resTxt}}</span></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span style="font-size:12.5px;color:#8FA1AD">أعلى مزايدة</span><b class="t" style="font-size:30px;font-weight:600;color:#F2B33D">{{high}}</b><span style="{{clockSt}}">{{clock}}</span></div>
+</div>
+<div style="padding:14px 18px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #F0EEE8">
+<button onClick="{{extend}}" class="btn2" style="height:40px">+ دقيقتان</button>
+<button onClick="{{pause}}" class="btn2" style="height:40px">{{pauseTxt}}</button>
+<button onClick="{{retract}}" class="btn2" style="height:40px;color:#912018;border-color:#E8B4A8">إلغاء آخر مزايدة (بسبب)</button>
+<span style="flex:1"></span>
+<button onClick="{{close}}" class="btn" style="height:40px">{{closeTxt}}</button>
+</div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">الوقت</th><th class="th">المزايد</th><th class="th">النوع</th><th class="th">المبلغ</th><th class="th">القناة</th><th class="th"></th></tr></thead><tbody>
+<sc-for list="{{bids}}" as="b" hint-placeholder-count="7"><tr style="{{b.rowSt}}"><td class="td" dir="ltr" style="text-align:right">{{b.at}}</td><td class="td"><b>{{b.who}}</b></td><td class="td">{{b.type}}</td><td class="td"><b class="t">{{b.amt}}</b></td><td class="td">{{b.ch}}</td><td class="td"><span style="{{b.flagSt}}">{{b.flag}}</span></td></tr></sc-for>
+</tbody></table></div>
+</section>
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="overflow:hidden">
+<div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><h2 class="h2">ترتيب الإغلاق</h2><span class="muted">إغلاق متتابع كل دقيقة</span></div>
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="6"><button onClick="{{q.pick}}" style="{{q.st}}"><img src="{{q.img}}" alt="" style="width:48px;height:34px;border-radius:6px;object-fit:cover"><span style="flex:1;display:flex;flex-direction:column;text-align:right"><b style="font-size:13.5px">{{q.lot}} · {{q.car}}</b><span class="muted">{{q.high}} · {{q.ends}}</span></span><span style="{{q.pill}}">{{q.st2}}</span></button></sc-for>
+</section>
+<section class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px">
+<h2 class="h2">تنبيهات المراقبة</h2>
+<div style="background:#FBE4DD;border-radius:10px;padding:10px 12px;font-size:13px;color:#912018;line-height:1.6"><b>نمط مشبوه:</b> مزايدان من نفس الجهاز على اللوت 14 خلال 3 دقائق. راجع قبل الإغلاق.</div>
+<div style="background:#FDF1D6;border-radius:10px;padding:10px 12px;font-size:13px;color:#6B4700;line-height:1.6">3 مزايدين وصلوا لسقف عربونهم · أُرسل لهم رابط زيادة العربون.</div>
+<span class="muted">إلغاء أي مزايدة يُسجَّل في سجل التدقيق ويراه مشرف المنصة.</span>
+</section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 0, extra: 0, paused: false, retracted: 0, closed: {} }; }
+  renderVals() {
+    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
+    const S = this.state;
+    const Q = [
+      ['لوت 14','AU26AB14','تويوتا كامري GLE 2024','/_blob/6d485106e211762173ac5fb3b6aa5a2b',[87000,86500,86000,85000,84500,83000,80000],88000],
+      ['لوت 15','AU26AB15','هيونداي توسان 2023','/_blob/e34437368822e8a6b94c734485efe088',[73500,73000,72000,70500],71000],
+      ['لوت 16','AU26AB21','نيسان باترول 2021','/_blob/e707456bcb8a495925d826341bb0492d',[158000,155000,150000],165000],
+      ['لوت 17','AU26AB22','تويوتا هايلكس 2022','/_blob/da36afb06c9937311bd591e342fe68ea',[64500,63000],60000],
+      ['لوت 18','AU26AB23','شيفروليه تاهو 2019','/_blob/1b433e0a25fbb6803d3da0e8d0d9fe43',[96000,94500],90000],
+      ['لوت 19','AU26AB24','نيسان صني 2021','/_blob/933e76f73803321549c1c644d62843e7',[],30000]
+    ];
+    const cur = Q[S.sel];
+    const bidsArr = cur[4].slice(cur === Q[0] ? S.retracted : 0);
+    const high = bidsArr[0] || 0, reserve = cur[5];
+    const W = [['سلطان الدوسري','فرد','التطبيق'],['معرض النخبة للسيارات','شركة','بوابة الشركات'],['عبدالله الغامدي','فرد','التطبيق'],['شركة الأفق','شركة','بوابة الشركات'],['ماجد الشهري','فرد','التطبيق'],['فيصل الحربي','فرد','التطبيق'],['معرض النخبة للسيارات','شركة','بوابة الشركات']];
+    const times = ['21:03:42','21:03:20','21:02:58','21:02:10','21:01:47','21:00:31','20:58:05'];
+    const closed = S.closed[S.sel];
+    const sec = 74 + S.extra * 120;
+    const clock = closed ? 'أُغلق' : S.paused ? 'متوقف مؤقتاً' : 'يُغلق بعد ' + Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+    const met = high >= reserve;
+    return {
+      kpis: [ { t:'متصلون الآن', v:'214' }, { t:'مزايدات اليوم', v:'1,382' }, { t:'لوتات أُغلقت', v:'13 من 42' }, { t:'تجاوزت الحد الأدنى', v:'11' }, { t:'قيمة المبيعات', v:'1.18 م ر.س' } ],
+      cur: { lot: cur[0], code: cur[1], car: cur[2], img: cur[3] },
+      high: high ? fmt(high) : '—',
+      resTxt: met ? '✓ تجاوز الحد الأدنى · سيُباع عند الإغلاق' : 'تحت الحد الأدنى بـ ' + fmt(reserve - high) + ' · سيُعرض على البائع',
+      resSt: 'font-size:13px;font-weight:700;color:' + (met ? '#7FD1B2' : '#F2B33D'),
+      clock, clockSt: 'font-size:13px;font-weight:700;color:' + (closed ? '#C9D3DA' : S.paused ? '#F2B33D' : '#FFFFFF'),
+      extend: () => this.setState({ extra: S.extra + 1 }), pause: () => this.setState({ paused: !S.paused }), pauseTxt: S.paused ? 'استئناف' : 'إيقاف مؤقت',
+      retract: () => { if (S.sel === 0 && S.retracted < 2) this.setState({ retracted: S.retracted + 1 }); },
+      close: () => this.setState({ closed: { ...S.closed, [S.sel]: true } }), closeTxt: closed ? (met ? 'مباع ✓' : 'أُحيل للبائع') : 'إغلاق اللوت الآن',
+      bids: bidsArr.map((a, i) => ({ at: times[i], who: W[i][0], type: W[i][1], ch: W[i][2], amt: fmt(a), flag: i === 1 && S.sel === 0 ? 'جهاز مشترك' : i === 0 ? 'الأعلى' : '', flagSt: i === 1 && S.sel === 0 ? pill('bad') : i === 0 ? pill('ok') : '', rowSt: i === 0 ? 'background:#F1F7F4' : '' })),
+      queue: Q.map((q, i) => { const h = q[4][0] || 0; const c = S.closed[i]; const st = c ? (h >= q[5] ? ['مباع','ok'] : ['للبائع','warn']) : i === S.sel ? ['الحالي','info'] : h >= q[5] ? ['فوق الحد','ok'] : ['تحت الحد','neu'];
+        return { lot: q[0], car: q[2], img: q[3], high: h ? fmt(h) : 'لا مزايدات', ends: '21:' + String(5 + i).padStart(2, '0'), st2: st[0], pill: pill(st[1]), pick: () => this.setState({ sel: i }),
+          st: 'width:100%;display:flex;gap:10px;align-items:center;padding:10px 14px;border:0;border-top:1px solid #F0EEE8;font-family:inherit;color:#0E1B24;cursor:pointer;' + (i === S.sel ? 'background:#F1F7F4' : 'background:#FFFFFF') }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

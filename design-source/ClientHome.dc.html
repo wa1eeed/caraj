@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — الرئيسية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.qa{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E6E4DE;text-decoration:none;color:#0E1B24;min-height:44px}
+.qa:hover{border-color:#0F5C4D;color:#0E1B24}
+.ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="home" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="شركة الأفق" page="الرئيسية" action="طلب جديد" action-href="ClientRequest.dc.html" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:22px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">مرحباً نورة</h1><p style="margin:6px 0 0;color:#5A6670">أسطولك اليوم: 38 مركبة · 12 طلباً مفتوحاً · إجراء واحد ينتظر موافقتك.</p></div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+<a class="qa" href="ClientRequest.dc.html"><span class="ic" style="background:#E3EFEA;color:#0B4539"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"></path></svg></span><span><b style="font-size:16px">نقل مركبة</b><br><span style="font-size:13px;color:#5A6670">وجهة واحدة أو مسار متعدد</span></span></a>
+<a class="qa" href="ClientServiceRequest.dc.html"><span class="ic" style="background:#E7EEFA;color:#1D4A8C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3zM7 20v-6h10v6"></path></svg></span><span><b style="font-size:16px">تخزين</b><br><span style="font-size:13px;color:#5A6670">يومي أو شهري لدى مستودع معتمد</span></span></a>
+<a class="qa" href="ClientAuctions.dc.html"><span class="ic" style="background:#FDF1D6;color:#6B4700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6M11 7l6 6M14 10l-9 9M13 21h8"></path></svg></span><span><b style="font-size:16px">إدراج في مزاد</b><br><span style="font-size:13px;color:#5A6670">من ملف المركبة مباشرة</span></span></a>
+<a class="qa" href="ClientServiceRequest.dc.html"><span class="ic" style="background:#F3E8F7;color:#6B2C85"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"></path></svg></span><span><b style="font-size:16px">نقل ملكية</b><br><span style="font-size:13px;color:#5A6670">إجراءات موثّقة لدى مزوّد معتمد</span></span></a>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<sc-if value="{{needsApproval}}" hint-placeholder-val="{{true}}">
+<section class="card" style="padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;border-color:#F0C9C3;background:#FFF8F6">
+<span class="ic" style="background:#FBE4E2;color:#912018"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg></span>
+<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:2px"><b>نقل ملكية كامري 2024 للمشتري بانتظار موافقتك</b><span style="font-size:13px;color:#5A6670"><span class="code" dir="ltr">OT26AA47</span> · المستندات مكتملة · أتعاب 350 ر.س + الضريبة</span></div>
+<div style="display:flex;gap:8px"><a href="ClientOrders.dc.html" style="display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:10px;border:1px solid #DAD7CE;background:#FFFFFF;color:#0E1B24;text-decoration:none;font-weight:600">التفاصيل</a><button onClick="{{approve}}" style="height:42px;padding:0 16px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">موافقة</button></div>
+</section>
+</sc-if>
+<sc-if value="{{approved}}" hint-placeholder-val="{{false}}">
+<section class="card" style="padding:16px 20px;background:#F1F7F4;border-color:#C9E2D8;color:#0B4539;font-weight:600">تمت الموافقة على OT26AA47 · أُرسل رابط سداد الرسوم الحكومية للمشتري.</section>
+</sc-if>
+
+<section class="card" style="overflow:hidden">
+<div style="padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #F0EEE8"><h2 style="margin:0;font-size:18px">طلبات جارية</h2><a href="ClientOrders.dc.html" style="font-weight:600;font-size:14px">كل الطلبات ←</a></div>
+<sc-for list="{{live}}" as="o" hint-placeholder-count="3">
+<div style="padding:16px 20px;border-bottom:1px solid #F0EEE8;display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+<dc-import name="Plate" letters="{{o.l}}" digits="{{o.d}}" format="standard" width="96" hint-size="96px,48px"></dc-import>
+<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="code" dir="ltr">{{o.id}}</span><span style="font-size:13px;color:#5A6670">{{o.svc}} · {{o.prov}}</span></div>
+<div style="display:flex;gap:4px">
+<sc-for list="{{o.steps}}" as="s" hint-placeholder-count="4"><div style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="{{s.bar}}"></span><span style="font-size:11.5px;color:#5A6670">{{s.t}}</span></div></sc-for>
+</div>
+</div>
+<span style="font-size:13px;font-weight:600;color:#0E1B24;min-width:100px;text-align:left">{{o.eta}}</span>
+</div>
+</sc-for>
+</section>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:16px">أين أسطولك الآن</h2>
+<div style="display:flex;height:14px;border-radius:7px;overflow:hidden" role="img" aria-label="لدى الشركة 21، في المستودع 11، في الطريق 3، في مزاد 2، في مركز تقدير 1">
+<span style="width:55%;background:#9AA5AD"></span><span style="width:29%;background:#0F5C4D"></span><span style="width:8%;background:#E0A526"></span><span style="width:5%;background:#3F8EDB"></span><span style="width:3%;background:#7A4A9E"></span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:13.5px">
+<span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:#9AA5AD"></span>لدى الشركة <b style="margin-right:auto">21</b></span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:#0F5C4D"></span>في المستودع <b style="margin-right:auto">11</b></span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:#E0A526"></span>في الطريق <b style="margin-right:auto">3</b></span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:#3F8EDB"></span>في مزاد <b style="margin-right:auto">2</b></span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:#7A4A9E"></span>في مركز تقدير <b style="margin-right:auto">1</b></span>
+</div>
+<a href="ClientVehicles.dc.html" style="font-weight:600;font-size:14px">عرض مركباتي ←</a>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px">المالية</h2>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#5A6670">إنفاق نوفمبر</span><b>38,420 ر.س</b></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#5A6670">فواتير مستحقة</span><b style="color:#912018">1,541 ر.س</b></div>
+<a href="ClientInvoices.dc.html" style="display:flex;align-items:center;justify-content:center;height:42px;border-radius:10px;background:#0E1B24;color:#FFFFFF;text-decoration:none;font-weight:700;margin-top:6px">سداد الفواتير</a>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { ok: false }; }
+  renderVals() {
+    const L = [
+      { id:'TR26AM05', svc:'نقل', prov:'ناقلات الحجاز', l:'TNR', d:'3307', eta:'الوصول 4:30 م', at:2, steps:['قبول','استلام','في الطريق','تسليم'] },
+      { id:'TR26AK47', svc:'رحلة تقدير', prov:'النقل الآمن', l:'ABJ', d:'1234', eta:'العودة 1:00 م', at:1, steps:['خروج مؤقت','في المركز','تقدير','عودة'] },
+      { id:'AU26AB15', svc:'مزاد', prov:'مزادات الخليج', l:'KZD', d:'5580', eta:'ينتهي 21 نوفمبر', at:1, steps:['إدراج','مزايدة','بيع','تسليم'] }
+    ];
+    return {
+      needsApproval: !this.state.ok, approved: this.state.ok,
+      approve: () => this.setState({ ok: true }),
+      live: L.map(o => ({ ...o, steps: o.steps.map((t, i) => ({ t, bar: 'height:5px;border-radius:3px;background:' + (i < o.at ? '#0F5C4D' : i === o.at ? '#E0A526' : '#E6E4DE') })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — المزادات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden">
+<div style="padding:22px 20px 0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h1 class="t" style="margin:0;font-size:30px;font-weight:600">المزادات</h1><a href="AppMyAuctions.dc.html" style="margin-right:auto;margin-left:8px;height:36px;padding:0 12px;border-radius:999px;background:#FFFFFF;color:#0B1620;font-size:13px;font-weight:700;text-decoration:none;display:flex;align-items:center">مزاداتي</a><span style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#912018;background:#FBE4E2;border-radius:999px;padding:6px 11px"><span style="width:8px;height:8px;border-radius:50%;background:#D4502F"></span>مباشر</span></div>
+
+<div style="position:relative;border-radius:26px;background:#0B1620;color:#FFFFFF;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;overflow:hidden">
+<div style="position:absolute;left:-40px;bottom:-60px;width:170px;height:170px;border-radius:50%;border:1px solid #1E3341" aria-hidden="true"></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#8FA1AD">مزادات الخليج للمركبات</span><b class="t" style="font-size:18px;font-weight:600">مزاد سيارات نوفمبر</b><span style="font-size:12.5px;color:#A9B6BF">42 سيارة · 318 مزايداً</span></div>
+<div style="position:relative;display:flex;gap:6px;direction:ltr" aria-label="ينتهي بعد يومين و11 ساعة و24 دقيقة">
+<span style="display:flex;flex-direction:column;align-items:center;background:#1E3341;border-radius:12px;padding:6px 8px;min-width:30px"><b class="t" style="font-size:18px;color:#F2B33D">02</b><span style="font-size:10px;color:#8FA1AD">يوم</span></span>
+<span style="display:flex;flex-direction:column;align-items:center;background:#1E3341;border-radius:12px;padding:6px 8px;min-width:30px"><b class="t" style="font-size:18px;color:#F2B33D">11</b><span style="font-size:10px;color:#8FA1AD">ساعة</span></span>
+<span style="display:flex;flex-direction:column;align-items:center;background:#1E3341;border-radius:12px;padding:6px 8px;min-width:30px"><b class="t" style="font-size:18px;color:#F2B33D">24</b><span style="font-size:10px;color:#8FA1AD">دقيقة</span></span>
+</div>
+</div>
+
+<div style="display:flex;gap:6px;overflow:hidden">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button onClick="{{f.pick}}" style="{{f.st}}">{{f.t}}</button></sc-for>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{cars}}" as="c" hint-placeholder-count="4">
+<div style="background:#FFFFFF;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 24px -18px rgba(11,22,32,0.35)">
+<div style="{{c.tile}}">
+<img src="{{c.img}}" alt="{{c.name}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<button aria-label="{{c.favLabel}}" aria-pressed="{{c.fav}}" onClick="{{c.toggle}}" style="position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,0.85);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{c.favFill}}" stroke="#D4502F" stroke-width="2" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"></path></svg></button>
+<span style="position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;background:rgba(11,22,32,0.8);color:#FFFFFF;border-radius:999px;padding:3px 8px">{{c.left}}</span>
+</div>
+<div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px">
+<a href="AppAuctionCar.dc.html" style="font-size:13.5px;line-height:1.35;font-weight:700;color:#0B1620;text-decoration:none">{{c.name}} ←</a>
+<span style="font-size:11.5px;color:#6A747C">{{c.meta}}</span>
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><span style="display:flex;flex-direction:column"><span style="font-size:10.5px;color:#6A747C">أعلى مزايدة</span><b class="t" style="font-size:15px;color:#0F5C4D">{{c.bid}}</b></span><span style="font-size:11px;color:#6A747C">{{c.bids}} مزايدة</span></div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="position:absolute;bottom:16px;left:16px"><dc-import name="AppNav" active="auctions" hint-size="358px,68px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: 'all', fav: { AU26AB14: true } }; }
+  renderVals() {
+    const SEDAN = 'M18 78 Q14 60 30 56 L78 48 Q100 26 136 22 L196 22 Q224 24 248 46 L286 52 Q306 56 306 72 L306 80 L18 80 Z';
+    const SUV = 'M18 78 Q14 54 30 50 L70 44 Q92 18 130 16 L214 16 Q238 18 256 40 L290 46 Q306 50 306 70 L306 80 L18 80 Z';
+    const PICK = 'M18 78 Q14 58 30 54 L74 48 Q92 22 124 20 L170 20 L178 48 L300 48 Q306 52 306 66 L306 80 L18 80 Z';
+    const C = [
+      { id:'AU26AB14', img:'/_blob/6d485106e211762173ac5fb3b6aa5a2b', name:'تويوتا كامري GLE 2024', meta:'18,420 كم · تقرير جرد', bid:'87,000', bids:42, left:'2ي 11س', k:'sedan', b:SEDAN, bg:'#E9E4D8', price:71500 },
+      { id:'AU26AB15', img:'/_blob/e34437368822e8a6b94c734485efe088', name:'هيونداي توسان 2023', meta:'41,900 كم · تقرير جرد', bid:'73,500', bids:28, left:'2ي 11س', k:'suv', b:SUV, bg:'#DCE6EE', price:60250 },
+      { id:'AU26AB16', img:'/_blob/e707456bcb8a495925d826341bb0492d', name:'نيسان باترول LE 2021', meta:'96,300 كم · خسارة جزئية', bid:'95,000', bids:0, left:'2ي 11س', k:'suv', b:SUV, bg:'#E3EFEA', price:95000 },
+      { id:'AU26AB19', img:'/_blob/da36afb06c9937311bd591e342fe68ea', name:'تويوتا هايلكس 2022', meta:'64,100 كم · ديزل', bid:'48,700', bids:14, left:'5س 40د', k:'pick', b:PICK, bg:'#F4E3BC', price:48700 },
+      { id:'AU26AB21', img:'/_blob/87dde0eb6cf935068264fc2181d57d42', name:'هيونداي إلنترا 2021', meta:'82,000 كم · بنزين', bid:'31,200', bids:17, left:'1ي 3س', k:'sedan', b:SEDAN, bg:'#ECE4F1', price:31200 },
+      { id:'AU26AB22', img:'/_blob/933e76f73803321549c1c644d62843e7', name:'نيسان صني 2022', meta:'55,600 كم · بنزين', bid:'28,900', bids:11, left:'1ي 3س', k:'sedan', b:SEDAN, bg:'#E9E4D8', price:28900 }
+    ];
+    const F = [['all','الكل'],['sedan','سيدان'],['suv','دفع رباعي'],['pick','بيك أب'],['cheap','أقل من 50 ألف']];
+    const S = this.state;
+    const pass = c => S.f === 'all' || (S.f === 'cheap' ? c.price < 50000 : c.k === S.f);
+    return {
+      filters: F.map(([k, t]) => ({ t, pick: () => this.setState({ f: k }),
+        st: 'flex-shrink:0;height:38px;padding:0 14px;border-radius:12px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;' + (k === S.f ? 'background:#0B1620;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#34424C;border:1px solid #E6E2D8') })),
+      cars: C.filter(pass).slice(0, 4).map(c => ({ ...c, body: c.b, bid: c.bid + ' ر.س', fav: !!S.fav[c.id], favFill: S.fav[c.id] ? '#D4502F' : 'none',
+        favLabel: S.fav[c.id] ? 'إزالة من المفضلة' : 'إضافة للمفضلة',
+        toggle: () => this.setState({ fav: { ...S.fav, [c.id]: !S.fav[c.id] } }),
+        tile: 'position:relative;height:112px;overflow:hidden;background:' + c.bg }))
+    };
+  }
+}
+</script>
+</body>
+</html>

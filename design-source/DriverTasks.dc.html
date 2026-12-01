@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق السائق — مهام اليوم</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F4F3EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="background:#0B1620;color:#FFFFFF;padding:22px 20px 26px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:44px;border-radius:50%;background:#C77A12;display:flex;align-items:center;justify-content:center;font-weight:700">ف</span><span style="display:flex;flex-direction:column"><b>فهد العتيبي</b><span style="font-size:12.5px;color:#8FA1AD">سطحة هيدروليك · RSD 4721</span></span></div>
+<button onClick="{{toggleOn}}" aria-pressed="{{online}}" style="{{onSt}}"><span style="{{dotSt}}"></span>{{onTxt}}</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="background:#132330;border-radius:14px;padding:10px;display:flex;flex-direction:column"><span style="font-size:11.5px;color:#8FA1AD">مهام اليوم</span><b class="t" style="font-size:20px">4</b></div>
+<div style="background:#132330;border-radius:14px;padding:10px;display:flex;flex-direction:column"><span style="font-size:11.5px;color:#8FA1AD">مكتملة</span><b class="t" style="font-size:20px;color:#3FB68B">{{doneN}}</b></div>
+<div style="background:#132330;border-radius:14px;padding:10px;display:flex;flex-direction:column"><span style="font-size:11.5px;color:#8FA1AD">مسافة</span><b class="t" style="font-size:20px">63 كم</b></div>
+</div>
+</div>
+<div style="flex:1;margin-top:-12px;background:#F4F3EF;border-radius:18px 18px 0 0;padding:16px 16px 0;display:flex;flex-direction:column;gap:10px;overflow:hidden">
+<b class="t" style="font-size:17px;font-weight:600;padding:0 4px">مهامي بالترتيب</b>
+<sc-for list="{{tasks}}" as="k" hint-placeholder-count="4">
+<div style="{{k.st}}">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:8px"><span style="{{k.num}}">{{k.n}}</span><b style="font-size:14.5px">{{k.title}}</b></span><span style="{{k.badge}}">{{k.state}}</span></div>
+<div style="display:flex;gap:10px;align-items:center"><img src="{{k.img}}" alt="" style="width:64px;height:44px;border-radius:9px;object-fit:cover"><span style="flex:1;display:flex;flex-direction:column;font-size:12.5px;color:#5A6670"><span>{{k.from}}</span><span>← {{k.to}}</span></span><span style="font-size:12.5px;font-weight:700">{{k.win}}</span></div>
+<sc-if value="{{k.active}}" hint-placeholder-val="{{false}}"><div style="display:flex;gap:8px"><a href="DriverApp.dc.html" style="flex:1;height:44px;border-radius:12px;background:#0F5C4D;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center">ابدأ · صور الاستلام</a><a href="DriverHandover.dc.html" style="flex:1;height:44px;border-radius:12px;background:#FFFFFF;border:1px solid #DAD7CE;color:#0E1B24;text-decoration:none;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center">التسليم برمز</a></div></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { on: true }; }
+  renderVals() {
+    const S = this.state;
+    const I = { sunny:'/_blob/933e76f73803321549c1c644d62843e7', camry:'/_blob/6d485106e211762173ac5fb3b6aa5a2b', elantra:'/_blob/87dde0eb6cf935068264fc2181d57d42', patrol:'/_blob/e707456bcb8a495925d826341bb0492d' };
+    const T = [
+      ['done','TR26AL93 · نقل','العليا','مستودع السلي','تم 7:40',I.sunny],
+      ['now','TR26AK47 · رحلة تقدير','مستودع السلي B-12','مركز تقدير الملز ثم العودة','08:30 – 13:00',I.camry],
+      ['next','TR26AM18 · نقل · عميل فرد','النرجس','الملز، شارع الستين','2:00 – 4:00',I.elantra],
+      ['next','TR26AM24 · نقل','الملز','مستودع السلي','4:30 – 6:00',I.patrol]
+    ];
+    const B = { done:['مكتملة','background:#E3EFEA;color:#0B4539'], now:['الآن','background:#F2B33D;color:#0B1620'], next:['التالية','background:#F0EEE8;color:#34424C'] };
+    return {
+      online: S.on, toggleOn: () => this.setState({ on: !S.on }),
+      onTxt: S.on ? 'متصل' : 'غير متصل',
+      onSt: 'height:38px;padding:0 12px;border-radius:999px;border:0;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;' + (S.on ? 'background:#173B33;color:#BFE3D5' : 'background:#2A3B47;color:#A9B6BF'),
+      dotSt: 'width:8px;height:8px;border-radius:50%;background:' + (S.on ? '#3FB68B' : '#8FA1AD'),
+      doneN: T.filter(t => t[0] === 'done').length,
+      tasks: T.map((t, i) => ({ n: i + 1, title:t[1], from:t[2], to:t[3], win:t[4], img:t[5], state: B[t[0]][0], active: t[0] === 'now',
+        badge: 'font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;' + B[t[0]][1],
+        num: 'width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;' + (t[0] === 'done' ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#0B1620;color:#FFFFFF'),
+        st: 'background:#FFFFFF;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;' + (t[0] === 'now' ? 'border:2px solid #0F5C4D' : 'border:1px solid #E6E4DE') + (t[0] === 'done' ? ';opacity:0.7' : '') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

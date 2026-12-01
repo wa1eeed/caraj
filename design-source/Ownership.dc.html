@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مزوّد نقل الملكية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.nv{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;color:#C3CDD4;text-decoration:none;font-size:15px;font-weight:500}
+.nv:hover{background:#1B2C36;color:#FFFFFF}
+.nh{font-size:12px;color:#8696A1;padding:14px 14px 4px;font-weight:600}
+.col{background:#EFEDE7;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.colt{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;font-weight:700;font-size:14px}
+.kc{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.doc{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid #EEECE6;border-radius:10px;font-size:14px}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="auction" active="ownership" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="نقل الملكية" page="طلبات نقل الملكية" action="+ طلب يدوي" action-href="ProviderNewOrder.dc.html" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">طلبات نقل الملكية</h1><p style="margin:6px 0 0;color:#5A6670">كل طلب يمرّ بالمراحل نفسها، ويرى العميل المرحلة الحالية لحظياً.</p></div>
+<label style="display:flex;align-items:center;gap:8px;border:1px solid #CFCBC0;background:#FFFFFF;border-radius:10px;padding:0 12px;height:44px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6670" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input aria-label="بحث" placeholder="رقم الطلب أو رقم الهيكل" style="border:0;outline:0;font-family:inherit;font-size:14px;width:200px"></label>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start">
+<div class="col"><div class="colt"><span>مستندات ناقصة</span><span style="background:#FBE4E2;color:#912018;border-radius:999px;padding:2px 9px;font-size:12px">2</span></div>
+<div class="kc"><span class="code" dir="ltr" style="text-align:right">OT26AA41</span><b>هيونداي إلنترا 2022</b><span style="font-size:13px;color:#5A6670">فرد ← شركة الأفق</span><span style="font-size:13px;color:#912018">ينقص: تفويض البائع</span></div>
+<div class="kc"><span class="code" dir="ltr" style="text-align:right">OT26AA44</span><b>شيفروليه تاهو 2020</b><span style="font-size:13px;color:#5A6670">فرد ← فرد</span><span style="font-size:13px;color:#912018">ينقص: فحص دوري ساري</span></div>
+</div>
+<div class="col"><div class="colt"><span>قيد المراجعة</span><span style="background:#FFFFFF;border-radius:999px;padding:2px 9px;font-size:12px">3</span></div>
+<div class="kc" style="border:2px solid #0E1B24"><span class="code" dir="ltr" style="text-align:right">OT26AA47</span><b>تويوتا كامري GLE 2024</b><span style="font-size:13px;color:#5A6670">شركة الأفق ← مشتري مزاد AU26AA95</span><span style="font-size:13px;color:#0B6B4F">المستندات مكتملة</span></div>
+<div class="kc"><span class="code" dir="ltr" style="text-align:right">OT26AA48</span><b>نيسان صني 2021</b><span style="font-size:13px;color:#5A6670">شركة ← فرد</span></div>
+</div>
+<div class="col"><div class="colt"><span>بانتظار سداد الرسوم</span><span style="background:#FFFFFF;border-radius:999px;padding:2px 9px;font-size:12px">1</span></div>
+<div class="kc"><span class="code" dir="ltr" style="text-align:right">OT26AA39</span><b>إيسوزو دي ماكس 2023</b><span style="font-size:13px;color:#5A6670">شركة ← شركة</span><span style="font-size:13px;color:#9A5B00">رابط السداد أُرسل للعميل</span></div>
+</div>
+<div class="col"><div class="colt"><span>مكتمل</span><span style="background:#E3EFEA;color:#0B4539;border-radius:999px;padding:2px 9px;font-size:12px">14</span></div>
+<div class="kc"><span class="code" dir="ltr" style="text-align:right">OT26AA36</span><b>تويوتا هايلكس 2022</b><span style="font-size:13px;color:#0B6B4F">اكتمل 18 نوفمبر · أُشعر الطرفان</span></div>
+</div>
+</div>
+
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:22px;display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:1 1 280px;display:flex;flex-direction:column;gap:12px">
+<span class="code" dir="ltr" style="text-align:right;color:#5A6670">OT26AA47</span>
+<h2 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:22px">تويوتا كامري GLE 2024</h2>
+<dc-import name="Plate" letters="HRD" digits="5521" format="standard" width="180" hint-size="180px,90px"></dc-import>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">البائع</span><b>شركة الأفق لتأجير السيارات</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">المشتري</span><b>عبدالله الغامدي</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">مصدر الطلب</span><b>مزاد AU26AA95</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">أتعاب الخدمة</span><b>350 ر.س + الضريبة</b></div>
+</div>
+</div>
+<div style="flex:2 1 360px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0 0 4px;font-size:16px">المستندات</h3>
+<div class="doc"><span>الهوية الوطنية للمشتري</span><span style="color:#0B6B4F;font-weight:600">تم التحقق</span></div>
+<div class="doc"><span>السجل التجاري وتفويض البائع</span><span style="color:#0B6B4F;font-weight:600">تم التحقق</span></div>
+<div class="doc"><span>استمارة المركبة</span><span style="color:#0B6B4F;font-weight:600">تم التحقق</span></div>
+<div class="doc"><span>الفحص الدوري</span><span style="color:#0B6B4F;font-weight:600">ساري حتى 2027</span></div>
+<div class="doc"><span>تأمين المشتري</span><span style="color:#0B6B4F;font-weight:600">مرفوع</span></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+<button style="height:46px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">اعتماد وطلب سداد الرسوم</button>
+<button style="height:46px;padding:0 18px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">طلب مستند إضافي</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

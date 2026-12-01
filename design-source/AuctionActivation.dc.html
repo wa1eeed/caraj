@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزوّد — تفعيل الوحدات المرخّصة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="provider" active="services" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المنشأة" page="تفعيل الوحدات المرخّصة" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">تفعيل الوحدات المرخّصة</h1><p style="margin:6px 0 0;color:#5A6670">المزادات ونقل الملكية تتطلبان ترخيصاً ومراجعة من المنصة. بعد الاعتماد تظهر قوائم الوحدة وصفحاتها في بوابتك.</p></div>
+<a href="ProviderServices.dc.html" class="btn2" style="display:flex;align-items:center;text-decoration:none">← الخدمات المفعّلة</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;align-self:flex-start"><sc-for list="{{mtabs}}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="h2">متطلبات تفعيل {{modName}}</h2><span style="font-size:14px;font-weight:700;color:#0F5C4D">{{done}} من {{total}} مكتملة</span></div>
+<div style="height:8px;border-radius:4px;background:#F0EEE8;overflow:hidden"><div style="{{bar}}"></div></div>
+</section>
+<sc-for list="{{reqs}}" as="r" hint-placeholder-count="6"><section class="card" style="padding:18px;display:flex;gap:14px;align-items:flex-start">
+<span style="{{r.ic}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="{{r.path}}"></path></svg></span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px">{{r.t}}</b><span class="muted" style="line-height:1.6">{{r.d}}</span><sc-if value="{{r.hasVal}}" hint-placeholder-val="{{true}}"><span style="font-size:13px;font-weight:600;color:#0B4539">{{r.val}}</span></sc-if></div>
+<button onClick="{{r.toggle}}" style="{{r.btnSt}}">{{r.btn}}</button>
+</section></sc-for>
+</div>
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">مسار الطلب</h2>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><div style="display:flex;gap:10px;align-items:flex-start"><span style="{{s.dot}}">{{s.n}}</span><span style="display:flex;flex-direction:column"><b style="font-size:14px">{{s.t}}</b><span class="muted">{{s.d}}</span></span></div></sc-for>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}"><button onClick="{{send}}" style="{{sendSt}}">{{sendTxt}}</button></sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}"><div style="background:#E3EFEA;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.7;color:#0B4539;font-weight:600">أُرسل الطلب لمشرف المنصة. المراجعة خلال يوم عمل، وتصلك النتيجة برسالة وبريد. بعد الاعتماد تظهر قوائم الوحدة في قائمتك الجانبية. <a href="AdminAuctions.dc.html">عرض كما يراه المشرف ←</a></div></sc-if>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px">
+<h2 class="h2">ما الذي يتغيّر بعد التفعيل</h2>
+<sc-for list="{{after}}" as="a" hint-placeholder-count="5"><span style="font-size:13.5px;line-height:1.7;display:flex;gap:8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F5C4D" stroke-width="3" aria-hidden="true" style="flex-shrink:0;margin-top:5px"><path d="M5 12l4 4 10-10"></path></svg>{{a}}</span></sc-for>
+</section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { mod: 'a', ok: { a: { lic: true, yard: true, iban: true }, o: { lic: true, iban: true } }, sent: {} }; }
+  renderVals() {
+    const mod = this.state.mod, ok = this.state.ok[mod], sent = !!this.state.sent[mod];
+    const tabSt = on => 'height:38px;padding:0 14px;border-radius:9px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C');
+    const RA = [
+      ['lic','ترخيص مزاولة نشاط المزادات','ساري، باسم المنشأة نفسها. يُرفع PDF ويُطابق مع السجل التجاري.','رخصة رقم 4410-27 · سارية حتى 2027/08'],
+      ['yard','ساحة العرض أو مستودع معتمد','اختر ساحة من دليل المواقع المعتمدة، أو اسمح بعرض السيارات من مستودعات المنصة دون نقلها.','ساحة مزادات الخليج · الرياض، طريق الخرج + مستودعات المنصة'],
+      ['iban','حساب التسويات','آيبان باسم المنشأة تُحوَّل إليه العمولات، ويُحوَّل منه للبائعين عبر المنصة.','SA•• •••• •••• 2290 · مصرف الراجحي'],
+      ['terms','الشروط والأحكام للمزايدين','تظهر للمزايد قبل دفع العربون. استخدم قالب المنصة أو ارفع نصك.',''],
+      ['price','التسعير والعرابين','عمولة المشتري والبائع، رسوم الإدراج، والعربون حسب فئة السعر.',''],
+      ['team','أدوار الفريق','حدّد من يدير المزاد المباشر، ومن يعتمد إلغاء مزايدة، ومن يرى المالية.','']
+    ];
+    const RO = [
+      ['lic','ترخيص نشاط خدمات نقل ملكية المركبات','ساري وباسم المنشأة. يُطابق مع السجل التجاري ونشاطه.','ترخيص 2290-11 · ساري حتى 2027/02'],
+      ['link','الربط مع الجهة المختصة','حساب أعمال لدى أبشر أعمال أو علم باسم المنشأة. في الإصدار الأول يُرفع الطلب للجهة يدوياً وتُسجَّل نتيجته.',''],
+      ['iban','حساب التسويات','آيبان باسم المنشأة لتحويل الأتعاب بعد اكتمال النقل.','SA•• •••• •••• 2290 · مصرف الراجحي'],
+      ['terms','نموذج عقد البيع وإقرار الطرفين','يوقّعه الطرفان إلكترونياً عبر النفاذ قبل الرفع للجهة.',''],
+      ['price','الأتعاب لكل نوع عملية','شركة إلى فرد، شركة إلى شركة، بعد مزاد، مركبة مرهونة.',''],
+      ['team','أدوار الفريق','من يراجع المستندات، ومن يرفع للجهة، ومن يعتمد الإغلاق.','']
+    ];
+    const R = mod === 'a' ? RA : RO;
+    const done = R.filter(r => ok[r[0]]).length;
+    const all = done === R.length;
+    return {
+      done, total: R.length, notSent: !sent, sent,
+      bar: 'height:100%;border-radius:4px;background:#0F5C4D;width:' + Math.round(done / R.length * 100) + '%',
+      mtabs: [['a','المزادات'],['o','نقل الملكية']].map(([k,t]) => ({ t, on: mod === k, pick: () => this.setState({ mod: k }), st: tabSt(mod === k) })),
+      modName: mod === 'a' ? 'وحدة المزادات' : 'وحدة نقل الملكية',
+      reqs: R.map(([k,t,d,v]) => { const on = !!ok[k]; return { t, d, val: v || 'مكتمل', hasVal: on,
+        path: on ? 'M5 12l4 4 10-10' : 'M12 8v5M12 16h.01',
+        ic: 'width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;' + (on ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#FDF1D6;color:#6B4700'),
+        btn: on ? 'تعديل' : 'إكمال', toggle: () => this.setState({ ok: { ...this.state.ok, [mod]: { ...ok, [k]: !on } } }),
+        btnSt: 'height:38px;padding:0 14px;border-radius:10px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;flex-shrink:0;' + (on ? 'background:#FFFFFF;color:#34424C;border:1px solid #CFCBC0' : 'background:#0F5C4D;color:#FFFFFF;border:0') }; }),
+      steps: [ ['1','إكمال المتطلبات','يحفظها النظام كمسودة',done > 0],['2','مراجعة مشرف المنصة','الترخيص والساحة والحساب',sent],['3','التفعيل','تظهر قوائم الوحدة في القائمة الجانبية',false],['4', mod === 'a' ? 'أول فعالية' : 'أول طلب', mod === 'a' ? 'إعداد اللوتات ونشر المزاد' : 'استقبال الطلبات من الشركات وبعد المزادات',false] ]
+        .map(([n,t,d,on]) => ({ n, t, d, dot: 'width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;' + (on ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#F0EEE8;color:#5A6670') })),
+      send: () => { if (all) this.setState({ sent: { ...this.state.sent, [mod]: true } }); },
+      sendTxt: all ? 'إرسال طلب التفعيل' : 'أكمل المتطلبات (' + done + '/' + R.length + ')',
+      sendSt: 'height:48px;border-radius:12px;border:0;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;' + (all ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#DAD7CE;color:#34424C'),
+      after: mod === 'a' ? ['تظهر مجموعة «المزادات» في القائمة الجانبية: المزادات والإدراجات، التشغيل المباشر، اللوتات، الطلبات، الفعاليات، ما بعد البيع، المزايدون، تسعير المزادات','يستقبل حسابك طلبات الإدراج من الأفراد وإيداعات الشركات','تظهر فعالياتك في تطبيق الأفراد وبوابة الشركات حسب إعداد الظهور','تُحجز العرابين لدى المنصة وتُسوّى عمولاتك أسبوعياً','يرى مشرف المنصة فعالياتك ويستطيع إيقاف أي مزاد عند وجود مخالفة'] : ['تظهر مجموعة «نقل الملكية» في القائمة الجانبية: طلبات نقل الملكية، المستندات والأتعاب','تظهر منشأتك كخيار للشركات في «طلب نقل ملكية»','تُسند إليك طلبات نقل الملكية بعد مزاداتك تلقائياً إن كنت مزوّد المزاد','لا تظهر الخدمة للأفراد في التطبيق','تُسوّى أتعابك أسبوعياً بعد اكتمال النقل']
+    };
+  }
+}
+</script>
+</body>
+</html>

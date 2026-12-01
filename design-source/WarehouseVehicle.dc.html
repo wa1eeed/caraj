@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المستودع — ملف المركبة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.nv{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;color:#C3CDD4;text-decoration:none;font-size:15px;font-weight:500}
+.nv:hover{background:#1B2C36;color:#FFFFFF}
+.nh{font-size:12px;color:#8696A1;padding:14px 14px 4px;font-weight:600}
+.act{height:46px;padding:0 16px;border-radius:10px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.ck{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#F4F3EF;font-size:14px}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.ph{aspect-ratio:4/3;border-radius:10px;background:#E4E2DB;display:flex;align-items:flex-end;padding:8px;font-size:12px;color:#34424C;box-sizing:border-box}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="storage" active="stored" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المركبات المخزّنة" page="ST26AC12 · تويوتا كامري" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+<div style="background:#0E1B24;color:#FFFFFF;border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px"><span style="font-size:12px;color:#A9B6BF">الموقع</span><span class="code" dir="ltr" style="font-size:32px;color:#F2B33D">B-12</span><span style="font-size:12px;color:#A9B6BF">الصف B · المظلة 2</span></div>
+<img src="/_blob/6d485106e211762173ac5fb3b6aa5a2b" alt="تويوتا كامري 2024" style="width:180px;height:112px;border-radius:14px;object-fit:cover;flex-shrink:0">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:26px">تويوتا كامري GLE 2024</h1>
+<span style="color:#5A6670">سيدان · بنزين · أوتوماتيك · أبيض لؤلؤي</span>
+<span dir="ltr" style="color:#5A6670;font-size:13px;text-align:right">VIN 4T1B11HK5RU123456</span>
+<span style="font-size:14px">العميل: <b>شركة الأفق لتأجير السيارات</b></span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><dc-import name="Plate" letters="ABJ" digits="1234" format="standard" width="220" hint-size="220px,110px"></dc-import><span style="font-size:13px;font-weight:600;color:{{statusColor}}">● {{status}}</span></div>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="4"><button class="act" onClick="{{a.pick}}" style="{{a.st}}">{{a.t}}</button></sc-for>
+</div>
+
+<sc-if value="{{showTrip}}" hint-placeholder-val="{{false}}">
+<section style="background:#FDF6E7;border:1px solid #F0D9A0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<h2 style="margin:0;font-size:18px">رحلة متعددة الوجهات · <span dir="ltr">TR26AK47</span></h2>
+<a href="ClientRequest.dc.html" style="font-size:13.5px;font-weight:700">المسار من نموذج الطلب ←</a>
+</div>
+<p style="margin:0;color:#34424C;font-size:14px;line-height:1.7">لا يوجد مسار ثابت للتقدير: العميل يبني الرحلة في نموذج الطلب كوجهات متعددة، وكل وجهة يختار نوعها (مركز تقدير، ورشة صيانة، مستودع، موقع آخر). المستودع يتابع الخطوات التي تنتج عن هذا المسار.</p>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12.5px;font-weight:700;color:#5A4200">جرّب مسارات مختلفة لنفس المركبة</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{routes}}" as="r" hint-placeholder-count="3"><button class="act" onClick="{{r.pick}}" style="{{r.st}}">{{r.t}}</button></sc-for></div></div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#FFFFFF;border-radius:12px;padding:12px">
+<sc-for list="{{chain}}" as="c" hint-placeholder-count="3"><span style="{{c.st}}">{{c.t}}</span><sc-if value="{{c.arrow}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></sc-if></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<sc-for list="{{flow}}" as="f" hint-placeholder-count="5"><div style="{{f.st}}"><span style="font-size:12px;font-weight:700">{{f.n}}</span><span style="font-weight:600;font-size:14px">{{f.t}}</span><span style="font-size:12px">{{f.who}}</span></div></sc-for>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="act" onClick="{{advance}}" style="background:#0E1B24;color:#FFFFFF;border:0">{{nextLabel}}</button><span style="align-self:center;font-size:13px;color:#5A6670">{{tripMeta}}</span></div>
+</section>
+</sc-if>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:18px">جرد الدخول</h2><span style="color:#5A6670;font-size:14px">12 نوفمبر 2026 · 09:02 ص · أحمد الزهراني</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 220px;display:flex;justify-content:center;align-items:center;background:#F4F3EF;border-radius:14px;padding:16px;position:relative" role="img" aria-label="مخطط المركبة: خدش في الباب الأمامي الأيمن وصدمة في الصدام الخلفي">
+<svg width="120" height="230" viewBox="0 0 120 230" fill="none" stroke="#5A6670" stroke-width="2" aria-hidden="true"><rect x="12" y="8" width="96" height="214" rx="34"/><path d="M22 62h76M22 170h76M28 62l8-26h48l8 26M28 170l8 22h48l8-22"/><circle cx="104" cy="96" r="9" fill="#F2B33D" stroke="#0E1B24"/><circle cx="60" cy="214" r="9" fill="#D4502F" stroke="#0E1B24"/></svg>
+<div style="position:absolute;bottom:10px;right:10px;display:flex;flex-direction:column;gap:4px;font-size:12px"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#F2B33D;border:1px solid #0E1B24"></span> خدش · باب أمامي يمين</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#D4502F;border:1px solid #0E1B24"></span> صدمة · صدام خلفي</span></div>
+</div>
+<div style="flex:2 1 300px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-content:start">
+<div class="ck"><span>قراءة العداد</span><b dir="ltr">18,420 km</b></div>
+<div class="ck"><span>مستوى الوقود</span><b>ربع خزان</b></div>
+<div class="ck"><span>عدد المفاتيح</span><b>2</b></div>
+<div class="ck"><span>الاستمارة</span><b style="color:#0B6B4F">موجودة</b></div>
+<div class="ck"><span>الإطار الاحتياطي</span><b style="color:#0B6B4F">موجود</b></div>
+<div class="ck"><span>الزجاج</span><b style="color:#0B6B4F">سليم</b></div>
+<div class="ck"><span>الإطارات</span><b style="color:#0B6B4F">سليمة</b></div>
+<div class="ck"><span>الأنوار</span><b style="color:#0B6B4F">تعمل</b></div>
+<div class="ck"><span>المقصورة</span><b>نظيفة</b></div>
+<div class="ck"><span>أغراض شخصية</span><b>لا يوجد</b></div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px">
+<img src="/_blob/6d485106e211762173ac5fb3b6aa5a2b" alt="صورة الدخول الأمامية" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px"><div class="ph">خلفية</div><div class="ph">يمين</div><div class="ph">يسار</div><div class="ph">العداد</div><div class="ph">الخدش</div>
+</div>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:4px">
+<h2 style="margin:0 0 10px;font-size:18px">السجل الزمني</h2>
+<sc-for list="{{timeline}}" as="e" hint-placeholder-count="6">
+<div style="display:flex;gap:14px">
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><span style="{{e.dot}}"></span><span style="width:2px;flex:1;background:#E3E1DA;min-height:18px"></span></div>
+<div style="flex:1;padding-bottom:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">{{e.t}}</span><span style="color:#5A6670;font-size:13px">{{e.who}}</span></div><span style="color:#5A6670;font-size:13px">{{e.at}}</span></div>
+</div>
+</sc-for>
+</section>
+</div>
+
+<aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:17px">التخزين والتكلفة</h2>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">تاريخ الدخول</span><span>12 نوفمبر · 09:02</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">مدة التخزين</span><span>7 أيام</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">السعر (سيدان)</span><span>25 ر.س يومياً · 600 شهرياً</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">رسوم الدخول والجرد</span><span>50 ر.س</span></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #E6E4DE;padding-top:12px;font-weight:700"><span>المستحق حتى اليوم</span><span>225 ر.س + الضريبة</span></div>
+<span style="font-size:12px;color:#5A6670">يظهر هذا السعر للعميل ولمشرف المنصة في ملف المركبة نفسه.</span>
+</section>
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:17px">الطلبات المرتبطة</h2>
+<div style="display:flex;justify-content:space-between"><span class="code" dir="ltr">ST26AC12</span><span style="color:#5A6670">طلب التخزين</span></div>
+<div style="display:flex;justify-content:space-between"><span class="code" dir="ltr">TR26AK31</span><span style="color:#5A6670">نقل إلى المستودع</span></div>
+<div style="display:flex;justify-content:space-between"><span class="code" dir="ltr">TR26AK47</span><span style="color:#5A6670">رحلة تقدير</span></div>
+</section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1450}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { panel: 'trip', step: 1, route: 0 }; }
+  renderVals() {
+    const A = [ { k:'trip', t:'رحلة متعددة الوجهات' }, { k:'temp', t:'تسجيل خروج مؤقت' }, { k:'final', t:'تسجيل خروج نهائي' }, { k:'move', t:'نقل إلى موقع آخر' } ];
+    const D = {
+      wh: { t:'المستودع · B-12', kind:'wh', who:'مستودعات الشرقية', at:'العودة وإعادة الجرد', st:'#0F5C4D' },
+      as: { t:'مركز تقدير · الملز', kind:'as', who:'مركز تقدير معتمد', at:'التقدير في المركز', st:'#6B2C85' },
+      ws: { t:'ورشة صيانة · خريص', kind:'ws', who:'ورشة الوكيل', at:'الإصلاح في الورشة', st:'#1D4A8C' },
+      ot: { t:'موقع آخر · معرض العميل', kind:'ot', who:'شركة الأفق · فرع العليا', at:'التسليم في الموقع', st:'#9A5B00' }
+    };
+    const R = [
+      { t:'تقدير ثم عودة', stops:['as','wh'] },
+      { t:'ورشة ثم تقدير ثم عودة', stops:['ws','as','wh'] },
+      { t:'تقدير ثم ورشة (خروج نهائي)', stops:['as','ws'] },
+      { t:'تقدير ثم معرض العميل', stops:['as','ot'] }
+    ];
+    const route = R[this.state.route];
+    const back = route.stops[route.stops.length - 1] === 'wh';
+    const F = [ { t:'طلب العميل · ' + (route.stops.length + 1) + ' محطات', who:'شركة الأفق' }, { t: back ? 'تجهيز للخروج المؤقت' : 'تجهيز للخروج النهائي', who:'المستودع' }, { t:'استلام الناقل', who:'النقل الآمن' } ]
+      .concat(route.stops.map(k => ({ t: D[k].at, who: D[k].who })));
+    const s = this.state.step;
+    const N = F.length;
+    const base = 'display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;';
+    const T = [
+      { t:'استلام من الناقل ودخول المستودع', who:'أحمد الزهراني · بوابة 1', at:'12 نوفمبر · 08:51' },
+      { t:'جرد الدخول: 10 نقاط فحص + 6 صور', who:'أحمد الزهراني', at:'12 نوفمبر · 09:02' },
+      { t:'تخصيص الموقع B-12', who:'النظام', at:'12 نوفمبر · 09:05' },
+      { t:'طلب تقدير أضرار من العميل', who:'نورة السبيعي · شركة الأفق', at:'18 نوفمبر · 16:20' }
+    ];
+    const times = ['09:05','11:20','13:10'];
+    if (s >= 2) T.push({ t: back ? 'المركبة جاهزة للخروج المؤقت' : 'المركبة جاهزة للخروج النهائي', who:'المستودع', at:'19 نوفمبر · 08:10' });
+    if (s >= 3) T.push({ t:(back ? 'خروج مؤقت' : 'خروج نهائي') + ' · استلمها فهد العتيبي برمز التحقق', who:'النقل الآمن', at:'19 نوفمبر · 08:30' });
+    route.stops.forEach((k, i) => { if (s >= 4 + i) T.push({ t: k === 'wh' ? 'عودة وإعادة جرد · B-12' : 'وصول ' + D[k].t, who: D[k].who, at:'19 نوفمبر · ' + times[Math.min(i, 2)] }); });
+    const out = s >= 3 && s < N;
+    const gone = !back && s >= 3;
+    const labels = ['', back ? 'تجهيز المركبة للخروج المؤقت' : 'تجهيز المركبة للخروج النهائي', 'تأكيد تسليمها للناقل']
+      .concat(route.stops.map(k => k === 'wh' ? 'تسجيل العودة وإعادة الجرد' : 'تأكيد الوصول: ' + D[k].t), ['اكتملت الرحلة']);
+    const chain = [{ t:'المستودع · B-12', c:'#0F5C4D' }].concat(route.stops.map(k => ({ t: D[k].t, c: D[k].st })));
+    return {
+      actions: A.map(a => ({ t:a.t, pick: () => this.setState({ panel: a.k }), st: a.k === this.state.panel ? 'background:#0E1B24;color:#FFFFFF;border:1px solid #0E1B24' : 'background:#FFFFFF;color:#0E1B24;border:1px solid #CFCBC0' })),
+      showTrip: this.state.panel === 'trip',
+      routes: R.map((r, i) => ({ t: r.t, pick: () => this.setState({ route: i, step: 1 }), st: i === this.state.route ? 'background:#0E1B24;color:#FFFFFF;border:1px solid #0E1B24' : 'background:#FFFFFF;color:#0E1B24;border:1px solid #E0C98A' })),
+      chain: chain.map((c, i) => ({ t: c.t, arrow: i < chain.length - 1, st: 'font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;color:#FFFFFF;background:' + c.c })),
+      tripMeta: 'الناقل: النقل الآمن · السائق فهد العتيبي · ' + (route.stops.length) + ' مراحل · ' + (back ? 'تعود للمستودع' : 'لا تعود: يُغلق التخزين بعد الخروج'),
+      flow: F.map((f, i) => ({ n: 'الخطوة ' + (i + 1), t: f.t, who: f.who, st: base + (i < s ? 'background:#0F5C4D;color:#FFFFFF' : (i === s ? 'background:#FFFFFF;color:#0E1B24;border:2px solid #0E1B24' : 'background:#FFFFFF;color:#5A6670;border:1px solid #E6E4DE')) })),
+      advance: () => this.setState({ step: Math.min(N, s + 1) }),
+      nextLabel: labels[s],
+      status: gone ? 'خرجت نهائياً' : out ? 'خارج مؤقتاً · رحلة متعددة الوجهات' : 'داخل المستودع',
+      statusColor: gone ? '#912018' : out ? '#9A5B00' : '#0B6B4F',
+      timeline: T.reverse().map((e, i) => ({ ...e, dot: 'width:14px;height:14px;border-radius:50%;flex-shrink:0;' + (i === 0 ? 'background:#F2B33D;border:2px solid #0E1B24;box-sizing:border-box' : 'background:#0F5C4D') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

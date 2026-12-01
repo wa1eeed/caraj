@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السوبر أدمن — رقابة المزادات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="auctions" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="العمليات" page="المزادات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">رقابة المزادات</h1><p style="margin:6px 0 0;color:#5A6670">كل فعاليات المزادات لدى المزوّدين، طلبات تفعيل الوحدة، التعثرات، والقواعد العامة الملزمة.</p></div>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;flex-wrap:wrap"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="5"><div class="card" style="padding:16px;display:flex;flex-direction:column;gap:4px"><span class="muted">{{k.t}}</span><b class="t" style="font-size:24px;font-weight:600">{{k.v}}</b><span class="muted">{{k.s}}</span></div></sc-for>
+</div>
+<sc-if value="{{isEv}}" hint-placeholder-val="{{true}}">
+<section class="card" style="overflow:hidden"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">الفعالية</th><th class="th">المزوّد</th><th class="th">الظهور</th><th class="th">اللوتات</th><th class="th">المزايدون</th><th class="th">المبيعات</th><th class="th">الحالة</th><th class="th"></th></tr></thead><tbody>
+<sc-for list="{{events}}" as="e" hint-placeholder-count="5"><tr><td class="td"><b>{{e.t}}</b><br><span class="muted">{{e.when}}</span></td><td class="td">{{e.p}}</td><td class="td">{{e.vis}}</td><td class="td">{{e.lots}}</td><td class="td">{{e.bidders}}</td><td class="td">{{e.gmv}}</td><td class="td"><span style="{{e.stSt}}">{{e.st}}</span></td><td class="td"><button onClick="{{e.toggle}}" class="btn2" style="height:34px;font-size:13px">{{e.act}}</button></td></tr></sc-for>
+</tbody></table></div></section>
+</sc-if>
+<sc-if value="{{isAct}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><h2 class="h2">طلب تفعيل المزادات · النقل الآمن للخدمات اللوجستية</h2><span class="muted" dir="ltr">PV26AA03</span></div>
+<sc-for list="{{reqs}}" as="r" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #F0EEE8;padding-bottom:10px;flex-wrap:wrap"><span style="flex:1;min-width:220px;display:flex;flex-direction:column"><b style="font-size:14px">{{r.t}}</b><span class="muted">{{r.v}}</span></span><span style="{{r.chkSt}}">{{r.chk}}</span><button onClick="{{r.toggle}}" style="{{r.st}}">{{r.btn}}</button></div></sc-for>
+<button onClick="{{activate}}" style="{{actSt}}">{{actTxt}}</button>
+</section>
+<aside class="card" style="flex:1 1 300px;min-width:0;padding:18px;display:flex;flex-direction:column;gap:8px"><h2 class="h2">طلبات أخرى</h2>
+<div style="display:flex;justify-content:space-between;font-size:14px;border-bottom:1px solid #F0EEE8;padding:6px 0"><span>مزاد الوسطى · تفعيل مزادات</span><span style="font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#FDF1D6;color:#6B4700">ناقص الترخيص</span></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;border-bottom:1px solid #F0EEE8;padding:6px 0"><span>مكتب الوسطى للتعقيب · تفعيل نقل الملكية</span><span style="font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#E7EEFA;color:#1D4A8C">جديد</span></div>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{isDef}}" hint-placeholder-val="{{false}}">
+<section class="card" style="overflow:hidden"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">الحالة</th><th class="th">اللوت</th><th class="th">الأطراف</th><th class="th">التفاصيل</th><th class="th">الإجراء</th></tr></thead><tbody>
+<sc-for list="{{issues}}" as="x" hint-placeholder-count="4"><tr><td class="td"><span style="{{x.stSt}}">{{x.st}}</span></td><td class="td"><b dir="ltr">{{x.lot}}</b></td><td class="td">{{x.who}}</td><td class="td" style="white-space:normal;min-width:260px">{{x.d}}</td><td class="td"><a href="AdminClaims.dc.html" style="font-weight:700">{{x.a}} ←</a></td></tr></sc-for>
+</tbody></table></div></section>
+</sc-if>
+<sc-if value="{{isRules}}" hint-placeholder-val="{{false}}">
+<section class="card" style="padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+<label class="lbl">أقصى عمولة للمشتري<input class="inp" value="5%"></label>
+<label class="lbl">أقصى عمولة للبائع<input class="inp" value="5%"></label>
+<label class="lbl">أقل عربون<input class="inp" value="1,000 ر.س"></label>
+<label class="lbl">سقف المزايدة<input class="inp" value="العربون × 50"></label>
+<label class="lbl">مهلة سداد الفائز<input class="inp" value="48 ساعة"></label>
+<label class="lbl">مهلة قرار البائع تحت الحد<input class="inp" value="24 ساعة"></label>
+<label class="lbl">التمديد التلقائي<input class="inp" value="دقيقتان عند المزايدة في آخر دقيقتين"></label>
+<label class="lbl">تقرير فحص<select class="inp"><option>إلزامي لكل لوت</option><option>اختياري</option></select></label>
+<label class="lbl">رسوم المنصة على مزوّد المزاد<input class="inp" value="1.5% من سعر البيع + الضريبة (من رسوم المزوّدين)"></label>
+</section>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'ev', sus: {}, ok: { lic: true, yard: true, iban: true, terms: true } }; }
+  renderVals() {
+    const tabSt = on => 'height:38px;padding:0 14px;border-radius:9px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C');    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
+    const S = this.state;
+    const T = [['ev','الفعاليات'],['act','طلبات التفعيل'],['def','التعثرات والنزاعات'],['rules','القواعد العامة']];
+    const E = [['مزاد سيارات التأجير · نوفمبر','ينتهي اليوم 21:47','مزادات الخليج','الجميع','42','318','1.18 م ر.س','live'],['مزاد ديسمبر العام','يبدأ 5 ديسمبر','مزادات الخليج','الجميع','19','—','—','sched'],['سيارات الحوادث · شركات فقط','ينتهي 30 نوفمبر','مزاد الوسطى','الشركات','27','41','—','live'],['مزاد أكتوبر','انتهى 31 أكتوبر','مزادات الخليج','الجميع','38','276','2.41 م ر.س','done']];
+    const ok = S.ok;
+    const RQ = [['lic','ترخيص مزاولة نشاط المزادات','رخصة 4410-27 · سارية حتى 2027/08','مطابق للسجل'],['yard','الساحة','مستودعات المنصة فقط (بلا ساحة خاصة)','موقع معتمد'],['iban','حساب التسويات','SA•• 2290 · الراجحي','باسم المنشأة'],['terms','الشروط والأحكام','قالب المنصة','—'],['price','التسعير','مشتري 2.5% · بائع 2.5% · إدراج 150','ضمن السقوف'],['team','الأدوار','مدير مزاد: خالد المطيري','—']];
+    const all = RQ.every(r => ok[r[0]] || r[0] === 'price' || r[0] === 'team');
+    return {
+      tabs: T.map(([k,t]) => ({ t, on: S.tab === k, pick: () => this.setState({ tab: k }), st: tabSt(S.tab === k) })),
+      isEv: S.tab === 'ev', isAct: S.tab === 'act', isDef: S.tab === 'def', isRules: S.tab === 'rules',
+      kpis: [ { t:'مزوّدو مزادات نشطون', v:'4', s:'1 طلب تفعيل' }, { t:'فعاليات جارية', v:'2', s:'69 لوتاً' }, { t:'عرابين محجوزة', v:'1.26 م ر.س', s:'لدى المنصة' }, { t:'مبيعات الشهر', v:'3.59 م ر.س', s:'188 سيارة' }, { t:'تعثّر وسداد متأخر', v:'3', s:'' } ],
+      events: E.map(([t,when,p,vis,lots,bidders,gmv,st], i) => { const sus = S.sus[i]; const k = sus ? 'sus' : st; const M = { live:['جارٍ','ok'], sched:['مجدول','info'], done:['منتهٍ','neu'], sus:['موقوف من المشرف','bad'] };
+        return { t, when, p, vis, lots, bidders, gmv, st: M[k][0], stSt: pill(M[k][1]), act: sus ? 'إعادة التفعيل' : st === 'done' ? 'التقرير' : 'إيقاف (بسبب)', toggle: () => { if (st !== 'done') this.setState({ sus: { ...S.sus, [i]: !sus } }); } }; }),
+      reqs: RQ.map(([k,t,v,chk]) => { const fixed = k === 'price' || k === 'team'; const on = fixed || !!ok[k]; return { t, v, chk: on ? '✓ ' + chk : 'مرفوض', chkSt: 'font-size:13px;font-weight:700;color:' + (on ? '#0B6B4F' : '#912018'),
+        btn: on ? 'رفض' : 'اعتماد', toggle: fixed ? () => {} : () => this.setState({ ok: { ...ok, [k]: !on } }), st: 'height:34px;padding:0 12px;border-radius:9px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;' + (on ? 'background:#FFFFFF;color:#912018;border:1px solid #E8B4A8' : 'background:#0F5C4D;color:#FFFFFF;border:0') }; }),
+      activate: () => {}, actTxt: all ? 'تفعيل وحدة المزادات' : 'لا يمكن التفعيل قبل اعتماد كل المتطلبات',
+      actSt: 'height:46px;border-radius:12px;border:0;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;' + (all ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#DAD7CE;color:#34424C'),
+      issues: [ ['تعثّر في السداد','AU26AA98','ماجد الشهري ← مزادات الخليج','مرّت 48 ساعة بلا سداد. صودر العربون 2,000 ر.س، وعُرضت على صاحب المزايدة الثانية.','مراجعة'],['اعتراض مشترٍ','AU26AB05','سلطان الدوسري','يذكر أن تقرير الفحص لم يُظهر صوتاً في ناقل الحركة. طلب فحص محايد.','فتح نزاع'],['مزايدة مشبوهة','AU26AB14','حسابان من نفس الجهاز','رصدها المزوّد أثناء المزاد. المزايدة الثانية أُلغيت بسبب مكتوب.','سجل التدقيق'],['تأخر تسوية بائع','AU26AB02','شركة الأفق','اكتمل التسليم منذ 9 أيام ولم تُدرج في التسوية.','المالية'] ]
+        .map(([st,lot,who,d,a], i) => ({ st, lot, who, d, a, stSt: pill(['bad','warn','pur','info'][i]) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

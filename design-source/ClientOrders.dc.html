@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — الطلبات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 16px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:14px 16px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap;vertical-align:middle}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="orders" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الأسطول" page="الطلبات" action="طلب جديد" action-href="ClientRequest.dc.html" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">الطلبات</h1><p style="margin:6px 0 0;color:#5A6670">كل الطلبات عبر الخدمات الأربع، برقم فريد لكل طلب.</p></div>
+
+<div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+<div class="kpi" style="border-left:1px solid #F0EEE8"><span style="color:#5A6670;font-size:13px">طلبات مفتوحة</span><span style="font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">12</span></div>
+<div class="kpi" style="border-left:1px solid #F0EEE8"><span style="color:#5A6670;font-size:13px">بانتظار إجراء منك</span><span style="font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600;color:#9A5B00">3</span></div>
+<div class="kpi" style="border-left:1px solid #F0EEE8"><span style="color:#5A6670;font-size:13px">مكتملة هذا الشهر</span><span style="font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">47</span></div>
+<div class="kpi"><span style="color:#5A6670;font-size:13px">إنفاق الشهر (شامل الضريبة)</span><span style="font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">38,420 <span style="font-size:15px;color:#5A6670">ر.س</span></span></div>
+</div>
+
+<section class="card" style="overflow:hidden">
+<div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #F0EEE8">
+<div role="tablist" style="display:flex;gap:4px;flex-wrap:wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<select aria-label="الحالة" style="height:40px;border:1px solid #DAD7CE;border-radius:10px;padding:0 10px;font-family:inherit;font-size:14px;background:#FFFFFF"><option>كل الحالات</option><option>قيد التنفيذ</option><option>مكتمل</option></select>
+<select aria-label="الفترة" style="height:40px;border:1px solid #DAD7CE;border-radius:10px;padding:0 10px;font-family:inherit;font-size:14px;background:#FFFFFF"><option>آخر 30 يوماً</option><option>هذا العام</option></select>
+<button style="height:40px;padding:0 14px;border:1px solid #DAD7CE;border-radius:10px;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">تصدير</button>
+</div>
+</div>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">رقم الطلب</th><th class="th">الخدمة</th><th class="th">المركبة</th><th class="th">التفاصيل</th><th class="th">المزوّد</th><th class="th">التاريخ</th><th class="th">المبلغ</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<tr>
+<td class="td"><a href="ClientOrderDetail.dc.html" class="code" dir="ltr" style="text-decoration:none">{{r.id}}</a></td>
+<td class="td"><span style="display:inline-flex;align-items:center;gap:8px"><span style="{{r.dot}}"></span>{{r.svc}}</span></td>
+<td class="td"><div style="display:flex;align-items:center;gap:10px"><dc-import name="Plate" letters="{{r.l}}" digits="{{r.d}}" format="standard" width="96" hint-size="96px,48px"></dc-import><span style="font-size:13px">{{r.car}}</span></div></td>
+<td class="td" style="color:#34424C">{{r.detail}}</td>
+<td class="td">{{r.prov}}</td>
+<td class="td" style="color:#5A6670">{{r.date}}</td>
+<td class="td" style="font-weight:600">{{r.amt}}</td>
+<td class="td"><div style="display:flex;flex-direction:column;gap:6px;min-width:120px"><span style="{{r.badge}}">{{r.status}}</span><div style="height:4px;border-radius:2px;background:#EEECE6;overflow:hidden"><div style="{{r.bar}}"></div></div></div></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;color:#5A6670;font-size:13px;flex-wrap:wrap;gap:10px"><span>عرض {{count}} من 59 طلباً</span><div style="display:flex;gap:6px"><button style="height:36px;padding:0 12px;border:1px solid #DAD7CE;border-radius:8px;background:#FFFFFF;font-family:inherit;cursor:pointer">السابق</button><button style="height:36px;padding:0 12px;border:1px solid #DAD7CE;border-radius:8px;background:#FFFFFF;font-family:inherit;cursor:pointer">التالي</button></div></div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'all' }; }
+  renderVals() {
+    const SV = { tr:['نقل','#0F5C4D'], st:['تخزين','#3F8EDB'], au:['مزاد','#A87B22'], ot:['نقل ملكية','#7A4A9E'] };
+    const ST = {
+      run:['قيد التنفيذ','background:#FDF1D6;color:#6B4700','#E0A526'],
+      act:['بانتظار موافقتك','background:#FBE4E2;color:#912018','#D4502F'],
+      done:['مكتمل','background:#E3EFEA;color:#0B4539','#0F5C4D'],
+      live:['جارٍ','background:#E7EEFA;color:#1D4A8C','#3F8EDB']
+    };
+    const R = [
+      ['TR26AM05','tr','TNR','3307','هايلكس 2022','الرياض ← الدمام','ناقلات الحجاز','19 نوفمبر','1,138.50 ر.س','run',58],
+      ['TR26AK47','tr','ABJ','1234','كامري 2024','مستودع ← تقدير ← مستودع','النقل الآمن','19 نوفمبر','345 ر.س','run',40],
+      ['OT26AA47','ot','HRD','5521','كامري 2024','إلى مشتري المزاد','مزادات الخليج','18 نوفمبر','402.50 ر.س','act',70],
+      ['ST26AC12','st','ABJ','1234','كامري 2024','B-12 · يومي منذ 12 نوفمبر','مستودعات الشرقية','12 نوفمبر','258.75 ر.س','live',100],
+      ['AU26AB15','au','KZD','5580','توسان 2023','أعلى مزايدة 73,500 ر.س','مزادات الخليج','15 نوفمبر','—','live',65],
+      ['TR26AK31','tr','ABJ','1234','كامري 2024','العليا ← مستودع السلي','النقل الآمن','12 نوفمبر','207 ر.س','done',100],
+      ['TR26AJ88','tr','NSR','4120','إلنترا 2022','الرياض ← القصيم','ساحة الجنوب','18 نوفمبر','747.50 ر.س','done',100]
+    ];
+    const T = [['all','الكل'],['tr','نقل'],['st','تخزين'],['au','مزادات'],['ot','نقل ملكية']];
+    const list = R.filter(r => this.state.t === 'all' || r[1] === this.state.t);
+    return {
+      tabs: T.map(([k, t]) => ({ t, pick: () => this.setState({ t: k }), st: 'height:38px;padding:0 14px;border-radius:8px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (k === this.state.t ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      count: list.length,
+      rows: list.map(r => ({ id:r[0], svc:SV[r[1]][0], dot:'width:8px;height:8px;border-radius:50%;background:' + SV[r[1]][1], l:r[2], d:r[3], car:r[4], detail:r[5], prov:r[6], date:r[7], amt:r[8],
+        status: ST[r[9]][0], badge: 'align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;' + ST[r[9]][1],
+        bar: 'height:100%;width:' + r[10] + '%;background:' + ST[r[9]][2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

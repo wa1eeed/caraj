@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إعدادات الحساب</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="provider" active="settings" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الحساب" page="الإعدادات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">إعدادات الحساب</h1><p style="margin:6px 0 0;color:#5A6670">بياناتك الشخصية، والأمان، وكيف تصلك الإشعارات.</p></div>
+
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<nav class="card" aria-label="أقسام الإعدادات" style="flex:1 1 220px;min-width:0;padding:10px;display:flex;flex-direction:column;gap:4px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></nav>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<sc-if value="{{isProfile}}" hint-placeholder-val="{{true}}">
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:14px"><span style="width:64px;height:64px;border-radius:50%;background:#0F5C4D;color:#FFFFFF;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center">خ</span><span style="display:flex;flex-direction:column"><b style="font-size:17px">خالد المطيري</b><span class="muted">مالك المنشأة · النقل الآمن للخدمات اللوجستية</span></span><button class="btn2" style="margin-right:auto;height:38px">تغيير الصورة</button></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+<label class="lbl">الاسم الكامل<input class="inp" value="خالد بن سعد المطيري"></label>
+<label class="lbl">المسمّى الوظيفي<input class="inp" value="المدير العام"></label>
+<label class="lbl">الجوال<input class="inp" dir="ltr" value="+966 55 120 4471" style="text-align:right"><span class="muted" style="font-weight:400">تغييره يتطلب رمز تحقق على الرقم الجديد</span></label>
+<label class="lbl">البريد الإلكتروني<input class="inp" dir="ltr" value="khaled@safe-transport.sa" style="text-align:right"><span style="font-size:12.5px;color:#0B6B4F;font-weight:600">✓ موثّق</span></label>
+<label class="lbl">اللغة<select class="inp"><option>العربية</option><option>English</option></select></label>
+<label class="lbl">المنطقة الزمنية<select class="inp"><option>الرياض (UTC+3)</option></select></label>
+</div>
+<div><button class="btn">حفظ التغييرات</button></div>
+</section>
+</sc-if>
+<sc-if value="{{isSec}}" hint-placeholder-val="{{false}}">
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2">كلمة المرور</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><label class="lbl">الحالية<input class="inp" type="password" value="••••••••••"></label><label class="lbl">الجديدة<input class="inp" type="password" placeholder="12 حرفاً على الأقل"></label><label class="lbl">تأكيد الجديدة<input class="inp" type="password"></label></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn">تحديث كلمة المرور</button><a href="AuthRecovery.dc.html" style="font-size:13.5px">نسيت كلمة المرور الحالية؟</a></div>
+</section>
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="display:flex;flex-direction:column"><h2 class="h2">التحقق بخطوتين</h2><span class="muted">رمز عبر رسالة نصية من Authentica عند كل دخول من جهاز جديد</span></span><button onClick="{{mfaT}}" aria-pressed="{{mfa}}" aria-label="التحقق بخطوتين" style="{{mfaSw}}"><span style="{{mfaKnob}}"></span></button></div>
+<sc-if value="{{noMfa}}" hint-placeholder-val="{{false}}"><div style="background:#FBE4DD;border-radius:10px;padding:10px 12px;font-size:13px;color:#912018;font-weight:600">مالك المنشأة والأدوار المالية يُلزمهم مشرف المنصة بالتحقق بخطوتين.</div></sc-if>
+</section>
+<section class="card" style="overflow:hidden"><div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><h2 class="h2">الجلسات النشطة</h2><button onClick="{{endAll}}" class="btn2" style="height:36px;color:#912018">إنهاء الجلسات الأخرى</button></div>
+<table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">الجهاز</th><th class="th">الموقع</th><th class="th">آخر نشاط</th><th class="th"></th></tr></thead><tbody>
+<sc-for list="{{sessions}}" as="x" hint-placeholder-count="3"><tr><td class="td"><b>{{x.d}}</b></td><td class="td">{{x.l}}</td><td class="td">{{x.at}}</td><td class="td"><span style="{{x.st}}">{{x.tag}}</span></td></tr></sc-for>
+</tbody></table></section>
+</sc-if>
+<sc-if value="{{isNotif}}" hint-placeholder-val="{{false}}">
+<section class="card" style="overflow:hidden"><div style="padding:16px 18px"><h2 class="h2">تفضيلات الإشعارات</h2><p class="muted" style="margin:4px 0 0">رموز التحقق وتنبيهات الأمان لا يمكن إيقافها.</p></div>
+<table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">الحدث</th><th class="th">داخل المنصة</th><th class="th">رسالة نصية</th><th class="th">بريد إلكتروني</th></tr></thead><tbody>
+<sc-for list="{{prefs}}" as="p" hint-placeholder-count="6"><tr><td class="td"><b>{{p.t}}</b></td><sc-for list="{{p.ch}}" as="c" hint-placeholder-count="3"><td class="td"><button onClick="{{c.toggle}}" aria-pressed="{{c.on}}" aria-label="{{c.label}}" style="{{c.st}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></button></td></sc-for></tr></sc-for>
+</tbody></table></section>
+</sc-if>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1050}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'profile', mfa: true, ended: false, p: {} }; }
+  renderVals() {
+    const tab = this.state.tab, mfa = this.state.mfa, P = this.state.p;
+    const T = [['profile','الملف الشخصي'],['sec','الأمان وتسجيل الدخول'],['notif','تفضيلات الإشعارات']];
+    const E = [['طلبات جديدة',[1,1,0],0],['تغيّر حالة الطلب',[1,0,0],0],['المطالبات والنزاعات',[1,1,1],0],['التسويات والفواتير',[1,0,1],0],['تقارير أسبوعية',[0,0,1],0],['الأمان ورموز التحقق',[1,1,1],1]];
+    const S = [['Chrome · macOS','الرياض','الآن','هذا الجهاز'],['تطبيق مدار · iPhone','الرياض','قبل ساعتين','نشطة'],['Edge · Windows','جدة','27 نوفمبر','نشطة']];
+    return {
+      tabs: T.map(([k,t]) => ({ t, pick: () => this.setState({ tab: k }), st: 'height:44px;padding:0 14px;border-radius:10px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:right;' + (tab === k ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      isProfile: tab === 'profile', isSec: tab === 'sec', isNotif: tab === 'notif',
+      mfa, noMfa: !mfa, mfaT: () => this.setState({ mfa: !mfa }),
+      mfaSw: 'width:52px;height:30px;border-radius:15px;border:0;position:relative;cursor:pointer;flex-shrink:0;background:' + (mfa ? '#0F5C4D' : '#CFCBC0'),
+      mfaKnob: 'position:absolute;top:4px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;' + (mfa ? 'left:4px' : 'right:4px'),
+      endAll: () => this.setState({ ended: true }),
+      sessions: (this.state.ended ? S.slice(0,1) : S).map(([d,l,at,tag]) => ({ d,l,at,tag, st: 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;' + (tag === 'هذا الجهاز' ? 'background:#E3EFEA;color:#0B4539' : 'background:#F0EEE8;color:#34424C') })),
+      prefs: E.map(([t,c,lock], i) => ({ t, ch: c.map((v, j) => { const key = i + '-' + j; const on = key in P ? P[key] : !!v; return { on, label: t,
+        toggle: lock ? () => {} : () => this.setState({ p: { ...P, [key]: !on } }),
+        st: 'width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:' + (lock ? 'not-allowed' : 'pointer') + ';' + (on ? 'background:' + (lock ? '#7FA89B' : '#0F5C4D') + ';border:0' : 'background:#FFFFFF;border:1.5px solid #A7A399') }; }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

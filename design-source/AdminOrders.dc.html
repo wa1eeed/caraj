@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السوبر أدمن — كل الطلبات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.act{height:42px;padding:0 12px;border-radius:10px;font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer;border:1px solid #DAD7CE;background:#FFFFFF;color:#0E1B24}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="orders" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="العمليات" page="كل الطلبات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">كل الطلبات</h1><p style="margin:6px 0 0;color:#5A6670">عبر كل المستأجرين. كل تدخّل من المشرف يُسجَّل في سجل التدقيق.</p></div>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;flex-wrap:wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}} <span style="opacity:0.7">{{t.n}}</span></button></sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;overflow:hidden">
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الطلب</th><th class="th">العميل</th><th class="th">المزوّد</th><th class="th">الخدمة</th><th class="th">المبلغ</th><th class="th">مهلة الخدمة</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<tr style="{{r.rowSt}}">
+<td class="td"><button onClick="{{r.pick}}" class="code" dir="ltr" style="border:0;background:transparent;padding:0;cursor:pointer;color:#0F5C4D;font-size:14px;min-height:32px">{{r.id}}</button></td>
+<td class="td">{{r.client}}</td><td class="td">{{r.prov}}</td><td class="td">{{r.svc}}</td><td class="td" style="font-weight:600">{{r.amt}}</td>
+<td class="td"><span style="{{r.slaSt}}">{{r.sla}}</span></td>
+<td class="td"><span style="{{r.badge}}">{{r.status}}</span></td>
+</tr>
+</sc-for>
+</tbody></table>
+</div>
+</section>
+
+<aside class="card" style="flex:1 1 340px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div style="display:flex;flex-direction:column;gap:2px"><span class="code" dir="ltr" style="text-align:right;font-size:18px">{{sel.id}}</span><span style="font-size:13px;color:#5A6670">{{sel.client}} ← {{sel.prov}}</span></div><span style="{{sel.badge}}">{{sel.status}}</span></div>
+<div style="background:#F4F3EF;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:14px">{{sel.detail}}</span><dc-import name="Plate" letters="{{sel.l}}" digits="{{sel.d}}" format="standard" width="96" hint-size="96px,48px"></dc-import></div>
+<div style="display:flex;flex-direction:column;gap:0">
+<sc-for list="{{sel.log}}" as="e" hint-placeholder-count="3">
+<div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;width:12px"><span style="{{e.dot}}"></span><span style="width:2px;flex:1;background:#E6E4DE;min-height:14px"></span></div><div style="flex:1;padding-bottom:12px;display:flex;justify-content:space-between;gap:8px;font-size:13.5px"><span>{{e.t}}</span><span style="color:#5A6670;white-space:nowrap">{{e.at}}</span></div></div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #F0EEE8;padding-top:14px">
+<span style="font-weight:700;font-size:14px">تدخّل المشرف</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<button class="act" onClick="{{doReassign}}">إعادة إسناد لمزوّد آخر</button>
+<button class="act" onClick="{{doExtend}}">تمديد المهلة</button>
+<button class="act" onClick="{{doNote}}">مراسلة الطرفين</button>
+<button class="act" onClick="{{doCancel}}" style="color:#912018;border-color:#F0C9C3">إلغاء مع استرداد</button>
+</div>
+<span style="font-size:12px;color:#5A6670">الإلغاء والاسترداد يتطلبان تأكيداً ثانياً وسبباً مكتوباً.</span>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'all', sel: 'TR26AM14', extra: {} }; }
+  renderVals() {
+    const ST = { run:['قيد التنفيذ','background:#FDF1D6;color:#6B4700'], wait:['بانتظار المزوّد','background:#FBE4E2;color:#912018'], done:['مكتمل','background:#E3EFEA;color:#0B4539'], can:['ملغى','background:#F0EEE8;color:#5A6670'] };
+    const O = [
+      { id:'TR26AM14', client:'شركة الأفق', prov:'—', svc:'نقل', amt:'276 ر.س', s:'wait', sla:'تأخّر 12 د', risk:2, l:'NTR', d:'219', detail:'تاهو 2021 · الدرعية ← خريص', log:[['أُنشئ الطلب','09:20'],['أُرسل للنقل الآمن','09:20'],['لم يُقبل خلال 15 د','09:35']] },
+      { id:'TR26AM05', client:'شركة الأفق', prov:'ناقلات الحجاز', svc:'نقل', amt:'1,138.50 ر.س', s:'run', sla:'في الموعد', risk:0, l:'TNR', d:'3307', detail:'هايلكس 2022 · الرياض ← الدمام', log:[['قُبل وأُسند','07:10'],['استُلمت بالصور','08:05'],['على الطريق','الآن']] },
+      { id:'ST26AC31', client:'تأمين الخليج', prov:'مستودعات الشرقية', svc:'تخزين', amt:'2,357.50 ر.س/شهر', s:'run', sla:'دخول بعد 2 م', risk:0, l:'RKN', d:'7731', detail:'3 مركبات · تخزين شهري', log:[['قُبل الطلب','08:40'],['حُجزت 3 مواقع','08:41']] },
+      { id:'OT26AA44', client:'فرد · التطبيق', prov:'مسار لنقل الملكيات', svc:'نقل ملكية', amt:'402.50 ر.س', s:'run', sla:'ينقص مستند · يوم 3', risk:1, l:'ZRB', d:'2081', detail:'تاهو 2020 · فرد ← فرد', log:[['رُفعت المستندات','16 نوفمبر'],['طُلب فحص دوري ساري','17 نوفمبر']] },
+      { id:'AU26AB16', client:'فرد · التطبيق', prov:'مزادات الخليج', svc:'مزاد', amt:'—', s:'run', sla:'ينتهي 21 نوفمبر', risk:0, l:'NTR', d:'219', detail:'باترول 2021 · بلا مزايدات', log:[['أُدرجت المركبة','14 نوفمبر']] },
+      { id:'TR26AK31', client:'شركة الأفق', prov:'النقل الآمن', svc:'نقل', amt:'207 ر.س', s:'done', sla:'سُلّم في الموعد', risk:0, l:'ABJ', d:'1234', detail:'كامري 2024 · العليا ← المستودع', log:[['سُلّمت','12 نوفمبر 11:40']] }
+    ];
+    const S = this.state;
+    O.forEach(o => { const x = S.extra[o.id]; if (x) { o.log = o.log.concat(x.log); if (x.s) o.s = x.s; if (x.prov) o.prov = x.prov; if (x.sla) { o.sla = x.sla; o.risk = 0; } } });
+    const T = [['all','الكل'],['risk','معرّضة للتأخر'],['run','جارية'],['done','مكتملة']];
+    const passFor = (k, o) => k === 'all' || (k === 'risk' ? o.risk > 0 : k === 'run' ? (o.s === 'run' || o.s === 'wait') : (o.s === 'done' || o.s === 'can'));
+    const pass = o => passFor(S.t, o);
+    const sel = O.find(o => o.id === S.sel);
+    const add = (patch, t) => { const cur = S.extra[sel.id] || { log: [] }; this.setState({ extra: { ...S.extra, [sel.id]: { ...cur, ...patch, log: cur.log.concat([[t + ' · المشرف وليد', 'الآن']]) } } }); };
+    const pill = 'font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;';
+    return {
+      tabs: T.map(([k, t]) => ({ t, n: O.filter(o => passFor(k, o)).length, pick: () => this.setState({ t: k }),
+        st: 'height:36px;padding:0 12px;border-radius:8px;border:0;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (k === S.t ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      rows: O.filter(pass).map(o => ({ ...o, status: ST[o.s][0], badge: pill + ST[o.s][1], pick: () => this.setState({ sel: o.id }),
+        slaSt: 'font-size:13px;font-weight:600;color:' + (o.risk === 2 ? '#912018' : o.risk === 1 ? '#9A5B00' : '#0B6B4F'),
+        rowSt: o.id === S.sel ? 'background:#F1F7F4' : 'background:#FFFFFF' })),
+      sel: { ...sel, status: ST[sel.s][0], badge: pill + ST[sel.s][1],
+        log: sel.log.map((e, i) => ({ t: e[0], at: e[1], dot: 'width:12px;height:12px;border-radius:50%;flex-shrink:0;background:' + (i === sel.log.length - 1 ? '#F2B33D' : '#0F5C4D') })) },
+      doReassign: () => add({ prov: 'ناقلات الحجاز', s: 'run' }, 'أُعيد الإسناد إلى ناقلات الحجاز'),
+      doExtend: () => add({ sla: 'مُدّدت ساعة' }, 'مُدّدت المهلة ساعة'),
+      doNote: () => add({}, 'أُرسلت رسالة للعميل والمزوّد'),
+      doCancel: () => add({ s: 'can' }, 'طُلب الإلغاء مع الاسترداد (بانتظار التأكيد الثاني)')
+    };
+  }
+}
+</script>
+</body>
+</html>

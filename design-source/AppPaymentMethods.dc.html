@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — الدفع والعناوين</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.c{background:#FFFFFF;border-radius:20px}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px"><a href="AppProfile.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><b class="t" style="font-size:20px;font-weight:600;flex:1">الدفع والعناوين</b></div>
+<div style="display:flex;gap:6px;padding:14px 20px 0"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+<div style="flex:1;overflow:hidden;padding:12px 20px 20px;display:flex;flex-direction:column;gap:10px">
+<sc-if value="{{isPay}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="3"><div class="c" style="padding:14px;display:flex;gap:12px;align-items:center">
+<span style="{{c.logo}}">{{c.ab}}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">{{c.t}}</b><span style="font-size:12px;color:#6A747C">{{c.d}}</span></span>
+<button onClick="{{c.pick}}" style="{{c.st}}">{{c.btn}}</button></div></sc-for>
+<button style="height:52px;border-radius:16px;border:1.5px dashed #CFCBC0;background:transparent;font-family:inherit;font-weight:700;color:#0B1620;cursor:pointer">+ إضافة بطاقة مدى أو ائتمانية</button>
+<span style="font-size:11.5px;color:#6A747C;line-height:1.7">لا تحفظ مدار أرقام البطاقات. تُحفظ مرمّزة لدى بوابة الدفع، ويُطلب التحقق (3-D Secure) عند الإضافة.</span>
+</sc-if>
+<sc-if value="{{isAddr}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{addrs}}" as="a" hint-placeholder-count="3"><div class="c" style="padding:14px;display:flex;gap:12px;align-items:flex-start">
+<span style="width:40px;height:40px;border-radius:12px;background:#F6F4EF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">{{a.t}}</b><span style="font-size:12px;color:#4A5761">{{a.d}}</span><span style="font-size:11.5px;color:#0B6B4F;font-weight:600">{{a.na}}</span></span>
+<span style="{{a.st}}">{{a.tag}}</span></div></sc-for>
+<button style="height:52px;border-radius:16px;border:1.5px dashed #CFCBC0;background:transparent;font-family:inherit;font-weight:700;color:#0B1620;cursor:pointer">+ عنوان من الخريطة أو بالعنوان الوطني المختصر</button>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'pay', def: 0 }; }
+  renderVals() {
+    const S = this.state;
+    const C = [['AP','Apple Pay','iPhone عبدالله · الافتراضي للتطبيق','#0B1620','#FFFFFF'],['مدى','مدى •• 4410','مصرف الراجحي · تنتهي 08/28','#0F5C4D','#FFFFFF'],['STC','STC Pay','+966 50 ••• 2218','#4F2D7F','#FFFFFF']];
+    return {
+      tabs: [['pay','طرق الدفع'],['addr','العناوين']].map(([k,t]) => ({ t, pick: () => this.setState({ tab: k }), st: 'height:36px;padding:0 14px;border-radius:999px;border:0;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (S.tab === k ? 'background:#0B1620;color:#FFFFFF' : 'background:#FFFFFF;color:#34424C') })),
+      isPay: S.tab === 'pay', isAddr: S.tab === 'addr',
+      cards: C.map(([ab,t,d,bg,c], i) => ({ ab, t, d, logo: 'width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;background:' + bg + ';color:' + c, pick: () => this.setState({ def: i }),
+        btn: S.def === i ? 'الافتراضية' : 'جعلها افتراضية', st: 'height:34px;padding:0 10px;border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;' + (S.def === i ? 'background:#E3EFEA;color:#0B4539;border:0' : 'background:#FFFFFF;color:#34424C;border:1px solid #E6E2D8') })),
+      addrs: [['المنزل','الرياض، حي النرجس، شارع الأمير سعود بن عبدالله','العنوان الوطني RNHA2917 ✓','الافتراضي'],['العمل','الرياض، حي الملز، شارع الستين','العنوان الوطني RMLA6634 ✓',''],['استراحة الدمام','الدمام، حي الشاطئ','موقع على الخريطة','']].map(([t,d,na,tag]) => ({ t, d, na, tag, st: tag ? 'font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#E3EFEA;color:#0B4539' : 'display:none' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

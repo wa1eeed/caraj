@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — قرار المطالبة والاعتراض</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.c{background:#FFFFFF;border-radius:20px}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px"><a href="AppOrders.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><b class="t" style="font-size:20px;font-weight:600;flex:1">قرار المطالبة</b></div>
+<div style="flex:1;overflow:hidden;padding:14px 20px 20px;display:flex;flex-direction:column;gap:12px">
+<div class="c" style="padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px" dir="ltr">CL26AA05</b><span style="{{stPill}}">{{st}}</span></div>
+<span style="font-size:12.5px;color:#4A5761">إلنترا 2022 · خدش في الباب الخلفي الأيسر · TR26AM09 · طلبت 1,200 ر.س</span>
+</div>
+<div class="c" style="padding:14px;display:flex;flex-direction:column;gap:8px;border:1.5px solid #0F5C4D">
+<span style="font-size:12px;color:#6A747C">قرار المنصة · 26 نوفمبر</span>
+<b class="t" style="font-size:20px;font-weight:600">تعويض جزئي: 600 ر.س</b>
+<span style="font-size:13px;line-height:1.8;color:#34424C">صور الاستلام تُظهر أثراً سطحياً في المكان نفسه، وصورتك بعد التسليم تُظهره أوضح. قُسّمت التكلفة مناصفة بينك وبين الناقل.</span>
+<div style="display:flex;gap:6px"><img src="/_blob/87dde0eb6cf935068264fc2181d57d42" alt="صورة الاستلام" style="flex:1;height:70px;object-fit:cover;border-radius:10px"><img src="/_blob/87dde0eb6cf935068264fc2181d57d42" alt="صورتك بعد التسليم" style="flex:1;height:70px;object-fit:cover;border-radius:10px;filter:contrast(1.15)"></div>
+</div>
+<sc-if value="{{choose}}" hint-placeholder-val="{{true}}">
+<button onClick="{{accept}}" style="height:52px;border-radius:16px;border:0;background:#0B1620;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer">قبول · 600 ر.س إلى رصيد مدار</button>
+<button onClick="{{esc}}" style="height:50px;border-radius:16px;border:1px solid #E6E2D8;background:#FFFFFF;font-family:inherit;font-weight:700;color:#0B1620;cursor:pointer">اعتراض على القرار</button>
+<span style="font-size:11.5px;color:#6A747C;text-align:center">يمكن الاعتراض خلال 7 أيام · حتى 3 ديسمبر. بعدها يُعتمد القرار تلقائياً.</span>
+</sc-if>
+<sc-if value="{{escalating}}" hint-placeholder-val="{{false}}">
+<div class="c" style="padding:14px;display:flex;flex-direction:column;gap:10px"><b style="font-size:14.5px">سبب الاعتراض</b>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{reasons}}" as="r" hint-placeholder-count="3"><button onClick="{{r.pick}}" style="{{r.st}}">{{r.t}}</button></sc-for></div>
+<div style="height:64px;border-radius:14px;border:1.5px dashed #CFCBC0;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#6A747C">+ أرفق دليلاً جديداً (فاتورة ورشة، صورة)</div>
+<button onClick="{{send}}" style="height:52px;border-radius:16px;border:0;background:#0B1620;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer">إرسال الاعتراض</button></div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}"><div class="c" style="padding:14px;font-size:13px;line-height:1.8;color:#34424C">{{doneTxt}}</div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { mode: 'choose', r: 0 }; }
+  renderVals() {
+    const pill = (bg, c) => 'font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:' + bg + ';color:' + c;
+    const T = { ok:['#E3EFEA','#0B4539'], warn:['#FDF1D6','#6B4700'], bad:['#FBE4DD','#912018'], info:['#E7EEFA','#1D4A8C'], pur:['#F3E8F7','#6B2C85'], neu:['#F0EEE8','#34424C'] };
+    const P = k => pill(T[k][0], T[k][1]);
+    const S = this.state;
+    const st = S.mode === 'accepted' ? ['مُغلقة · عُوّضت', 'ok'] : S.mode === 'escalated' ? ['اعتراض قيد المراجعة', 'info'] : ['صدر القرار', 'warn'];
+    return {
+      st: st[0], stPill: P(st[1]), choose: S.mode === 'choose', escalating: S.mode === 'esc', done: S.mode === 'accepted' || S.mode === 'escalated',
+      accept: () => this.setState({ mode: 'accepted' }), esc: () => this.setState({ mode: 'esc' }), send: () => this.setState({ mode: 'escalated' }),
+      reasons: ['التقدير أقل من التكلفة','دليل لم يُؤخذ في الاعتبار','أخرى'].map((t, i) => ({ t, pick: () => this.setState({ r: i }), st: 'height:36px;padding:0 12px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;' + (S.r === i ? 'background:#0B1620;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#34424C;border:1px solid #E6E2D8') })),
+      doneTxt: S.mode === 'accepted' ? 'أُضيف 600 ر.س إلى رصيد مدار، وخُصمت من تسوية الناقل. أُغلقت المطالبة.' : 'وصل اعتراضك لمراجع ثانٍ لم يشارك في القرار الأول. الرد خلال 5 أيام عمل، والقرار بعده نهائي. المبلغ يبقى محجوزاً من الناقل حتى ذلك.'
+    };
+  }
+}
+</script>
+</body>
+</html>

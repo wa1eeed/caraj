@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السوبر أدمن — المدن والمواقع المعتمدة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="cities" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="إعدادات المنصة" page="المدن والمواقع المعتمدة" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">المدن والمواقع المعتمدة</h1><p style="margin:6px 0 0;color:#5A6670">الوجهات التي يختارها العميل في نموذج الطلب: المستودعات، ومراكز تقدير الأضرار، والورش، وساحات المزادات.</p></div>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;flex-wrap:wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}} <span style="opacity:0.7">{{t.n}}</span></button></sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;overflow:hidden">
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الموقع</th><th class="th">النوع</th><th class="th">المدينة · الحي</th><th class="th">المالك</th><th class="th">ساعات العمل</th><th class="th">السعة</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<tr>
+<td class="td"><div style="display:flex;align-items:center;gap:10px"><span style="{{r.icon}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"></path></svg></span><b>{{r.name}}</b></div></td>
+<td class="td">{{r.typeTxt}}</td><td class="td">{{r.city}} · {{r.area}}</td><td class="td">{{r.owner}}</td><td class="td">{{r.hours}}</td><td class="td">{{r.cap}}</td>
+<td class="td"><span style="{{r.badge}}">{{r.status}}</span></td>
+</tr>
+</sc-for>
+</tbody></table>
+</div>
+</section>
+
+<aside class="card" style="flex:1 1 320px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:17px">إضافة موقع معتمد</h2>
+<label class="lbl">النوع<select class="inp"><option>مركز تقدير أضرار</option><option>مستودع</option><option>ورشة</option><option>ساحة مزاد</option></select></label>
+<label class="lbl">الاسم<input class="inp" placeholder="مثال: مركز تقدير معتمد · العزيزية"></label>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label class="lbl">المدينة<select class="inp"><option>الرياض</option><option>جدة</option><option>الدمام</option></select></label><label class="lbl">الحي<input class="inp" placeholder="الحي"></label></div>
+<div style="height:120px;border-radius:12px;background:#E7ECE8;position:relative;overflow:hidden" role="img" aria-label="تحديد الموقع على الخريطة"><svg aria-hidden="true" width="100%" height="120" viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 40 L300 50 M0 90 L300 80 M70 0 L90 120 M210 0 L200 120" stroke="#FFFFFF" stroke-width="7"></path></svg><span style="position:absolute;left:48%;top:38%;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0F5C4D;border:3px solid #FFFFFF"></span><span style="position:absolute;bottom:8px;right:8px;background:#FFFFFF;border-radius:8px;padding:4px 8px;font-size:12px">اسحب الدبوس للموقع الدقيق</span></div>
+<label class="lbl">مرتبط بمزوّد (اختياري)<select class="inp"><option>بدون · موقع عام</option><option>مستودعات الشرقية</option><option>مزادات الخليج</option></select></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked style="width:18px;height:18px">يظهر كوجهة في نموذج طلب العميل</label>
+<button style="height:46px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">حفظ الموقع</button>
+<span style="font-size:12.5px;color:#5A6670">المدن نفسها تُدار في التبويب «المدن»، وتستخدمها جداول تسعير النقل لدى الناقلين.</span>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'all' }; }
+  renderVals() {
+    const TY = { wh:['مستودع','background:#E7EEFA;color:#1D4A8C'], as:['مركز تقدير','background:#F3E8F7;color:#6B2C85'], ws:['ورشة','background:#FDF1D6;color:#6B4700'], au:['ساحة مزاد','background:#E3EFEA;color:#0B4539'] };
+    const L = [
+      ['مستودعات الشرقية · السلي','wh','الرياض','السلي','مستودعات الشرقية','24 ساعة','260 مركبة','on'],
+      ['مستودعات الشرقية · الدمام','wh','الدمام','الشاطئ','مستودعات الشرقية','7 ص – 11 م','140 مركبة','on'],
+      ['ساحة الجنوب للتخزين','wh','الرياض','الحائر','ساحة الجنوب','24 ساعة','400 مركبة','review'],
+      ['مركز تقدير معتمد · الملز','as','الرياض','الملز','عام','8 ص – 4 م','30 يومياً','on'],
+      ['مركز تقدير معتمد · العزيزية','as','جدة','العزيزية','عام','8 ص – 4 م','25 يومياً','on'],
+      ['ورشة الوكيل · طريق خريص','ws','الرياض','خريص','عام','8 ص – 10 م','—','on'],
+      ['ساحة مزادات الخليج','au','الرياض','الصناعية الجديدة','مزادات الخليج','9 ص – 9 م','120 مركبة','off']
+    ];
+    const ST = { on:['مفعّل','background:#E3EFEA;color:#0B4539'], review:['قيد المراجعة','background:#FDF1D6;color:#6B4700'], off:['موقوف مؤقتاً','background:#F0EEE8;color:#5A6670'] };
+    const T = [['all','الكل'],['wh','المستودعات'],['as','مراكز التقدير'],['ws','الورش'],['au','ساحات المزاد']];
+    const S = this.state;
+    return {
+      tabs: T.map(([k, t]) => ({ t, n: k === 'all' ? L.length : L.filter(l => l[1] === k).length, pick: () => this.setState({ t: k }),
+        st: 'height:36px;padding:0 12px;border-radius:8px;border:0;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (k === S.t ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      rows: L.filter(l => S.t === 'all' || l[1] === S.t).map(l => ({ name:l[0], typeTxt:TY[l[1]][0], city:l[2], area:l[3], owner:l[4], hours:l[5], cap:l[6],
+        icon: 'width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;' + TY[l[1]][1],
+        status: ST[l[7]][0], badge: 'font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;' + ST[l[7]][1] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

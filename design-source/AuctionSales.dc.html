@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزادات — ما بعد البيع</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="auction" active="sales" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المزادات" page="ما بعد البيع" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">ما بعد البيع</h1><p style="margin:6px 0 0;color:#5A6670">كل سيارة مباعة تمر بنفس المراحل حتى تسوية البائع. المنصة تحجز المال حتى التسليم.</p></div>
+
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="5"><div class="card" style="padding:16px;display:flex;flex-direction:column;gap:4px"><span class="muted">{{k.t}}</span><b class="t" style="font-size:24px;font-weight:600">{{k.v}}</b><span style="{{k.sst}}">{{k.s}}</span></div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;overflow:hidden">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">اللوت</th><th class="th">المشتري</th><th class="th">سعر البيع</th><th class="th">المرحلة</th><th class="th">المهلة</th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><tr onClick="{{r.pick}}" style="{{r.rowSt}}"><td class="td"><b>{{r.car}}</b><br><span class="muted" dir="ltr">{{r.code}}</span></td><td class="td">{{r.buyer}}<br><span class="muted">{{r.bt}}</span></td><td class="td"><b class="t">{{r.price}}</b></td><td class="td"><span style="{{r.stSt}}">{{r.st}}</span></td><td class="td">{{r.due}}</td></tr></sc-for>
+</tbody></table></div>
+</section>
+<aside class="card" style="flex:1 1 340px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px"><b class="t" style="font-size:18px;font-weight:600">{{sel.car}}</b><span class="muted"><span dir="ltr">{{sel.code}}</span> · المشتري {{sel.buyer}}</span></div>
+<sc-for list="{{pipe}}" as="p" hint-placeholder-count="6"><div style="display:flex;gap:10px;align-items:flex-start"><span style="{{p.dot}}">{{p.m}}</span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px">{{p.t}}</b><span class="muted">{{p.d}}</span></span><sc-if value="{{p.hasLink}}" hint-placeholder-val="{{false}}"><a href="{{p.href}}" style="font-size:13px;font-weight:700;white-space:nowrap">{{p.link}}</a></sc-if></div></sc-for>
+<div style="border-top:1px solid #F0EEE8;padding-top:10px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{money}}" as="m" hint-placeholder-count="5"><div style="{{m.st}}"><span>{{m.t}}</span><b>{{m.v}}</b></div></sc-for>
+</div>
+<button onClick="{{next}}" style="{{nextSt}}">{{nextTxt}}</button>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 0, adv: {} }; }
+  renderVals() {
+    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
+    const S = this.state;
+    const R = [
+      ['AU26AA95','تويوتا كامري GLE 2024','عبدالله الغامدي','فرد · التطبيق',92000,'شركة الأفق',3],
+      ['AU26AB09','نيسان صني 2021','معرض النخبة للسيارات','شركة',33500,'فرد · سلمان',4],
+      ['AU26AB05','هيونداي توسان 2022','سلطان الدوسري','فرد · التطبيق',69000,'شركة الأفق',1],
+      ['AU26AB11','شيفروليه تاهو 2020','أعلى مزايدة: شركة الأفق','—',112000,'شركة الأفق',0],
+      ['AU26AA98','تويوتا هايلكس 2021','ماجد الشهري','فرد · التطبيق',61000,'مخزون المزوّد',-1]
+    ];
+    const STEPS = [['قرار البائع','المزاد انتهى تحت الحد الأدنى · مهلة 24 ساعة'],['سداد المشتري','المتبقي بعد العربون + العمولة · مهلة 48 ساعة'],['نقل الملكية','يُنشأ طلب OT تلقائياً بالمستندات'],['التسليم','تصريح خروج من الساحة أو المستودع برمز تحقق، أو طلب نقل'],['تسوية البائع','بعد التسليم · ضمن التسوية الأسبوعية']];
+    const LINKS = [null,['AppCheckout.dc.html','صفحة السداد'],['Ownership.dc.html','طلب نقل الملكية'],['WarehouseExits.dc.html','تصريح الخروج'],['ProviderFinance.dc.html','الكشف']];
+    const stage = i => { const base = R[i][6]; return base < 0 ? -1 : Math.min(5, base + (S.adv[i] || 0)); };
+    const label = st => st === -1 ? ['متعثر · العربون مُصادر','bad'] : st === 0 ? ['بانتظار قرار البائع','warn'] : st === 5 ? ['مكتمل','ok'] : [STEPS[st][0], st === 1 ? 'warn' : 'info'];
+    const cur = R[S.sel], cs = stage(S.sel);
+    const price = cur[4], bc = price * 0.025, sc = price * 0.025;
+    const done = cs === 5;
+    return {
+      kpis: [ { t:'مبيعات الأسبوع', v:'1.38 م ر.س', s:'17 سيارة', sst:'font-size:12.5px;color:#5A6670' }, { t:'بانتظار السداد', v:'4', s:'أقربها بعد 14 ساعة', sst:'font-size:12.5px;color:#9A5B00' }, { t:'نقل ملكية جارٍ', v:'6', s:'', sst:'' }, { t:'بانتظار قرار البائع', v:'2', s:'تحت الحد الأدنى', sst:'font-size:12.5px;color:#9A5B00' }, { t:'تعثّر في السداد', v:'1', s:'عُرضت على المزايد الثاني', sst:'font-size:12.5px;color:#912018' } ],
+      rows: R.map((r, i) => { const l = label(stage(i)); return { code: r[0], car: r[1], buyer: r[2], bt: r[3], price: fmt(r[4]), st: l[0], stSt: pill(l[1]), due: ['—','—','31 س','14 س','انتهت'][i],
+        pick: () => this.setState({ sel: i }), rowSt: 'cursor:pointer;' + (i === S.sel ? 'background:#F1F7F4' : '') }; }),
+      sel: { car: cur[1], code: cur[0], buyer: cur[2] },
+      pipe: STEPS.map(([t,d], i) => { const st = cs === -1 ? (i < 1 ? 'done' : i === 1 ? 'fail' : 'todo') : i < cs ? 'done' : i === cs ? 'now' : 'todo'; const L = LINKS[i];
+        return { t, d: st === 'fail' ? 'لم يُسدَّد خلال 48 ساعة · صودر العربون 2,000 ر.س · عُرضت على صاحب ثاني أعلى مزايدة' : d, m: st === 'done' ? '✓' : st === 'fail' ? '!' : String(i + 1), hasLink: !!L && st !== 'todo', href: L ? L[0] : '#', link: L ? L[1] + ' ←' : '',
+          dot: 'width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;' + (st === 'done' ? 'background:#0F5C4D;color:#FFFFFF' : st === 'now' ? 'background:#F2B33D;color:#0B1620' : st === 'fail' ? 'background:#D4502F;color:#FFFFFF' : 'background:#F0EEE8;color:#5A6670') }; }),
+      money: [ ['سعر البيع', fmt(price)], ['عمولة المشتري 2.5% + الضريبة', fmt(bc * 1.15)], ['عمولة البائع 2.5% + الضريبة', '− ' + fmt(sc * 1.15)], ['مستحق البائع', fmt(price - sc * 1.15)], ['رسوم المنصة على المزوّد 1.5% + الضريبة', fmt(price * 0.015 * 1.15)] ].map(([t,v], i) => ({ t, v, st: 'display:flex;justify-content:space-between;font-size:13.5px;' + (i === 3 ? 'border-top:1px solid #E6E4DE;padding-top:8px;font-weight:700' : i === 4 ? 'color:#5A6670;font-size:12.5px' : '') })),
+      next: () => { if (cs >= 0 && !done) this.setState({ adv: { ...S.adv, [S.sel]: (S.adv[S.sel] || 0) + 1 } }); },
+      nextTxt: cs === -1 ? 'عرض على المزايد الثاني' : cs === 0 ? 'البائع وافق على أعلى مزايدة' : done ? 'اكتملت الصفقة' : 'تأكيد: ' + STEPS[cs][0],
+      nextSt: 'height:46px;border-radius:12px;border:0;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;' + (done ? 'background:#E3EFEA;color:#0B4539' : 'background:#0F5C4D;color:#FFFFFF')
+    };
+  }
+}
+</script>
+</body>
+</html>

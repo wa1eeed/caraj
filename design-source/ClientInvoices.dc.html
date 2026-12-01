@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — الفواتير</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E4DE;white-space:nowrap}
+.td{padding:12px;border-bottom:1px solid #F0EEE8;font-size:14px}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="invoices" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المالية" page="الفواتير" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">الفواتير</h1><p style="margin:6px 0 0;color:#5A6670">فاتورة ضريبية لكل طلب يصدرها المزوّد عبر المنصة.</p></div>
+<div style="display:flex;gap:10px"><div class="card" style="padding:10px 16px;display:flex;flex-direction:column"><span style="font-size:12px;color:#5A6670">مستحق الدفع</span><b style="font-size:18px;color:#912018">1,541 ر.س</b></div><div class="card" style="padding:10px 16px;display:flex;flex-direction:column"><span style="font-size:12px;color:#5A6670">مدفوع هذا الشهر</span><b style="font-size:18px">36,879 ر.س</b></div></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:1 1 420px;min-width:0;overflow:hidden">
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الفاتورة</th><th class="th">المزوّد</th><th class="th">الإجمالي</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr style="{{r.rowSt}}">
+<td class="td"><button onClick="{{r.pick}}" style="border:0;background:transparent;padding:0;cursor:pointer;text-align:right;font-family:inherit;display:flex;flex-direction:column;gap:2px;min-height:36px"><span class="code" dir="ltr" style="color:#0E1B24;font-size:14px">{{r.id}}</span><span style="font-size:12px;color:#5A6670">{{r.date}} · <span dir="ltr">{{r.order}}</span></span></button></td>
+<td class="td">{{r.prov}}</td>
+<td class="td" style="font-weight:600;white-space:nowrap">{{r.totalTxt}}</td>
+<td class="td"><span style="{{r.badge}}">{{r.status}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card" style="flex:1 1 520px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Readex Pro',sans-serif;font-size:22px;font-weight:600">فاتورة ضريبية</span><span style="font-size:13px;color:#5A6670" dir="ltr">Tax Invoice</span></div>
+<div style="width:92px;height:92px;border:1px dashed #A7A399;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#5A6670;padding:6px;box-sizing:border-box">رمز QR الفاتورة الإلكترونية</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;font-size:14px">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5A6670">المورّد</span><b>{{sel.prov}}</b><span style="color:#5A6670">الرقم الضريبي <span dir="ltr">3XXXXXXXXXXXXX3</span></span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5A6670">العميل</span><b>شركة الأفق لتأجير السيارات</b><span style="color:#5A6670">الرقم الضريبي <span dir="ltr">3XXXXXXXXXXXXX3</span></span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5A6670">رقم الفاتورة · التاريخ</span><b class="code" dir="ltr" style="text-align:right">{{sel.id}}</b><span style="color:#5A6670">{{sel.date}} 2026</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5A6670">مرجع الطلب</span><b class="code" dir="ltr" style="text-align:right">{{sel.order}}</b><span style="color:#5A6670">{{sel.car}}</span></div>
+</div>
+<table style="width:100%;border-collapse:collapse;font-size:14px">
+<thead><tr><th class="th">البيان</th><th class="th">الكمية</th><th class="th">سعر الوحدة</th><th class="th">المبلغ</th></tr></thead>
+<tbody>
+<sc-for list="{{sel.lines}}" as="l" hint-placeholder-count="2"><tr><td class="td">{{l.t}}</td><td class="td">{{l.q}}</td><td class="td">{{l.u}}</td><td class="td" style="font-weight:600">{{l.a}}</td></tr></sc-for>
+</tbody>
+</table>
+<div style="align-self:flex-start;min-width:280px;display:flex;flex-direction:column;gap:8px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">المجموع قبل الضريبة</span><span>{{sel.subTxt}}</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">ضريبة القيمة المضافة 15%</span><span>{{sel.vatTxt}}</span></div>
+<div style="display:flex;justify-content:space-between;border-top:2px solid #0E1B24;padding-top:10px;font-weight:700;font-size:17px"><span>الإجمالي</span><span>{{sel.totalTxt}}</span></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid #F0EEE8;padding-top:18px">
+<button style="height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">{{sel.cta}}</button>
+<a href="TaxInvoice.dc.html" style="height:44px;padding:0 18px;border-radius:10px;border:1px solid #DAD7CE;background:#FFFFFF;font-weight:600;display:inline-flex;align-items:center;text-decoration:none;color:#0E1B24">عرض الفاتورة الضريبية</a>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { s: 0 }; }
+  renderVals() {
+    const f = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س';
+    const I = [
+      { id:'IN26AD14', date:'19 نوفمبر', order:'TR26AM05', prov:'ناقلات الحجاز', car:'تويوتا هايلكس 2022', st:'due', lines:[['نقل مركبة: الرياض ← الدمام (بيك أب)',1,990]] },
+      { id:'IN26AD11', date:'18 نوفمبر', order:'OT26AA47', prov:'مزادات الخليج للمركبات', car:'تويوتا كامري 2024', st:'due', lines:[['خدمة نقل ملكية',1,350]] },
+      { id:'IN26AD09', date:'15 نوفمبر', order:'TR26AK31', prov:'النقل الآمن للخدمات اللوجستية', car:'تويوتا كامري 2024', st:'paid', lines:[['نقل مركبة داخل الرياض (سيدان)',1,180]] },
+      { id:'IN26AD02', date:'12 نوفمبر', order:'ST26AC12', prov:'مستودعات الشرقية', car:'تويوتا كامري 2024', st:'paid', lines:[['رسوم الدخول والجرد',1,50],['تخزين يومي (سيدان)',7,25]] },
+      { id:'IN26AC97', date:'9 نوفمبر', order:'TR26AJ88', prov:'ساحة الجنوب', car:'هيونداي إلنترا 2022', st:'paid', lines:[['نقل مركبة: الرياض ← القصيم (سيدان)',1,650]] }
+    ];
+    const ST = { due:['مستحقة','background:#FBE4E2;color:#912018'], paid:['مدفوعة','background:#E3EFEA;color:#0B4539'] };
+    const calc = x => { const sub = x.lines.reduce((s, l) => s + l[1] * l[2], 0); const vat = Math.round(sub * 15) / 100; return { sub, vat, total: sub + vat }; };
+    const s = I[this.state.s], c = calc(s);
+    return {
+      rows: I.map((x, i) => ({ ...x, totalTxt: f(calc(x).total), status: ST[x.st][0], badge: 'font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;' + ST[x.st][1],
+        pick: () => this.setState({ s: i }), rowSt: i === this.state.s ? 'background:#F1F7F4' : 'background:#FFFFFF' })),
+      sel: { ...s, lines: s.lines.map(l => ({ t:l[0], q:l[1], u:f(l[2]), a:f(l[1] * l[2]) })), subTxt: f(c.sub), vatTxt: f(c.vat), totalTxt: f(c.total), cta: s.st === 'due' ? 'ادفع الآن' : 'إرسال للمحاسبة' }
+    };
+  }
+}
+</script>
+</body>
+</html>

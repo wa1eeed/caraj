@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزوّد — المستحقات ورسوم المنصة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:11px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.num{font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="provider" active="billing" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المنشأة" page="المستحقات ورسوم المنصة" action="" action-href="AdminClaims.dc.html" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">المستحقات ورسوم المنصة</h1><p style="margin:6px 0 0;color:#5A6670">يتحرر مبلغ كل طلب بعد تأكيد المستلم للتسليم، ويُحوَّل كل أحد بعد خصم رسوم المنصة وأي تعويضات.</p></div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:6px;background:#0B1620;border-color:#0B1620;color:#FFFFFF"><span style="color:#A9B6BF;font-size:13px">التحويل القادم · الأحد 23 نوفمبر</span><span class="num" style="color:#F2B33D">95,475 ر.س</span><span style="font-size:12.5px;color:#A9B6BF">إلى SA44 •••• 0291 · بنك الراجحي</span></div>
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:6px"><span style="color:#5A6670;font-size:13px">معلّق حتى تأكيد التسليم</span><span class="num" style="color:#9A5B00">6,840 ر.س</span><span style="font-size:12.5px;color:#5A6670">6 طلبات جارية</span></div>
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:6px"><span style="color:#5A6670;font-size:13px">رسوم المنصة هذا الشهر</span><span class="num">4,830 ر.س</span><span style="font-size:12.5px;color:#5A6670">280 طلباً × 15 ر.س + الضريبة</span></div>
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:6px"><span style="color:#5A6670;font-size:13px">محجوز لمطالبة قيد القرار</span><span class="num" style="color:#912018">1,200 ر.س</span><a href="#" style="font-size:12.5px;font-weight:600">CL26AA03 · يُفرج عنه أو يُخصم بعد القرار</a></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;overflow:hidden">
+<div style="padding:16px 20px;border-bottom:1px solid #F0EEE8"><h2 style="margin:0;font-size:17px">كشف التسوية القادمة · 10 – 16 نوفمبر</h2></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">البند</th><th class="th">العدد</th><th class="th">المبلغ</th></tr></thead>
+<tbody>
+<tr><td class="td">طلبات نقل مكتملة ومؤكدة من المستلم</td><td class="td">71</td><td class="td">+ 61,450 ر.س</td></tr>
+<tr><td class="td">رحلات تقدير (ذهاب وعودة)</td><td class="td">14</td><td class="td">+ 4,200 ر.س</td></tr>
+<tr><td class="td">تخزين مستحق للأسبوع</td><td class="td">212 مركبة</td><td class="td">+ 32,750 ر.س</td></tr>
+<tr><td class="td">رسوم المنصة (لكل طلب) مع الضريبة</td><td class="td">100</td><td class="td" style="color:#912018">− 1,725 ر.س</td></tr>
+<tr><td class="td">حجز لمطالبة CL26AA03 (قيد القرار)</td><td class="td">1</td><td class="td" style="color:#912018">− 1,200 ر.س</td></tr>
+<tr><td class="td" style="font-weight:700">صافي التحويل</td><td class="td"></td><td class="td" style="font-weight:700;font-size:16px">95,475 ر.س</td></tr>
+</tbody></table></div>
+<div style="padding:12px 20px;font-size:13px;color:#5A6670">إجمالي الطلبات 98,400 ر.س · يطابق كشف المنصة.</div>
+</section>
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<section class="card" style="overflow:hidden">
+<div style="padding:14px 18px;border-bottom:1px solid #F0EEE8"><h2 style="margin:0;font-size:16px">التحويلات السابقة</h2></div>
+<div style="display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #F0EEE8;font-size:14px"><span>16 نوفمبر</span><b>88,210 ر.س</b></div>
+<div style="display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #F0EEE8;font-size:14px"><span>9 نوفمبر</span><b>91,040 ر.س</b></div>
+<div style="display:flex;justify-content:space-between;padding:12px 18px;font-size:14px"><span>2 نوفمبر</span><b>84,775 ر.س</b></div>
+</section>
+<section class="card" style="overflow:hidden">
+<div style="padding:14px 18px;border-bottom:1px solid #F0EEE8"><h2 style="margin:0;font-size:16px">فواتير رسوم المنصة</h2></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #F0EEE8;font-size:14px"><span><span dir="ltr" style="font-family:'Readex Pro',sans-serif">IN26PF31</span> · أكتوبر</span><span style="display:flex;gap:10px;align-items:center"><b>7,107 ر.س</b><a href="TaxInvoice.dc.html" style="font-weight:600">PDF</a></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-size:14px"><span><span dir="ltr" style="font-family:'Readex Pro',sans-serif">IN26PF19</span> · سبتمبر</span><span style="display:flex;gap:10px;align-items:center"><b>6,520 ر.س</b><a href="TaxInvoice.dc.html" style="font-weight:600">PDF</a></span></div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

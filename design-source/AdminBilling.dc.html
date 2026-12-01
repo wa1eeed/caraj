@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السوبر أدمن — رسوم المزوّدين وترقيم المعرّفات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.nv{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;color:#C3CDD4;text-decoration:none;font-size:15px;font-weight:500}
+.nv:hover{background:#1B2C36;color:#FFFFFF}
+.nh{font-size:12px;color:#8696A1;padding:14px 14px 4px;font-weight:600}
+.th{text-align:right;font-size:13px;color:#5A6670;font-weight:600;padding:12px 16px;border-bottom:1px solid #E6E4DE;white-space:nowrap}
+.td{padding:12px 16px;border-bottom:1px solid #EEECE6;font-size:14px;white-space:nowrap}
+.opt{display:flex;flex-direction:column;gap:4px;text-align:right;font-family:inherit;padding:16px;border-radius:12px;cursor:pointer;width:100%}
+.mini{height:38px;width:110px;border:1px solid #CFCBC0;border-radius:8px;padding:0 10px;font-family:inherit;font-size:14px}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1.5px;font-weight:600}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="fees" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="إعدادات المنصة" page="رسوم المزوّدين وترقيم المعرّفات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:22px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">رسوم المزوّدين</h1><p style="margin:6px 0 0;color:#5A6670">ما يدفعه المزوّد للمنصة. منفصل عن أسعار خدماته التي يدفعها العميل.</p></div>
+
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:18px">النماذج المعروضة للمزوّد أثناء التسجيل</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<sc-if value="{{m.on}}" hint-placeholder-val="{{false}}"><button class="opt" aria-pressed="true" onClick="{{m.pick}}" style="background:#E3EFEA;border:2px solid #0F5C4D;color:#0E1B24"><span style="font-weight:700">{{m.t}}</span><span style="font-size:13px;color:#34424C">{{m.d}}</span></button></sc-if>
+<sc-if value="{{m.off}}" hint-placeholder-val="{{true}}"><button class="opt" aria-pressed="false" onClick="{{m.pick}}" style="background:#FFFFFF;border:2px solid #E3E1DA;color:#0E1B24"><span style="font-weight:700">{{m.t}}</span><span style="font-size:13px;color:#5A6670">{{m.d}}</span></button></sc-if>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:1 1 360px;min-width:0;border:1px solid #EEECE6;border-radius:12px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">رسوم لكل طلب مكتمل</th><th class="th">طريقة الاحتساب</th><th class="th">القيمة</th></tr></thead>
+<tbody>
+<tr><td class="td">طلب نقل</td><td class="td"><select class="mini"><option>مبلغ ثابت</option><option>نسبة %</option></select></td><td class="td"><input class="mini" value="15 ر.س"></td></tr>
+<tr><td class="td">رحلة تقدير (ذهاب وعودة)</td><td class="td"><select class="mini"><option>مبلغ ثابت</option></select></td><td class="td"><input class="mini" value="10 ر.س"></td></tr>
+<tr><td class="td">تخزين (لكل مركبة شهرياً)</td><td class="td"><select class="mini"><option>نسبة %</option></select></td><td class="td"><input class="mini" value="5 %"></td></tr>
+<tr><td class="td">بيع في مزاد</td><td class="td"><select class="mini"><option>نسبة %</option></select></td><td class="td"><input class="mini" value="1.5 %"></td></tr>
+<tr><td class="td">نقل ملكية</td><td class="td"><select class="mini"><option>مبلغ ثابت</option></select></td><td class="td"><input class="mini" value="20 ر.س"></td></tr>
+</tbody></table>
+</div>
+<div style="flex:1 1 300px;min-width:0;border:1px solid #EEECE6;border-radius:12px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الاشتراك الشهري الثابت</th><th class="th">السعر</th></tr></thead>
+<tbody>
+<tr><td class="td">وحدة واحدة</td><td class="td"><input class="mini" value="1,200 ر.س"></td></tr>
+<tr><td class="td">وحدتان</td><td class="td"><input class="mini" value="2,000 ر.س"></td></tr>
+<tr><td class="td">ثلاث وحدات فأكثر</td><td class="td"><input class="mini" value="2,700 ر.س"></td></tr>
+</tbody></table>
+</div>
+</div>
+<label style="display:flex;align-items:center;gap:10px;font-size:14px"><input type="checkbox" checked style="width:18px;height:18px">إضافة ضريبة القيمة المضافة 15% على فواتير الرسوم</label>
+<p style="margin:0;font-size:13px;color:#5A6670">يمكن تجاوز هذه القيم لمزوّد معيّن من ملفه عند تسجيله أو بعد تفعيله.</p>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+<div><h2 style="margin:0;font-size:18px">ترقيم المعرّفات</h2><p style="margin:4px 0 0;color:#5A6670;font-size:14px">قصيرة وقابلة للقراءة، وفريدة بقيد قاعدة بيانات وتسلسل ذرّي لكل بادئة وسنة.</p></div>
+<label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600"><input type="checkbox" checked="{{noIO}}" onChange="{{toggleIO}}" style="width:18px;height:18px">استبعاد الحرفين I و O لتجنّب الالتباس مع 1 و 0</label>
+</div>
+<div dir="ltr" style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;justify-content:flex-end">
+<div style="background:#0E1B24;color:#FFFFFF;border-radius:12px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="code" style="font-size:26px">TR</span><span dir="rtl" style="font-size:12px;color:#A9B6BF">نوع السجل</span></div>
+<div style="background:#E3EFEA;color:#0B4539;border-radius:12px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="code" style="font-size:26px">26</span><span dir="rtl" style="font-size:12px">السنة</span></div>
+<div style="background:#FDF1D6;color:#6B4700;border-radius:12px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="code" style="font-size:26px">AK</span><span dir="rtl" style="font-size:12px">تسلسل حرفي</span></div>
+<div style="background:#FDF1D6;color:#6B4700;border-radius:12px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="code" style="font-size:26px">47</span><span dir="rtl" style="font-size:12px">تسلسل رقمي 01–99</span></div>
+<div style="border:1px dashed #A7A399;border-radius:12px;padding:12px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px"><span class="code" style="font-size:22px">TR26AK47</span><span dir="rtl" style="font-size:12px;color:#5A6670">السعة: {{cap}} لكل بادئة سنوياً</span></div>
+</div>
+<div style="overflow-x:auto;border:1px solid #EEECE6;border-radius:12px">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">السجل</th><th class="th">البادئة</th><th class="th">آخر معرّف صادر</th><th class="th">المعرّف التالي</th><th class="th">المستخدم من السعة</th></tr></thead>
+<tbody>
+<sc-for list="{{seqs}}" as="s" hint-placeholder-count="8">
+<tr><td class="td" style="font-weight:600">{{s.t}}</td><td class="td"><input class="mini code" dir="ltr" value="{{s.p}}" aria-label="البادئة" style="width:60px;text-align:center"></td><td class="td code" dir="ltr" style="text-align:right">{{s.last}}</td><td class="td code" dir="ltr" style="text-align:right;color:#0F5C4D">{{s.next}}</td><td class="td"><div style="display:flex;align-items:center;gap:8px"><div style="width:120px;height:8px;background:#EEECE6;border-radius:4px;overflow:hidden"><div style="{{s.bar}}"></div></div><span style="font-size:13px;color:#5A6670">{{s.pct}}</span></div></td></tr>
+</sc-for>
+</tbody></table>
+</div>
+<p style="margin:0;font-size:13px;color:#5A6670;line-height:1.7">عند امتلاء السعة في سنة ما، يُوسَّع الجزء الرقمي إلى ثلاث خانات تلقائياً (TR26AK047) دون تغيير المعرّفات السابقة.</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { mode: 'both', noIO: true }; }
+  renderVals() {
+    const modes = [
+      { k:'both', t:'النموذجان معاً', d:'يختار المزوّد بين الرسوم لكل طلب والاشتراك الشهري' },
+      { k:'order', t:'رسوم لكل طلب فقط', d:'خيار موحّد يظهر لكل المزوّدين الجدد' },
+      { k:'monthly', t:'اشتراك شهري فقط', d:'خيار موحّد يظهر لكل المزوّدين الجدد' }
+    ];
+    const abc = this.state.noIO ? 'ABCDEFGHJKLMNPQRSTUVWXYZ' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const cap = abc.length * abc.length * 99;
+    const id = (p, n) => p + '26' + abc[Math.floor(n / 99 / abc.length) % abc.length] + abc[Math.floor(n / 99) % abc.length] + String(n % 99 + 1).padStart(2, '0');
+    const rows = [
+      ['طلب نقل','TR',1604],['طلب تخزين','ST',512],['إدراج مزاد','AU',188],['طلب إدراج من فرد','AR',7],['طلب نقل ملكية','OT',114],
+      ['فاتورة','IN',2310],['مستخدم','US',4380],['مزوّد خدمة','PV',93],['مركبة','VH',5120]
+    ];
+    return {
+      modes: modes.map(m => ({ ...m, on: this.state.mode === m.k, off: this.state.mode !== m.k, pick: () => this.setState({ mode: m.k }) })),
+      noIO: this.state.noIO,
+      toggleIO: () => this.setState({ noIO: !this.state.noIO }),
+      cap: cap.toLocaleString('en-US'),
+      seqs: rows.map(([t, p, n]) => {
+        const pct = n / cap * 100;
+        return { t, p, last: id(p, n - 1), next: id(p, n), pct: pct.toFixed(1) + '%', bar: 'height:100%;background:#0F5C4D;width:' + Math.max(2, pct).toFixed(1) + '%' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

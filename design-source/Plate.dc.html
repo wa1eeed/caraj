@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>اللوحة السعودية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="{{label}}" dir="ltr" style="{{rootSt}}">
+<svg aria-hidden="true" width="{{w}}" height="{{h}}" viewBox="{{vb}}" style="position:absolute;left:0;top:0;display:block">
+<defs>
+<linearGradient id="{{gid}}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{{gx2}}" y2="{{gy2}}">
+<stop offset="0" style="stop-color:#FFFFFF"></stop>
+<stop offset="0.42" style="stop-color:#F1F2F4"></stop>
+<stop offset="0.7" style="stop-color:#FCFCFD"></stop>
+<stop offset="1" style="stop-color:#E9EBEE"></stop>
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="{{W}}" height="{{H}}" rx="{{frameR}}" fill="#121417"></rect>
+<rect x="{{face.x}}" y="{{face.y}}" width="{{face.w}}" height="{{face.h}}" rx="{{face.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c0.x}}" y="{{c0.y}}" width="{{c0.w}}" height="{{c0.h}}" rx="{{c0.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c1.x}}" y="{{c1.y}}" width="{{c1.w}}" height="{{c1.h}}" rx="{{c1.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c2.x}}" y="{{c2.y}}" width="{{c2.w}}" height="{{c2.h}}" rx="{{c2.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c3.x}}" y="{{c3.y}}" width="{{c3.w}}" height="{{c3.h}}" rx="{{c3.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c4.x}}" y="{{c4.y}}" width="{{c4.w}}" height="{{c4.h}}" rx="{{c4.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c5.x}}" y="{{c5.y}}" width="{{c5.w}}" height="{{c5.h}}" rx="{{c5.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c6.x}}" y="{{c6.y}}" width="{{c6.w}}" height="{{c6.h}}" rx="{{c6.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c7.x}}" y="{{c7.y}}" width="{{c7.w}}" height="{{c7.h}}" rx="{{c7.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c8.x}}" y="{{c8.y}}" width="{{c8.w}}" height="{{c8.h}}" rx="{{c8.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c9.x}}" y="{{c9.y}}" width="{{c9.w}}" height="{{c9.h}}" rx="{{c9.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c10.x}}" y="{{c10.y}}" width="{{c10.w}}" height="{{c10.h}}" rx="{{c10.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c11.x}}" y="{{c11.y}}" width="{{c11.w}}" height="{{c11.h}}" rx="{{c11.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c12.x}}" y="{{c12.y}}" width="{{c12.w}}" height="{{c12.h}}" rx="{{c12.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{c13.x}}" y="{{c13.y}}" width="{{c13.w}}" height="{{c13.h}}" rx="{{c13.rx}}" fill="url(#{{gid}})" style="stroke:rgba(10,13,18,0.16);stroke-width:1px"></rect>
+<rect x="{{strip.x}}" y="{{strip.y}}" width="{{strip.w}}" height="{{strip.h}}" rx="{{strip.rx}}" fill="{{stripFill}}"></rect>
+</svg>
+<sc-for list="{{emblems}}" as="e" hint-placeholder-count="2"><img src="/_blob/8106998620da1023d11a700f3cb0b22a" alt="" style="{{e.st}}"></sc-for>
+<sc-for list="{{glyphs}}" as="t" hint-placeholder-count="14"><span aria-hidden="true" style="{{t.st}}">{{t.c}}</span></sc-for>
+<span aria-hidden="true" style="{{glossSt}}"></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"letters":{"editor":"text","default":"ZEA"},"digits":{"editor":"text","default":"999"},"type":{"editor":"enum","options":["private","transport","truck"],"default":"private"},"format":{"editor":"enum","options":["standard","long"],"default":"standard"},"emblem":{"editor":"enum","options":["palm-swords-black","palm-swords-gold","none"],"default":"palm-swords-black"},"width":{"editor":"int","min":80,"max":1200,"default":160},"$preview":{"width":160,"height":80}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.uid = 'plt' + Math.random().toString(36).slice(2, 10);
+  }
+  renderVals() {
+    const P = this.props;
+    const rd = n => Math.round(n * 10) / 10;
+
+    // ---- letter map: Saudi plate table (not linguistic transliteration) ----
+    const L2A = { A:'ا', B:'ب', J:'ح', D:'د', R:'ر', S:'س', X:'ص', T:'ط', E:'ع', G:'ق', K:'ك', L:'ل', Z:'م', N:'ن', H:'ه', U:'و', V:'ى' };
+    const A2L = {}; Object.keys(L2A).forEach(k => { A2L[L2A[k]] = k; });
+    const alias = { 'أ':'ا', 'إ':'ا', 'آ':'ا', 'ٱ':'ا', 'ة':'ه', 'ھ':'ه', 'ؤ':'و', 'ي':'ى', 'ئ':'ى' };
+    const raw = String(P.letters ?? 'ZEA').replace(/هـ/g, 'ه');
+    const lat = [];
+    for (const ch of raw) {
+      const up = ch.toUpperCase();
+      if (L2A[up]) { lat.push(up); continue; }
+      const a = alias[ch] || ch;
+      if (A2L[a]) lat.push(A2L[a]);
+    }
+    const letters = lat.slice(0, 3);
+    if (!letters.length) letters.push('A');
+    const digits = String(P.digits ?? '999')
+      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660))
+      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x6F0))
+      .replace(/\D/g, '').slice(0, 4).split('');
+    if (!digits.length) digits.push('1');
+    const IND = '٠١٢٣٤٥٦٧٨٩';
+    const show = c => (c === 'ه' ? 'هـ' : c);
+
+    // ---- Arial Bold metrics: [advance, ascent ink, descent ink] in em ----
+    const AR = { 'ا':[0.22,0.72,0], 'ب':[0.86,0.30,0.20], 'ح':[0.64,0.42,0.34], 'د':[0.48,0.45,0], 'ر':[0.42,0.24,0.26], 'س':[1.00,0.30,0.26], 'ص':[1.06,0.33,0.26], 'ط':[0.80,0.72,0], 'ع':[0.56,0.50,0.32], 'ق':[0.74,0.45,0.30], 'ك':[0.86,0.72,0], 'ل':[0.60,0.75,0.26], 'م':[0.50,0.30,0.36], 'ن':[0.58,0.42,0.26], 'ه':[0.52,0.44,0], 'و':[0.48,0.34,0.26], 'ى':[0.76,0.36,0.26] };
+    const LA = { A:0.722, B:0.722, J:0.556, D:0.722, R:0.722, S:0.667, X:0.667, T:0.611, E:0.667, G:0.778, K:0.722, L:0.611, Z:0.611, N:0.722, H:0.722, U:0.722, V:0.667 };
+
+    // ---- geometry ----
+    const type = ['transport', 'truck'].includes(P.type) ? P.type : 'private';
+    const format = P.format === 'long' ? 'long' : 'standard';
+    const commercial = type !== 'private';
+    const g = format === 'standard'
+      ? { W:460, H:230, cells:'block', center:0, strip:70, split:0.57 }
+      : { W:930, H:200, cells:commercial, center:132, strip:98 };
+    const { W, H } = g;
+    const block = g.cells === 'block';
+    const f = Math.round(W * (block ? 4.5 : 7) / 930 * 10) / 10;           // frame: share of width
+    const X0 = f, Y0 = f, X1 = W - f, Y1 = H - f;
+    const gap = block ? H * 0.012 : 0;                          // standard: rounded blocks on a black ground
+    const dw = block ? gap : Math.max(3, f * 0.85);            // divider before the country block
+    const sx = X1 - gap - g.strip;
+    const mX1 = sx - dw;
+    let nums, lets, cx = (X0 + mX1) / 2;
+    if (g.center) { nums = [X0, cx - g.center / 2]; lets = [cx + g.center / 2, mX1]; }
+    else if (block) { const sp = X0 + gap + (mX1 - X0 - gap) * g.split; nums = [X0 + gap, sp - gap / 2]; lets = [sp + gap / 2, mX1]; }
+    else { nums = [X0, cx]; lets = [cx, mX1]; }
+    const midY = (Y0 + Y1) / 2;
+    const rows = block ? [[Y0 + gap, midY - gap / 2], [midY + gap / 2, Y1 - gap]] : [[Y0, midY], [midY, Y1]];
+    const rIn = block ? H * 0.05 : H * 0.035;
+
+    const cells = [], ink = [];
+    const FF = "font-family:Arial,'Arial Unicode MS','Helvetica Neue',sans-serif;font-weight:700;text-anchor:middle;";
+    // One size per row, one shared baseline, and the Arabic row sized so its
+    // glyphs stand as tall as the Latin row beneath them.
+    const groups = [];
+    const place = (region, row, items, key) => {
+      const n = items.length, [a, b] = region, [t, u] = row;
+      if (block) {
+        cells.push({ x:rd(a), y:rd(t), w:rd(b - a), h:rd(u - t), rx:rd(rIn) });
+        const ip = (u - t) * 0.1;
+        groups.push({ key, items, x0: a + ip, A: (b - a) - 2 * ip, cy: (t + u) / 2, ch: u - t });
+        return;
+      }
+      const pad = (u - t) * (g.cells ? 0.085 : 0.06);
+      const ch = (u - t) - 2 * pad;
+      if (g.cells) {
+        const cw = (b - a - pad * (n + 1)) / n;
+        items.forEach((it, i) => {
+          const x = a + pad + i * (cw + pad);
+          cells.push({ x:rd(x), y:rd(t + pad), w:rd(cw), h:rd(ch), rx:rd(rIn * 0.6) });
+          groups.push({ key, items:[it], x0: x + cw * 0.06, A: cw * 0.88, cy: t + pad + ch / 2, ch });
+        });
+        return;
+      }
+      groups.push({ key, items, x0: a + pad, A: (b - a) - 2 * pad, cy: t + pad + ch / 2, ch });
+    };
+    const arLetters = letters.map(l => L2A[l]).reverse();        // read right-to-left = Latin order
+    place(nums, rows[0], digits.map(d => ({ c:IND[+d], m:[0.556, 0.58, 0] })), 'ar');
+    place(lets, rows[0], arLetters.map(c => ({ c:show(c), m:AR[c] })), 'ar');
+    place(nums, rows[1], digits.map(d => ({ c:d, m:[0.556, 0.716, 0] })), 'la');
+    place(lets, rows[1], letters.map(l => ({ c:l, m:[LA[l], 0.716, 0] })), 'la');
+
+    const K = 1.2;                                   // Arabic size / Latin size for equal visual height
+    const fit = grp => (grp.A * 0.96) / grp.items.reduce((s2, it) => s2 + it.m[0], 0) * (grp.items.length > 1 ? 0.86 : 1);
+    const chRow = groups[0].ch;
+    let fsLa = (chRow * (block ? 0.6 : 0.7)) / 0.716;
+    groups.forEach(grp => { fsLa = Math.min(fsLa, grp.key === 'la' ? fit(grp) : fit(grp) / K); });
+    const fsOf = { la: fsLa, ar: fsLa * K };
+    const baseOf = { la: 0.358, ar: 0.29 };
+    groups.forEach(grp => {
+      const fs = fsOf[grp.key];
+      const ws = grp.items.map(it => it.m[0] * fs);
+      const gapW = (grp.A - ws.reduce((s2, w) => s2 + w, 0)) / (grp.items.length + 1);
+      let x = grp.x0 + gapW;
+      grp.items.forEach((it, i) => {
+        ink.push({ c:it.c, x:rd(x + ws[i] / 2), y:rd(grp.cy + baseOf[grp.key] * fs), st: FF + 'font-size:' + rd(fs) + 'px' });
+        x += ws[i] + gapW;
+      });
+    });
+
+    // ---- country block ----
+    const sw = g.strip, SY0 = Y0 + gap, SY1 = Y1 - gap, sh = SY1 - SY0;
+    const narrow = sw < sh * 0.45;
+    const scx = sx + sw / 2;
+    const color = P.emblem === 'palm-swords-gold' ? '#A87B22' : '#121417';
+    const marks = [], masks = [];
+    const addMark = (x, y, w, h) => {
+      const id = this.uid + 'm' + marks.length;
+      masks.push({ id, x:rd(x), y:rd(y), w:rd(w), h:rd(h) });
+      marks.push({ id, x:rd(x), y:rd(y), w:rd(w), h:rd(h), fill:color });
+    };
+    const AS = 736 / 768;                                        // emblem art aspect
+    const SA = "font-family:Arial,'Arial Unicode MS',sans-serif;font-weight:700;text-anchor:middle;";
+    if (narrow) {
+      const ew = sw * 0.74, eh = ew / AS, ey = SY0 + sh * 0.05;
+      addMark(scx - ew / 2, ey, ew, eh);
+      const fsA = sw * 0.2, yA = ey + eh + fsA * 1.15;
+      ink.push({ c:'السعودية', x:rd(scx), y:rd(yA), st: SA + 'font-size:' + rd(fsA) + 'px' });
+      const top = yA + fsA * 0.4, bot = SY1 - sh * 0.04, step = (bot - top) / 3;
+      const fsK = Math.min(step * 0.8 / 0.716, sw * 0.46);
+      ['K', 'S', 'A'].forEach((k, i) => ink.push({ c:k, x:rd(scx), y:rd(top + step * (i + 0.5) + fsK * 0.358), st: SA + 'font-size:' + rd(fsK) + 'px' }));
+    } else {
+      const ew = sw * 0.56, eh = ew / AS, ey = SY0 + sh * 0.07;
+      addMark(scx - ew / 2, ey, ew, eh);
+      const fsA = sw * 0.2;
+      ink.push({ c:'السعودية', x:rd(scx), y:rd(ey + eh + sh * 0.16), st: SA + 'font-size:' + rd(fsA) + 'px' });
+      const top = ey + eh + sh * 0.2, bot = SY1 - sh * 0.05, step = (bot - top) / 3;
+      const fsK = Math.min(step * 0.8 / 0.716, sw * 0.3);
+      ['K', 'S', 'A'].forEach((k, i) => ink.push({ c:k, x:rd(scx), y:rd(top + step * (i + 0.5) + fsK * 0.358), st: SA + 'font-size:' + rd(fsK) + 'px' }));
+    }
+    if (g.center && P.emblem !== 'none') {
+      let eh = (Y1 - Y0) * 0.8, ew = eh * AS;
+      if (ew > g.center * 0.86) { ew = g.center * 0.86; eh = ew / AS; }
+      addMark(cx - ew / 2, midY - eh / 2, ew, eh);
+    }
+
+    const face = g.cells ? { x:0, y:0, w:0, h:0, rx:0 } : { x:X0, y:Y0, w:rd(mX1 - X0), h:rd(Y1 - Y0), rx:rd(rIn) };
+    const strip = { x:rd(sx), y:rd(SY0), w:rd(sw), h:rd(sh), rx:rd(rIn) };
+    const width = Math.max(80, Number(P.width ?? 160));
+    const latinLabel = letters.join(' ') + ' ' + digits.join('');
+    const out = {
+      W, H, vb: '0 0 ' + W + ' ' + H, w: width, h: rd(width * H / W),
+      label: 'لوحة ' + ({ private:'خصوصي', transport:'نقل خفيف', truck:'شاحنة' })[type] + ' ' + latinLabel,
+      gid: this.uid + 'g', tid: this.uid + 't',
+      gx2: W, gy2: H,
+      frameR: rd(H * 0.075),
+      face, strip,
+      stripFill: type === 'transport' ? '#3F8EDB' : (type === 'truck' ? '#F2C230' : 'url(#' + this.uid + 'g)'),
+      clipStyle: 'clip-path:url(#' + this.uid + 't)',
+      innerShift: 'translate(' + rd(-H * 0.008) + ' ' + rd(-H * 0.010) + ')'
+    };
+    const sc = width / W;
+    out.rootSt = 'position:relative;flex-shrink:0;width:' + width + 'px;height:' + rd(width * H / W) + 'px';
+    const gold = P.emblem === 'palm-swords-gold';
+    out.glossSt = 'position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;border-radius:' + rd(H * 0.075 * sc) + 'px;background:linear-gradient(118deg, rgba(255,255,255,0) 22%, rgba(255,255,255,0.28) 38%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0) 62%);mix-blend-mode:screen';
+    out.emblems = marks.map(m => ({ st: 'position:absolute;display:block;object-fit:contain;left:' + rd(m.x * sc) + 'px;top:' + rd(m.y * sc) + 'px;width:' + rd(m.w * sc) + 'px;height:' + rd(m.h * sc) + 'px;' + (gold ? 'filter:invert(48%) sepia(60%) saturate(520%) hue-rotate(10deg) brightness(92%)' : 'opacity:0.92') }));
+    out.glyphs = ink.map(t => {
+      const fs = parseFloat((t.st.match(/font-size:([\d.]+)px/) || [0, 20])[1]);
+      const ls = parseFloat((t.st.match(/letter-spacing:([\d.]+)px/) || [0, 0])[1]);
+      const px = fs * sc, o = Math.max(0.4, px * 0.035);
+      return { c: t.c, st:
+        'position:absolute;left:' + rd(t.x * sc) + 'px;top:' + rd((t.y - 0.8465 * fs) * sc) + 'px;transform:translateX(-50%);' +
+        "font-family:Arial,'Arial Unicode MS','Helvetica Neue',Helvetica,sans-serif;font-weight:700;line-height:1;white-space:nowrap;" +
+        'font-size:' + rd(px) + 'px;letter-spacing:' + rd(ls * sc) + 'px;' +
+        'color:#0E1013;' +
+        'text-shadow:' + rd(-o * 0.6) + 'px ' + rd(-o * 0.6) + 'px 0 rgba(255,255,255,0.9),' + rd(o * 0.8) + 'px ' + rd(o) + 'px ' + rd(o * 1.6) + 'px rgba(10,13,18,0.32)' };
+    });
+    for (let i = 0; i < 14; i++) out['c' + i] = cells[i] || { x:0, y:0, w:0, h:0, rx:0 };
+    for (let i = 0; i < 2; i++) out['m' + i] = marks[i] || { id: this.uid + 'mx' + i, x:0, y:0, w:0, h:0, fill:'none' };
+    return out;
+  }
+}
+</script>
+</body>
+</html>

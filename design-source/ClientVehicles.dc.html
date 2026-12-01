@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — مركباتي</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #F0EEE8;font-size:14px}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;font-family:inherit;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="vehicles" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الأسطول" page="مركباتي" action="إضافة مركبة" action-href="ClientVehicleNew.dc.html" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">مركباتي</h1><p style="margin:6px 0 0;color:#5A6670">كل مركبة لها ملف واحد يجمع موقعها الحالي وطلباتها وأسعار المزوّدين عليها.</p></div>
+<div role="tablist" style="display:flex;gap:6px;flex-wrap:wrap;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button role="tab" onClick="{{f.pick}}" style="{{f.st}}">{{f.t}} <span style="opacity:0.7">{{f.n}}</span></button></sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 520px;min-width:0;overflow:hidden">
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr>
+<th style="text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 16px;border-bottom:1px solid #E6E4DE;background:#FAFAF8">اللوحة</th>
+<th style="text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 16px;border-bottom:1px solid #E6E4DE;background:#FAFAF8">المركبة</th>
+<th style="text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 16px;border-bottom:1px solid #E6E4DE;background:#FAFAF8">الموقع الحالي</th>
+<th style="text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 16px;border-bottom:1px solid #E6E4DE;background:#FAFAF8">الحالة</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="v" hint-placeholder-count="5">
+<tr style="{{v.rowSt}}">
+<td style="padding:12px 16px;border-bottom:1px solid #F0EEE8"><dc-import name="Plate" letters="{{v.l}}" digits="{{v.d}}" format="standard" width="110" hint-size="110px,55px"></dc-import></td>
+<td style="padding:12px 16px;border-bottom:1px solid #F0EEE8;white-space:nowrap"><div style="display:flex;align-items:center;gap:12px"><img src="{{v.img}}" alt="" style="width:72px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0"><div><button onClick="{{v.pick}}" style="border:0;background:transparent;padding:0;font-family:inherit;font-size:15px;font-weight:600;color:#0E1B24;cursor:pointer;text-align:right;min-height:32px">{{v.name}}</button><div class="code" dir="ltr" style="text-align:right;font-size:12px;color:#5A6670;font-weight:500">{{v.id}}</div></div></div></td>
+<td style="padding:12px 16px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap">{{v.loc}}</td>
+<td style="padding:12px 16px;border-bottom:1px solid #F0EEE8;white-space:nowrap"><span style="{{v.badge}}">{{v.status}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<aside class="card" style="flex:1 1 360px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="code" dir="ltr" style="font-size:12px;color:#5A6670;font-weight:500">{{sel.id}}</span><h2 style="margin:4px 0 0;font-family:'Readex Pro',sans-serif;font-size:22px;font-weight:600">{{sel.name}}</h2><span style="color:#5A6670;font-size:14px">{{sel.spec}}</span></div><span style="{{sel.badge}}">{{sel.status}}</span></div>
+<img src="{{sel.img}}" alt="{{sel.name}}" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:14px">
+<div style="background:#F4F3EF;border-radius:14px;padding:14px;display:flex;justify-content:center"><dc-import name="Plate" letters="{{sel.l}}" digits="{{sel.d}}" format="standard" width="220" hint-size="220px,110px"></dc-import></div>
+<div>
+<div class="kv"><span style="color:#5A6670">رقم الهيكل</span><span class="code" dir="ltr" style="font-weight:500;font-size:13px">{{sel.vin}}</span></div>
+<div class="kv"><span style="color:#5A6670">الموقع الحالي</span><span style="font-weight:600">{{sel.loc}}</span></div>
+<div class="kv"><span style="color:#5A6670">الطلب المفتوح</span><span class="code" dir="ltr">{{sel.order}}</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;font-size:14px">أسعار المزوّدين لهذه المركبة ({{sel.body}})</span>
+<sc-for list="{{sel.prices}}" as="p" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;gap:10px;padding:12px;border:1px solid #F0EEE8;border-radius:10px;font-size:14px"><span><b>{{p.svc}}</b> · <span style="color:#5A6670">{{p.who}}</span></span><span style="font-weight:600;white-space:nowrap">{{p.price}}</span></div>
+</sc-for>
+<span style="font-size:12px;color:#5A6670">غير شاملة ضريبة القيمة المضافة 15%. يرى المزوّد ومشرف المنصة الأسعار نفسها.</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<a class="btn2" href="ClientRequest.dc.html" style="background:#0F5C4D;color:#FFFFFF">طلب نقل</a>
+<a class="btn2" href="ClientServiceRequest.dc.html" style="background:#FFFFFF;color:#0E1B24;border:1px solid #DAD7CE">طلب تخزين</a>
+<a class="btn2" href="ClientAuctions.dc.html" style="background:#FFFFFF;color:#0E1B24;border:1px solid #DAD7CE">إدراج في مزاد</a>
+<a class="btn2" href="ClientServiceRequest.dc.html" style="background:#FFFFFF;color:#0E1B24;border:1px solid #DAD7CE">نقل ملكية</a>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 0, f: 'all' }; }
+  renderVals() {
+    const S = {
+      wh:  { t:'في المستودع', b:'background:#E3EFEA;color:#0B4539' },
+      road:{ t:'في الطريق', b:'background:#FDF1D6;color:#6B4700' },
+      auc: { t:'معروضة في مزاد', b:'background:#E7EEFA;color:#1D4A8C' },
+      as:  { t:'في مركز تقدير', b:'background:#F3E8F7;color:#6B2C85' },
+      home:{ t:'لدى الشركة', b:'background:#F0EEE8;color:#34424C' }
+    };
+    const V = [
+      { id:'VH26AC19', img:'/_blob/6d485106e211762173ac5fb3b6aa5a2b', name:'تويوتا كامري GLE 2024', spec:'سيدان · بنزين · أوتوماتيك · أبيض', body:'سيدان', l:'ABJ', d:'1234', vin:'4T1B11HK5RU123456', loc:'مستودعات الشرقية · B-12', s:'wh', order:'ST26AC12',
+        prices:[{svc:'تخزين', who:'مستودعات الشرقية', price:'25 ر.س/يوم · 600 ر.س/شهر'},{svc:'نقل داخل الرياض', who:'النقل الآمن', price:'180 ر.س'},{svc:'رحلة تقدير', who:'النقل الآمن', price:'300 ر.س'}] },
+      { id:'VH26AC22', img:'/_blob/e34437368822e8a6b94c734485efe088', name:'هيونداي توسان 2023', spec:'دفع رباعي · بنزين · أوتوماتيك · رمادي', body:'دفع رباعي', l:'KZD', d:'5580', vin:'KM8J33A40PU221904', loc:'مستودعات الشرقية · C-04', s:'auc', order:'AU26AB15',
+        prices:[{svc:'تخزين', who:'مستودعات الشرقية', price:'35 ر.س/يوم · 850 ر.س/شهر'},{svc:'عمولة البيع', who:'مزادات الخليج', price:'2.5% من سعر البيع'}] },
+      { id:'VH26AC31', img:'/_blob/da36afb06c9937311bd591e342fe68ea', name:'تويوتا هايلكس GLX 2022', spec:'بيك أب · ديزل · يدوي · أبيض', body:'بيك أب', l:'TNR', d:'3307', vin:'MR0HA3CD6N0098124', loc:'طريق الرياض – الدمام', s:'road', order:'TR26AM05',
+        prices:[{svc:'نقل الرياض ← الدمام', who:'ناقلات الحجاز', price:'990 ر.س'}] },
+      { id:'VH26AC40', img:'/_blob/87dde0eb6cf935068264fc2181d57d42', name:'هيونداي إلنترا 2022', spec:'سيدان · بنزين · أوتوماتيك · أسود', body:'سيدان', l:'DRS', d:'8812', vin:'KMHLS41DXNU117745', loc:'فرع الشركة · العليا', s:'home', order:'—',
+        prices:[{svc:'نقل داخل الرياض', who:'النقل الآمن', price:'180 ر.س'},{svc:'تخزين', who:'مستودعات الشرقية', price:'25 ر.س/يوم'}] },
+      { id:'VH26AC44', img:'/_blob/e707456bcb8a495925d826341bb0492d', name:'نيسان باترول LE 2021', spec:'دفع رباعي · بنزين · أوتوماتيك · فضي', body:'دفع رباعي', l:'NTR', d:'219', vin:'JN8AY2NE9M9381102', loc:'مركز تقدير · الملز', s:'as', order:'TR26AK51',
+        prices:[{svc:'رحلة تقدير', who:'النقل الآمن', price:'380 ر.س'}] }
+    ];
+    const F = [ ['all','الكل'], ['wh','في المستودع'], ['road','في الطريق'], ['auc','في مزاد'], ['home','لدى الشركة'] ];
+    const list = V.map((v, i) => ({ ...v, i })).filter(v => this.state.f === 'all' || v.s === this.state.f);
+    const pill = 'display:inline-block;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;';
+    const sel = V[this.state.sel];
+    return {
+      filters: F.map(([k, t]) => ({ t, n: k === 'all' ? V.length : V.filter(v => v.s === k).length, pick: () => this.setState({ f: k }),
+        st: 'height:36px;padding:0 12px;border-radius:8px;border:0;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (k === this.state.f ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      rows: list.map(v => ({ ...v, status: S[v.s].t, badge: pill + S[v.s].b, pick: () => this.setState({ sel: v.i }),
+        rowSt: 'cursor:pointer;' + (v.i === this.state.sel ? 'background:#F1F7F4' : 'background:#FFFFFF') })),
+      sel: { ...sel, status: S[sel.s].t, badge: pill + S[sel.s].b }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — بيع في مزاد</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.lbl{font-family:'Readex Pro',sans-serif;font-size:15px;font-weight:600}
+.ph{aspect-ratio:1;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px">
+<a href="AppServices.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<div style="display:flex;flex-direction:column"><b style="font-family:'Readex Pro',sans-serif;font-size:20px;font-weight:600">بيع سيارتك في مزاد</b><span style="font-size:12.5px;color:#6A747C">يراجع مزوّد المزاد طلبك ويحدد موعد الفحص</span></div>
+</div>
+
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+<div style="flex:1;overflow:hidden;padding:16px 20px 0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:20px;padding:12px">
+<img src="/_blob/87dde0eb6cf935068264fc2181d57d42" alt="هيونداي إلنترا" style="width:76px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0">
+<div style="flex:1;display:flex;flex-direction:column"><b style="font-size:15px">هيونداي إلنترا 2022</b><span style="font-size:12.5px;color:#6A747C">سيدان · بنزين · 47,300 كم</span></div>
+<span style="font-size:12.5px;color:#0F5C4D;font-weight:700">تغيير</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">مزوّد المزاد</span>
+<sc-for list="{{provs}}" as="p" hint-placeholder-count="2"><button onClick="{{p.pick}}" style="{{p.st}}"><span style="display:flex;flex-direction:column;text-align:right"><b style="font-size:14.5px">{{p.name}}</b><span style="font-size:12px;opacity:0.75">{{p.meta}}</span></span><span style="font-size:12.5px;font-weight:700">{{p.fee}}</span></button></sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">حالة السيارة</span>
+<div style="display:flex;gap:6px"><sc-for list="{{conds}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="{{c.st}}">{{c.t}}</button></sc-for></div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;background:#FFFFFF;border-radius:20px;padding:12px 14px">
+<div style="display:flex;flex-direction:column"><span class="lbl">أقل سعر تقبله</span><span style="font-size:12px;color:#6A747C">لن تُباع بأقل منه</span></div>
+<div style="display:flex;align-items:center;gap:10px"><button aria-label="زيادة" onClick="{{up}}" style="width:40px;height:40px;border-radius:12px;border:0;background:#0B1620;color:#FFFFFF;font-size:20px;cursor:pointer">+</button><b style="font-family:'Readex Pro',sans-serif;font-size:18px;min-width:78px;text-align:center">{{reserve}}</b><button aria-label="إنقاص" onClick="{{down}}" style="width:40px;height:40px;border-radius:12px;border:0;background:#E9E6DE;color:#0B1620;font-size:20px;cursor:pointer">−</button></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">صور السيارة <span style="font-weight:400;font-size:12.5px;color:#6A747C">({{shots}} من 6)</span></span>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">
+<sc-for list="{{photos}}" as="s" hint-placeholder-count="6"><button onClick="{{s.toggle}}" aria-label="{{s.label}}" class="ph" style="{{s.st}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="{{s.icon}}"></path></svg>{{s.t}}</button></sc-for>
+</div></div>
+
+<label style="display:flex;align-items:center;gap:10px;font-size:13.5px;background:#FFFFFF;border-radius:16px;padding:12px"><input type="checkbox" checked style="width:20px;height:20px">أحتاج نقل السيارة إلى ساحة المزاد</label>
+</div>
+<div style="margin:12px 12px 16px">
+<button onClick="{{send}}" style="width:100%;height:56px;border-radius:18px;border:0;background:#0B1620;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer">إرسال طلب الإدراج</button>
+</div>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;padding:28px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center">
+<span style="width:96px;height:96px;border-radius:50%;background:#F4E3BC;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#6B4700" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6M11 7l6 6M14 10l-9 9M13 21h8"></path></svg></span>
+<b style="font-family:'Readex Pro',sans-serif;font-size:24px;font-weight:600">وصل طلبك لمزادات الخليج</b>
+<span style="font-family:'Readex Pro',sans-serif;letter-spacing:1.5px;font-size:18px" dir="ltr">AR26AA07</span>
+<span style="font-size:14.5px;color:#4A5761;line-height:1.8">سيراجع المزوّد الصور ويحدد موعد الفحص خلال يوم عمل. ستصلك الإشعارات هنا، ويمكنك متابعته من «مزاداتي».</span>
+<a href="AppMyAuctions.dc.html" style="font-weight:700;color:#0F5C4D;text-decoration:none">متابعة الطلب ←</a>
+<div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:8px">
+<div style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:14px;padding:12px 14px;font-size:14px"><span style="color:#6A747C">أقل سعر</span><b>{{reserve}}</b></div>
+<div style="display:flex;justify-content:space-between;background:#FFFFFF;border-radius:14px;padding:12px 14px;font-size:14px"><span style="color:#6A747C">المزاد المتوقع</span><b>{{provName}}</b></div>
+</div>
+<a href="AppAuctions.dc.html" style="margin-top:10px;width:100%;height:54px;border-radius:18px;background:#0B1620;color:#FFFFFF;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">تصفّح المزادات</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { pv: 0, cond: 1, reserve: 42000, shots: [true, true, true, true, false, false], sent: false }; }
+  renderVals() {
+    const S = this.state;
+    const PV = [ { name:'مزادات الخليج للمركبات', meta:'المزاد القادم 21 نوفمبر · الرياض', fee:'عمولة 2.5%' }, { name:'مزاد الشرقية', meta:'المزاد القادم 28 نوفمبر · الدمام', fee:'عمولة 2.5%' } ];
+    const CD = ['ممتازة','جيدة','تحتاج إصلاح'];
+    const names = ['أمامية','خلفية','يمين','يسار','داخلية','العداد'];
+    const f = n => n.toLocaleString('en-US') + ' ر.س';
+    const sel = 'background:#0B1620;color:#FFFFFF;border:0', un = 'background:#FFFFFF;color:#0B1620;border:1px solid #E6E2D8';
+    return {
+      notSent: !S.sent, sent: S.sent, send: () => this.setState({ sent: true }),
+      provs: PV.map((p, i) => ({ ...p, pick: () => this.setState({ pv: i }), st: 'width:100%;font-family:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;' + (i === S.pv ? 'background:#0F5C4D;color:#FFFFFF;border:0' : un) })),
+      provName: PV[S.pv].name,
+      conds: CD.map((t, i) => ({ t, pick: () => this.setState({ cond: i }), st: 'flex:1;height:44px;border-radius:14px;font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer;' + (i === S.cond ? sel : un) })),
+      reserve: f(S.reserve),
+      up: () => this.setState({ reserve: S.reserve + 1000 }), down: () => this.setState({ reserve: Math.max(1000, S.reserve - 1000) }),
+      shots: S.shots.filter(Boolean).length,
+      photos: names.map((t, i) => ({ t, label: (S.shots[i] ? 'إزالة صورة ' : 'إضافة صورة ') + t, icon: S.shots[i] ? 'M5 12l4 4 10-10' : 'M12 5v14M5 12h14',
+        toggle: () => { const s = S.shots.slice(); s[i] = !s[i]; this.setState({ shots: s }); },
+        st: 'font-family:inherit;cursor:pointer;' + (S.shots[i] ? 'background:#E9E4D8;color:#0B1620;border:0' : 'background:#FFFFFF;color:#6A747C;border:1.5px dashed #A7A399') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

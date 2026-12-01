@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السوبر أدمن — المطالبات والنزاعات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.seg{height:42px;padding:0 14px;border-radius:10px;font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="claims" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="العمليات" page="المطالبات والنزاعات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">المطالبات والنزاعات</h1><p style="margin:6px 0 0;color:#5A6670">مطالبات الأضرار والتأخير والشكاوى. يُرد عليها خلال 5 أيام عمل، والتعويض يُخصم من مستحقات المزوّد.</p></div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:1 1 340px;min-width:0;overflow:hidden">
+<sc-for list="{{list}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.pick}}" style="{{c.st}}">
+<span style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="code" dir="ltr" style="font-size:13.5px">{{c.id}}</span><span style="{{c.badge}}">{{c.status}}</span></span>
+<b style="font-size:14.5px;text-align:right">{{c.title}}</b>
+<span style="font-size:12.5px;color:#5A6670;text-align:right">{{c.parties}} · {{c.age}}</span>
+</button>
+</sc-for>
+</section>
+
+<section class="card" style="flex:999 1 560px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+<div><span class="code" dir="ltr" style="color:#5A6670">CL26AA03 · TR26AK31</span><h2 style="margin:4px 0 0;font-family:'Readex Pro',sans-serif;font-size:22px;font-weight:600">خدش في الصدام الخلفي بعد النقل</h2><span style="font-size:13.5px;color:#5A6670">شركة الأفق ← النقل الآمن · تويوتا كامري 2024 · المطالَب به 1,200 ر.س</span></div>
+<span style="font-size:12.5px;font-weight:700;color:#912018;background:#FBE4E2;border-radius:999px;padding:6px 12px">متبقٍ 3 أيام عمل</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="position:relative;border-radius:12px;overflow:hidden;height:220px"><img src="/_blob/6d485106e211762173ac5fb3b6aa5a2b" alt="صورة الاستلام" style="width:100%;height:100%;object-fit:cover"><span style="position:absolute;top:10px;right:10px;background:rgba(11,22,32,0.85);color:#FFFFFF;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600">عند الاستلام</span></div><figcaption style="font-size:12.5px;color:#5A6670">12 نوفمبر 08:20 · السائق فهد العتيبي · العليا</figcaption></figure>
+<figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="position:relative;border-radius:12px;overflow:hidden;height:220px"><img src="/_blob/6d485106e211762173ac5fb3b6aa5a2b" alt="صورة التسليم مع موضع الضرر" style="width:100%;height:100%;object-fit:cover"><span style="position:absolute;top:10px;right:10px;background:rgba(11,22,32,0.85);color:#FFFFFF;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600">عند التسليم</span><span aria-hidden="true" style="position:absolute;left:4%;top:44%;width:64px;height:64px;border-radius:50%;border:3px solid #D4502F;box-shadow:0 0 0 4px rgba(212,80,47,0.25)"></span><span style="position:absolute;left:4%;top:66%;background:#D4502F;color:#FFFFFF;border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:700">علامة جديدة</span></div><figcaption style="font-size:12.5px;color:#5A6670">12 نوفمبر 11:40 · مستودع السلي · جرد الدخول</figcaption></figure>
+</div>
+<div style="display:flex;flex-direction:column;gap:0">
+<sc-for list="{{log}}" as="e" hint-placeholder-count="3"><div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;width:12px;padding-top:4px"><span style="width:10px;height:10px;border-radius:50%;background:#0F5C4D"></span><span style="width:2px;flex:1;background:#E6E4DE;min-height:12px"></span></div><div style="flex:1;padding-bottom:12px;display:flex;justify-content:space-between;gap:10px;font-size:13.5px"><span><b>{{e.who}}:</b> {{e.t}}</span><span style="color:#5A6670;white-space:nowrap">{{e.at}}</span></div></div></sc-for>
+</div>
+<div style="border-top:1px solid #F0EEE8;padding-top:16px;display:flex;flex-direction:column;gap:12px">
+<b style="font-size:15px">قرار المنصة</b>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{opts}}" as="o" hint-placeholder-count="3"><button class="seg" onClick="{{o.pick}}" style="{{o.st}}">{{o.t}}</button></sc-for></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">مبلغ التعويض<input value="{{amount}}" readonly style="height:44px;width:160px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px"></label>
+<span style="font-size:13px;color:#5A6670;flex:1;min-width:200px">{{howTxt}}</span>
+<button onClick="{{decide}}" style="height:46px;padding:0 20px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">{{decideTxt}}</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 0, o: 0, done: false }; }
+  renderVals() {
+    const S = this.state;
+    const C = [
+      ['CL26AA05','خدش في الباب الخلفي الأيسر','فرد ← النقل الآمن','أمس','new'], ['CL26AA03','خدش في الصدام الخلفي بعد النقل','شركة الأفق ← النقل الآمن','13 نوفمبر','wait'],
+      ['CL26AA04','تأخر التسليم 5 ساعات عن الموعد','فرد ← ناقلات الحجاز','منذ 6 ساعات','new'],
+      ['CL26AA02','لم تُشغّل البطارية أسبوعياً حسب الباقة','فرد ← مستودعات الشرقية','14 نوفمبر','done'],
+      ['CL26AA01','اختلاف عداد الكيلومترات','تأمين الخليج ← ساحة الجنوب','9 نوفمبر','rej']
+    ];
+    const ST = { new:['جديدة','background:#FBE4E2;color:#912018'], wait:['بانتظار القرار','background:#FDF1D6;color:#6B4700'], done:['عُوّض العميل','background:#E3EFEA;color:#0B4539'], rej:['مرفوضة','background:#F0EEE8;color:#5A6670'] };
+    const O = [['على المزوّد بالكامل', 1200, 'يُخصم 1,200 ر.س من مستحقات النقل الآمن ويُضاف رصيداً لشركة الأفق.'], ['مناصفة', 600, 'يتحمّل المزوّد 600 ر.س، ويُعوَّض العميل بالمبلغ نفسه.'], ['رفض المطالبة', 0, 'يُبلَّغ العميل بالسبب، ويحق له التصعيد خلال 7 أيام.']];
+    const log = [
+      { who:'العميل', t:'فتح المطالبة مع صورتين وتقدير ورشة 1,200 ر.س', at:'17 نوفمبر' },
+      { who:'المنصة', t:'قارنت صور الاستلام والتسليم وأُرسلت للمزوّد', at:'17 نوفمبر' },
+      { who:'المزوّد', t:'لم يرد بعد · تُذكَّر الشركة آلياً', at:'—' }
+    ];
+    if (S.done) log.push({ who:'المنصة', t:'قرار: ' + O[S.o][0], at:'الآن' });
+    return {
+      list: C.map((c, i) => ({ id:c[0], title:c[1], parties:c[2], age:c[3], status: ST[c[4]][0],
+        badge: 'font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;' + ST[c[4]][1],
+        pick: () => this.setState({ sel: i }),
+        st: 'width:100%;border:0;border-bottom:1px solid #F0EEE8;font-family:inherit;color:#0E1B24;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px 18px;' + (i === S.sel ? 'background:#F1F7F4;box-shadow:inset -3px 0 0 #0F5C4D' : 'background:#FFFFFF') })),
+      log,
+      opts: O.map((o, i) => ({ t: o[0], pick: () => this.setState({ o: i, done: false }), st: i === S.o ? 'background:#0B1620;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#0E1B24;border:1px solid #DAD7CE' })),
+      amount: O[S.o][1].toLocaleString('en-US') + ' ر.س', howTxt: O[S.o][2],
+      decide: () => this.setState({ done: true }), decideTxt: S.done ? 'صدر القرار ✓' : 'إصدار القرار'
+    };
+  }
+}
+</script>
+</body>
+</html>

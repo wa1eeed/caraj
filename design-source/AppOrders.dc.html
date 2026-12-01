@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — طلباتي</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.c{background:#FFFFFF;border-radius:20px}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:22px 20px 0;display:flex;flex-direction:column;gap:14px">
+<h1 class="t" style="margin:0;font-size:30px;font-weight:600">طلباتي</h1>
+<div style="display:flex;gap:6px;overflow:hidden"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+</div>
+<div style="flex:1;overflow:hidden;padding:14px 20px 96px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{items}}" as="i" hint-placeholder-count="5"><a href="{{i.href}}" class="c" style="padding:12px;display:flex;gap:12px;align-items:center;text-decoration:none;color:#0B1620">
+<span style="{{i.ic}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{i.path}}"></path></svg></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="display:flex;justify-content:space-between;gap:6px"><b style="font-size:14.5px">{{i.t}}</b><span style="{{i.pill}}">{{i.st}}</span></span><span style="font-size:12px;color:#6A747C">{{i.d}}</span><span style="font-size:11.5px;color:#6A747C" dir="ltr">{{i.code}}</span></span>
+</a></sc-for>
+</div>
+<div style="position:absolute;bottom:16px;left:16px"><dc-import name="AppNav" active="orders" hint-size="358px,68px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: 'active' }; }
+  renderVals() {
+    const pill = (bg, c) => 'font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:' + bg + ';color:' + c;
+    const T = { ok:['#E3EFEA','#0B4539'], warn:['#FDF1D6','#6B4700'], bad:['#FBE4DD','#912018'], info:['#E7EEFA','#1D4A8C'], pur:['#F3E8F7','#6B2C85'], neu:['#F0EEE8','#34424C'] };
+    const IC = { tr:['M3 16V7h11v9M14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z','#E7EEFA','#1D4A8C'], st:['M3 10l9-6 9 6v10H3zM8 20v-6h8v6','#E3EFEA','#0F5C4D'], au:['M14 5l5 5M11 8l5 5M4 20l7-7M9 6l9 9','#F3E8F7','#6B2C85'], cl:['M12 3l9 16H3zM12 10v4M12 17h.01','#FBE4DD','#912018'] };
+    const O = [
+      ['active','tr','نقل تاهو · النرجس ← الدمام','ناقلات الحجاز · يصل 4:30 م','TR26AM02','info','في الطريق','AppTrack.dc.html'],
+      ['active','tr','نقل إلنترا · النرجس ← الملز','النقل الآمن · الاستلام اليوم 2 – 4 م','TR26AM18','info','مدفوع · مقبول','AppOrderDetail.dc.html'],
+      ['active','st','تخزين توسان · مستودعات الشرقية','باقة مميّز · تنتهي بعد 3 أيام','ST26AC31','warn','ينتهي قريباً','AppStorageOrder.dc.html'],
+      ['active','au','بيع إلنترا في مزاد','بانتظار قبول مزادات الخليج وموعد الفحص','AR26AA07','pur','قيد المراجعة','AppMyAuctions.dc.html'],
+      ['active','au','مزايدة باترول 2021','أنت الأعلى · يُغلق 9:07 م','AU26AB21','ok','الأعلى','AppMyAuctions.dc.html'],
+      ['active','au','شراء كامري 2024','مسدّدة · نقل الملكية جارٍ','AU26AA95','info','نقل الملكية','AppMyAuctions.dc.html'],
+      ['active','cl','مطالبة خدش الباب الخلفي','على نقل TR26AM09 · بانتظار رد المزوّد · 31 ساعة','CL26AA05','warn','قيد المراجعة','AppClaim.dc.html'],
+      ['done','tr','نقل كامري · العليا ← الملز','سُلّمت 3 نوفمبر · محضر التسليم','TR26AK31','ok','مكتمل','HandoverCertificate.dc.html'],
+      ['done','st','تخزين توسان · باقة مميّز','أغسطس – سبتمبر · خروج نهائي','ST26AB40','ok','مكتمل','AppCarFile.dc.html']
+    ];
+    const f = this.state.f;
+    const F = [['active','الجارية'],['done','المكتملة'],['all','الكل']];
+    return {
+      tabs: F.map(([k,t]) => ({ t, pick: () => this.setState({ f: k }), st: 'height:36px;padding:0 14px;border-radius:999px;border:0;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;' + (f === k ? 'background:#0B1620;color:#FFFFFF' : 'background:#FFFFFF;color:#34424C') })),
+      items: O.filter(o => f === 'all' || o[0] === f).map(([g,k,t,d,code,tk,st,href]) => ({ t, d, code, st, href, pill: pill(T[tk][0], T[tk][1]), path: IC[k][0], ic: 'width:48px;height:48px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:' + IC[k][1] + ';color:' + IC[k][2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — الإشعارات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.c{background:#FFFFFF;border-radius:20px}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px">
+<a href="AppHome.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<b class="t" style="font-size:20px;font-weight:600;flex:1">الإشعارات</b>
+<button onClick="{{readAll}}" style="border:0;background:transparent;font-family:inherit;font-size:13.5px;font-weight:700;color:#0F5C4D;cursor:pointer;padding:10px 4px">قراءة الكل</button>
+</div>
+<div style="display:flex;gap:6px;padding:14px 20px 4px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="{{f.st}}">{{f.t}}</button></sc-for></div>
+<div style="flex:1;overflow:hidden;padding:8px 20px 20px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<span style="font-size:12.5px;font-weight:700;color:#6A747C;padding-top:6px">{{g.t}}</span>
+<sc-for list="{{g.items}}" as="n" hint-placeholder-count="3"><a href="{{n.href}}" style="{{n.st}}">
+<sc-if value="{{n.hasImg}}" hint-placeholder-val="{{true}}"><img src="{{n.img}}" alt="" style="width:52px;height:52px;border-radius:14px;object-fit:cover;flex-shrink:0"></sc-if>
+<sc-if value="{{n.noImg}}" hint-placeholder-val="{{false}}"><span style="{{n.ic}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{n.path}}"></path></svg></span></sc-if>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">{{n.t}}</b><span style="font-size:12.5px;color:#4A5761;line-height:1.5">{{n.d}}</span><span style="font-size:11.5px;color:#6A747C">{{n.at}}</span></span>
+<sc-if value="{{n.unread}}" hint-placeholder-val="{{true}}"><span aria-label="غير مقروء" style="width:9px;height:9px;border-radius:50%;background:#D4502F;flex-shrink:0"></span></sc-if>
+</a></sc-for>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: 'all', read: false }; }
+  renderVals() {
+    const E='/_blob/87dde0eb6cf935068264fc2181d57d42', C='/_blob/6d485106e211762173ac5fb3b6aa5a2b', T='/_blob/e34437368822e8a6b94c734485efe088';
+    const N = [
+      ['today','order','السائق في الطريق إليك','إلنترا · فهد العتيبي · يصل خلال 12 دقيقة · TR26AM18',E,'قبل 4 د','AppTrack.dc.html',1],
+      ['today','auction','تجاوزك مزايد آخر','توسان 2023 · أعلى مزايدة الآن 73,500 ر.س · يُغلق 9:06 م',T,'قبل 18 د','AppAuctionCar.dc.html',1],
+      ['today','pay','تم استلام الدفع','172.50 ر.س · المبلغ محجوز حتى تؤكد الاستلام',null,'قبل ساعة','AppTrack.dc.html',0],
+      ['week','storage','باقتك تنتهي بعد 3 أيام','توسان 2023 · باقة مميّز · مستودعات الشرقية',T,'الأربعاء','AppStorage.dc.html',0],
+      ['week','sys','تذكير الفحص الدوري','إلنترا 2022 · ينتهي 14 ديسمبر',null,'الاثنين','AppCarFile.dc.html',0]
+    ];
+    const P = { pay:'M3 6h18v12H3zM3 10h18', sys:'M12 8v5l3 2M12 21a9 9 0 100-18 9 9 0 000 18z' };
+    const f = this.state.f, rd = this.state.read;
+    const F = [['all','الكل'],['order','طلباتي'],['auction','المزادات']];
+    const vis = N.filter(n => f === 'all' || n[1] === f);
+    const grp = [['today','اليوم'],['week','هذا الأسبوع']].map(([k,t]) => ({ t, items: vis.filter(n => n[0] === k).map(([g,k2,t2,d,img,at,href,un]) => ({ t:t2, d, at, href, img: img || '', hasImg: !!img, noImg: !img, path: P[k2] || P.sys, unread: !!un && !rd,
+      ic: 'width:52px;height:52px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;' + (k2 === 'pay' ? 'background:#E3EFEA;color:#0F5C4D' : 'background:#FDF1D6;color:#6B4700'),
+      st: 'display:flex;gap:12px;align-items:center;padding:12px;border-radius:20px;text-decoration:none;color:#0B1620;' + (un && !rd ? 'background:#FFFFFF;box-shadow:0 10px 24px -18px rgba(11,22,32,0.35)' : 'background:rgba(255,255,255,0.55)') })) })).filter(g => g.items.length);
+    return {
+      readAll: () => this.setState({ read: true }),
+      filters: F.map(([k,t]) => ({ t, pick: () => this.setState({ f: k }), st: 'height:36px;padding:0 14px;border-radius:999px;border:0;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;' + (f === k ? 'background:#0B1620;color:#FFFFFF' : 'background:#FFFFFF;color:#34424C') })),
+      groups: grp
+    };
+  }
+}
+</script>
+</body>
+</html>

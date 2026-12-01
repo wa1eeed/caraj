@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الشريط العلوي</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header dir="rtl" style="width:100%;box-sizing:border-box;min-height:68px;background:#FFFFFF;border-bottom:1px solid #E6E4DE;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;padding:12px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<nav aria-label="مسار التنقل" style="display:flex;align-items:center;gap:8px;font-size:14px;color:#5A6670;flex:1 1 220px;min-width:0">
+<span>{{section}}</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA5AD" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+<span style="color:#0E1B24;font-weight:600">{{page}}</span>
+</nav>
+<label style="flex:0 1 380px;min-width:200px;display:flex;align-items:center;gap:10px;height:42px;padding:0 12px;border-radius:10px;background:#F4F3EF;border:1px solid #E6E4DE">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6670" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input aria-label="بحث شامل" placeholder="ابحث برقم الطلب أو اللوحة أو رقم الهيكل" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:14px;color:#0E1B24">
+<kbd dir="ltr" style="font-family:'Readex Pro',sans-serif;font-size:11px;color:#5A6670;background:#FFFFFF;border:1px solid #DAD7CE;border-radius:6px;padding:2px 6px">⌘K</kbd>
+</label>
+<div style="display:flex;align-items:center;gap:8px">
+<a href="SupportCenter.dc.html" aria-label="المساعدة" style="width:42px;height:42px;border-radius:10px;border:1px solid #E6E4DE;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34424C" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"></path></svg></a>
+<a href="NotificationsCenter.dc.html" aria-label="الإشعارات، 3 جديدة" style="position:relative;width:42px;height:42px;border-radius:10px;border:1px solid #E6E4DE;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34424C" stroke-width="1.8" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"></path></svg><span style="position:absolute;top:8px;left:9px;width:8px;height:8px;border-radius:50%;background:#D4502F;border:2px solid #FFFFFF"></span></a>
+<sc-if value="{{hasAction}}" hint-placeholder-val="{{true}}"><a href="{{actionHref}}" style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:10px;background:#0F5C4D;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{action}}</a></sc-if>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"section":{"editor":"text","default":"لوحة التحكم"},"page":{"editor":"text","default":"نظرة عامة"},"action":{"editor":"text","default":""},"actionHref":{"editor":"text","default":"#"},"$preview":{"width":1176,"height":68}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.action ?? '';
+    return { section: this.props.section ?? 'لوحة التحكم', page: this.props.page ?? 'نظرة عامة', hasAction: !!a, action: a, actionHref: this.props.actionHref ?? '#' };
+  }
+}
+</script>
+</body>
+</html>

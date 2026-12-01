@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المشرف — الدعم والدخول النيابي</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="support" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المشرف العام" page="الدعم" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">تذاكر الدعم</h1><p style="margin:6px 0 0;color:#5A6670">قناة واحدة لكل البوابات والتطبيق، مع SLA وعرض بصلاحية العميل عند الحاجة.</p></div>
+
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px"><sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card" style="padding:16px;display:flex;flex-direction:column;gap:4px"><span class="muted">{{k.t}}</span><b class="t" style="font-size:24px;font-weight:600">{{k.v}}</b></div></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:1 1 340px;min-width:0;overflow:hidden">
+<div style="padding:14px 16px"><div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;flex-wrap:wrap"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div></div>
+<sc-for list="{{tickets}}" as="t" hint-placeholder-count="6"><button onClick="{{t.pick}}" style="{{t.st}}"><span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">{{t.sub}}</b><span style="{{t.pill}}">{{t.sla}}</span></span><span class="muted" style="font-size:12.5px">{{t.meta}}</span></button></sc-for>
+</section>
+<section class="card" style="flex:999 1 520px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:4px"><span class="muted" dir="ltr" style="text-align:right">{{c.id}}</span><h2 class="h2">{{c.sub}}</h2><span class="muted">{{c.meta}}</span></div>
+<div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap"><a href="{{c.href}}" style="height:38px;padding:0 12px;border-radius:10px;border:1px solid #DAD7CE;display:flex;align-items:center;font-weight:600;text-decoration:none;color:#0E1B24">فتح {{c.obj}}</a><button onClick="{{openImp}}" style="height:38px;padding:0 12px;border-radius:10px;border:0;background:#0E1B24;color:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">عرض بصلاحية العميل</button></div></div>
+<sc-if value="{{imp}}" hint-placeholder-val="{{false}}">
+<div style="border:1.5px solid #F2B33D;background:#FFFBF1;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<b>الدخول النيابي — مقيّد ومُسجّل</b>
+<label class="lbl">السبب (إلزامي، يظهر للعميل)<input class="inp" value="{{reason}}"></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{scopes}}" as="x" hint-placeholder-count="2"><button onClick="{{x.pick}}" style="{{x.st}}">{{x.t}}</button></sc-for></div>
+<span style="font-size:12.5px;line-height:1.7;color:#4A5761">مدة 30 دقيقة ثم تنتهي تلقائياً · شريط أصفر ظاهر طوال الجلسة · يُشعر مدير حساب العميل بالبريد · لا تُرى بيانات البطاقات ولا يُعتمد دفع أو إلغاء. «تعديل محدود» يحتاج موافقة مشرف ثانٍ.</span>
+<button onClick="{{startImp}}" style="{{impBtnSt}}">{{impTxt}}</button>
+</div>
+</sc-if>
+<sc-for list="{{c.msgs}}" as="m" hint-placeholder-count="4"><div style="{{m.wrap}}"><span class="muted" style="font-size:12px">{{m.who}}</span><span style="{{m.st}}">{{m.t}}</span></div></sc-for>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{macros}}" as="m" hint-placeholder-count="3"><span style="font-size:12.5px;border:1px solid #E6E4DE;border-radius:999px;padding:5px 10px;color:#34424C">{{m}}</span></sc-for></div>
+<div style="display:flex;gap:8px"><input class="inp" placeholder="رد على العميل… (ملاحظة داخلية بـ @)" style="flex:1"><button style="height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">إرسال</button></div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'open', sel: 0, imp: false, scope: 'ro', live: false }; }
+  renderVals() {
+    const tabSt = on => 'height:38px;padding:0 14px;border-radius:9px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C');    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
+    const S = this.state;
+    const T = [
+      ['SP26AC62','لا تظهر فاتورة نوفمبر في الكشف','شركة الأفق · نورة السبيعي · عميل','CO26AB02','ClientInvoices.dc.html','الفواتير','open','باقي 3 س','warn',[['c','نورة السبيعي','فاتورة IN26AC31 لا تظهر في كشف نوفمبر رغم أنها مدفوعة.'],['a','وليد · الدعم','أتحقق الآن. سأفتح حسابكم بصلاحية عرض للتأكد.'],['n','ملاحظة داخلية','الفاتورة مؤرخة 1 ديسمبر بتوقيت UTC — تظهر في كشف ديسمبر.']]],
+      ['SP26AC71','السائق تأخر ولا يرد','عبدالله الغامدي · فرد · TR26AM02','US26AB12','AdminOrders.dc.html','الطلب','open','باقي 40 د','bad',[['c','عبدالله الغامدي','السائق تأخر عن الموعد ولا يرد.'],['a','ريم · الدعم','تواصلت مع ناقلات الحجاز: الوصول المتوقع 4:45 م.']]],
+      ['SP26AC58','طلب تعديل ترخيص المزاد','مزادات الخليج · مزوّد','PV26AA12','AdminProviderReview.dc.html','الملف','open','باقي يوم','ok',[['c','سعد العنزي','نرغب بتحديث رقم ترخيص وزارة التجارة بعد التجديد.']]],
+      ['QT26AA14','طلب عرض سعر · مزوّد نقل','سطحات العمري · جدة · 6 سائقين · خطة احترافية','—','AdminEntitlements.dc.html','الخطط','open','باقي 6 س','warn',[['c','محمد العمري','لدينا 6 سطحات ونريد التتبّع المباشر.'],['n','ملاحظة داخلية','مبيعات: عرض احترافية + تتبّع مباشر، صلاحية العرض 14 يوماً. عند القبول تُنشأ دعوة تسجيل بالخطة المتفق عليها.']]],
+      ['SP26AC30','استرداد عربون مزاد','فرد · AU26AA95','US26AD40','AdminAuctions.dc.html','المزاد','done','أُغلقت','neu',[['c','مستخدم','لم يصل العربون بعد.'],['a','ريم · الدعم','أُعيد في 18 نوفمبر، يظهر خلال 3–5 أيام عمل.']]]
+    ];
+    const list = T.map((t, i) => [t, i]).filter(([t]) => S.tab === 'all' || t[6] === S.tab);
+    const c = T[S.sel];
+    return {
+      kpis: [['تذاكر مفتوحة','23'],['تجاوزت SLA','2'],['متوسط أول رد','14 د'],['رضا العملاء','4.6 / 5']].map(([t,v]) => ({ t, v })),
+      tabs: [['open','مفتوحة'],['done','مغلقة'],['all','الكل']].map(([k,t]) => ({ t, on: S.tab === k, pick: () => this.setState({ tab: k }), st: tabSt(S.tab === k) })),
+      tickets: list.map(([t, i]) => ({ sub: t[1], meta: t[0] + ' · ' + t[2], sla: t[7], pill: pill(t[8]), pick: () => this.setState({ sel: i, imp: false, live: false }), st: 'display:flex;flex-direction:column;gap:4px;width:100%;text-align:right;padding:14px 16px;border:0;border-top:1px solid #F0EEE8;font-family:inherit;color:#0E1B24;cursor:pointer;' + (S.sel === i ? 'background:#F1F7F4;box-shadow:inset -3px 0 0 #0F5C4D' : 'background:#FFFFFF') })),
+      c: { id: c[0], sub: c[1], meta: c[2], href: c[4], obj: c[5], msgs: c[9].map(([k, who, t]) => ({ who, t, wrap: 'display:flex;flex-direction:column;gap:4px;max-width:85%;' + (k === 'c' ? 'align-self:flex-start' : 'align-self:flex-end;align-items:flex-end'), st: 'border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7;' + (k === 'c' ? 'background:#F0EEE8' : k === 'n' ? 'background:#FDF1D6;border:1px dashed #E0B85C' : 'background:#E3EFEA') })) },
+      imp: S.imp, openImp: () => this.setState({ imp: !S.imp }), reason: 'تذكرة ' + c[0] + ' · ' + c[1],
+      scopes: [['ro','قراءة فقط'],['rw','تعديل محدود · يحتاج موافقة ثانية']].map(([k,t]) => ({ t, pick: () => this.setState({ scope: k }), st: 'height:36px;padding:0 12px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (S.scope === k ? 'background:#0E1B24;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#34424C;border:1px solid #DAD7CE') })),
+      startImp: () => this.setState({ live: true }), impTxt: S.live ? '✓ جلسة IMP-7731 نشطة · تنتهي 11:12 · مسجّلة في سجل التدقيق' : (S.scope === 'rw' ? 'طلب موافقة المشرف الثاني' : 'بدء الجلسة · 30 دقيقة'),
+      impBtnSt: 'height:44px;border-radius:10px;border:0;font-family:inherit;font-weight:700;cursor:pointer;' + (S.live ? 'background:#E3EFEA;color:#0B4539' : 'background:#0E1B24;color:#FFFFFF'),
+      macros: ['تأخير ناقل','استرداد إلغاء','فاتورة لا تظهر','إعادة إرسال رمز']
+    };
+  }
+}
+</script>
+</body>
+</html>

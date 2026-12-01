@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الناقل — طلبات النقل</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.tag{font-size:11px;font-weight:700;color:#6B2C85;background:#F3E8F7;border-radius:999px;padding:2px 8px}
+.ph{aspect-ratio:4/3;border-radius:8px;background:#E4E2DB;display:flex;align-items:flex-end;padding:5px;font-size:10.5px;color:#34424C;box-sizing:border-box}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="provider" active="transport" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="النقل" page="طلبات النقل" action="التتبّع المباشر" action-href="ProviderTracking.dc.html" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">طلبات النقل</h1>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;flex-wrap:wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}} <span style="opacity:0.7">{{t.n}}</span></button></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:1 1 360px;min-width:0;overflow:hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<button onClick="{{r.pick}}" style="{{r.st}}">
+<img src="{{r.img}}" alt="" style="width:76px;height:52px;border-radius:9px;object-fit:cover;flex-shrink:0">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:right">
+<span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="code" dir="ltr" style="font-size:13.5px">{{r.id}}</span><sc-if value="{{r.ind}}" hint-placeholder-val="{{false}}"><span class="tag">عميل فرد</span></sc-if></span>
+<span style="font-size:13.5px">{{r.route}}</span>
+<span style="font-size:12px;color:#5A6670">{{r.when}} · {{r.driver}}</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><b style="font-size:14px">{{r.price}}</b><span style="{{r.badge}}">{{r.status}}</span></span>
+</button>
+</sc-for>
+</section>
+
+<section class="card" style="flex:999 1 520px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="display:flex;gap:8px;align-items:center"><span class="code" dir="ltr" style="font-size:18px">{{s.id}}</span><sc-if value="{{s.ind}}" hint-placeholder-val="{{false}}"><span class="tag">عميل فرد · التطبيق</span></sc-if></span><b style="font-size:16px">{{s.client}}</b><span style="font-size:13.5px;color:#5A6670">{{s.car}}</span></div>
+<dc-import name="Plate" letters="{{s.l}}" digits="{{s.d}}" format="standard" width="110" hint-size="110px,55px"></dc-import>
+</div>
+<div style="display:flex;flex-direction:column;gap:0;background:#F4F3EF;border-radius:12px;padding:14px">
+<sc-for list="{{s.stops}}" as="p" hint-placeholder-count="2"><div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;width:12px;padding-top:4px"><span style="{{p.dot}}"></span><sc-if value="{{p.more}}" hint-placeholder-val="{{true}}"><span style="width:2px;flex:1;background:#CFCBC0;min-height:16px"></span></sc-if></div><div style="flex:1;padding-bottom:10px;display:flex;justify-content:space-between;gap:10px;font-size:14px"><span><b>{{p.role}}</b> · {{p.t}}</span><span style="color:#5A6670;white-space:nowrap">{{p.at}}</span></div></div></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px">
+<div style="border:1px solid #E6E4DE;border-radius:10px;padding:10px;display:flex;flex-direction:column"><span style="color:#5A6670">حالة المركبة</span><b>{{s.cond}}</b></div>
+<div style="border:1px solid #E6E4DE;border-radius:10px;padding:10px;display:flex;flex-direction:column"><span style="color:#5A6670">الشاحنة المطلوبة</span><b>{{s.truck}}</b></div>
+<div style="border:1px solid #E6E4DE;border-radius:10px;padding:10px;display:flex;flex-direction:column"><span style="color:#5A6670">صافي لك بعد الرسوم</span><b>{{s.net}}</b></div>
+</div>
+<sc-if value="{{s.hasPhotos}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">صور الاستلام</b><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px"><img src="{{s.img}}" alt="أمامية" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px"><div class="ph">خلفية</div><div class="ph">يمين</div><div class="ph">يسار</div><div class="ph">العداد</div><div class="ph">الوقود</div></div></div></sc-if>
+<div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #F0EEE8;padding-top:14px">
+<sc-if value="{{s.canAssign}}" hint-placeholder-val="{{false}}"><a href="ProviderTracking.dc.html" style="height:44px;padding:0 16px;border-radius:10px;background:#0F5C4D;color:#FFFFFF;text-decoration:none;font-weight:700;display:flex;align-items:center">إسناد سائق من الخريطة</a></sc-if>
+<sc-if value="{{s.hasCert}}" hint-placeholder-val="{{false}}"><a href="HandoverCertificate.dc.html" style="height:44px;padding:0 16px;border-radius:10px;background:#0F5C4D;color:#FFFFFF;text-decoration:none;font-weight:700;display:flex;align-items:center">محضر التسليم</a></sc-if>
+<button style="height:44px;padding:0 16px;border-radius:10px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">مراسلة العميل</button>
+<button style="height:44px;padding:0 16px;border-radius:10px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">طباعة أمر النقل</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'all', sel: 'TR26AM18' }; }
+  renderVals() {
+    const I = { camry:'/_blob/6d485106e211762173ac5fb3b6aa5a2b', elantra:'/_blob/87dde0eb6cf935068264fc2181d57d42', tahoe:'/_blob/1b433e0a25fbb6803d3da0e8d0d9fe43', sunny:'/_blob/933e76f73803321549c1c644d62843e7', hilux:'/_blob/da36afb06c9937311bd591e342fe68ea' };
+    const ST = { new:['بانتظار الإسناد','background:#FBE4E2;color:#912018'], run:['جارٍ','background:#FDF1D6;color:#6B4700'], done:['مُسلّم ومؤكد','background:#E3EFEA;color:#0B4539'], can:['ملغى','background:#F0EEE8;color:#5A6670'] };
+    const O = [
+      { id:'TR26AM18', ind:true, s:'new', client:'عبدالله الغامدي', car:'هيونداي إلنترا 2022 · سيدان', img:I.elantra, l:'DRS', d:'8812', route:'النرجس ← الملز', when:'اليوم خلال ساعتين', driver:'—', price:'150 ر.س', net:'132.75 ر.س', cond:'تعمل', truck:'سطحة', stops:[['الاستلام','النرجس · منزل العميل','—'],['التسليم','الملز · شارع الستين','—']] },
+      { id:'TR26AK47', s:'run', client:'شركة الأفق', car:'تويوتا كامري 2024 · سيدان', img:I.camry, l:'ABJ', d:'1234', route:'المستودع ← تقدير الملز ← المستودع', when:'08:30 – 13:00', driver:'فهد العتيبي', price:'300 ر.س', net:'282.75 ر.س', cond:'تعمل', truck:'سطحة هيدروليك', stops:[['استلام','مستودعات الشرقية · B-12','08:30 ✓'],['تقدير','مركز تقدير الملز','09:05 ✓'],['إعادة','مستودعات الشرقية','—']], photos:true },
+      { id:'TR26AM09', s:'run', client:'شركة الأفق', car:'لكزس ES 2023 · سيدان', img:I.sunny, l:'LKS', d:'4400', route:'الملقا ← العليا', when:'09:30 – 11:00', driver:'سلمان القحطاني', price:'180 ر.س', net:'162.75 ر.س', cond:'تعمل', truck:'سطحة مغلقة', stops:[['الاستلام','الملقا','09:41 ✓'],['التسليم','العليا · شارع التحلية','—']], photos:true },
+      { id:'TR26AL93', s:'done', client:'تأمين الخليج', car:'نيسان صني 2022 · سيدان', img:I.sunny, l:'SED', d:'9', route:'العليا ← مستودع السلي', when:'تم 07:40 ص', driver:'فهد العتيبي', price:'180 ر.س', net:'162.75 ر.س', cond:'لا تعمل', truck:'ونش رفع', stops:[['الاستلام','العليا','06:55 ✓'],['التسليم','مستودع السلي · رمز OTP','07:40 ✓']], photos:true, cert:true },
+      { id:'TR26AL61', ind:true, s:'can', client:'ماجد العتيبي', car:'تويوتا هايلكس 2021', img:I.hilux, l:'KHR', d:'3381', route:'الملز ← ساحة المزاد', when:'أُلغي بعد وصول السائق', driver:'ماجد الحربي', price:'75 ر.س رسوم إلغاء', net:'75 ر.س', cond:'تعمل', truck:'سطحة', stops:[['الاستلام','الملز','وصل السائق 10:12'],['التسليم','ساحة مزادات الخليج','—']] }
+    ];
+    const S = this.state;
+    const T = [['all','الكل'],['new','بانتظار الإسناد'],['run','جارية'],['done','مكتملة'],['can','ملغاة']];
+    const sel = O.find(o => o.id === S.sel);
+    return {
+      tabs: T.map(([k, t]) => ({ t, n: k === 'all' ? O.length : O.filter(o => o.s === k).length, pick: () => this.setState({ t: k }), st: 'height:36px;padding:0 12px;border-radius:8px;border:0;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (k === S.t ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      rows: O.filter(o => S.t === 'all' || o.s === S.t).map(o => ({ ...o, ind: !!o.ind, status: ST[o.s][0], badge: 'font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;' + ST[o.s][1],
+        pick: () => this.setState({ sel: o.id }),
+        st: 'width:100%;border:0;border-bottom:1px solid #F0EEE8;font-family:inherit;color:#0E1B24;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;' + (o.id === S.sel ? 'background:#F1F7F4;box-shadow:inset -3px 0 0 #0F5C4D' : 'background:#FFFFFF') })),
+      s: { ...sel, ind: !!sel.ind, hasPhotos: !!sel.photos, hasCert: !!sel.cert, canAssign: sel.s === 'new',
+        stops: sel.stops.map((p, i) => ({ role:p[0], t:p[1], at:p[2], more: i < sel.stops.length - 1, dot: 'width:10px;height:10px;flex-shrink:0;border-radius:' + (i === sel.stops.length - 1 ? '2px' : '50%') + ';background:' + (String(p[2]).includes('✓') ? '#0F5C4D' : '#A7A399') })) }
+    };
+  }
+}
+</script>
+</body>
+</html>

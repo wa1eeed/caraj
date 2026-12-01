@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مركز تقدير الأضرار — بوابة المركز</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:10px 12px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:8px 12px;border-bottom:1px solid #F0EEE8;font-size:14px}
+.mini{height:38px;border:1px solid #CFCBC0;border-radius:8px;padding:0 10px;font-family:inherit;font-size:14px;background:#FFFFFF;width:100%;box-sizing:border-box}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="assess" active="today" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="مركز تقدير معتمد · الملز" page="مركبات اليوم" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">مركبات اليوم</h1><p style="margin:6px 0 0;color:#5A6670">تصلك المركبات مع الناقل. ارفع تقرير التقدير، ثم سلّمها للناقل برمز التحقق لتعود لمستودعها.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<sc-for list="{{q}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="{{c.st}}"><img src="{{c.img}}" alt="" style="width:72px;height:50px;border-radius:9px;object-fit:cover"><span style="display:flex;flex-direction:column;text-align:right;gap:2px"><b style="font-size:14px">{{c.car}}</b><span style="font-size:12px;color:#5A6670">{{c.from}}</span><span style="{{c.badge}}">{{c.status}}</span></span></button></sc-for>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><span class="code" dir="ltr" style="color:#5A6670">TR26AK47 · VH26AC19</span><h2 style="margin:4px 0 0;font-size:20px;font-family:'Readex Pro',sans-serif;font-weight:600">تقرير تقدير · تويوتا كامري 2024</h2><span style="font-size:13.5px;color:#5A6670">طلبته شركة الأفق · وصلت 09:05 مع فهد العتيبي</span></div><dc-import name="Plate" letters="ABJ" digits="1234" format="standard" width="110" hint-size="110px,55px"></dc-import></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">القطعة</th><th class="th">الإجراء</th><th class="th">قطع الغيار</th><th class="th">الأجور</th><th class="th">الإجمالي</th></tr></thead>
+<tbody><sc-for list="{{items}}" as="i" hint-placeholder-count="3"><tr><td class="td"><input class="mini" value="{{i.part}}" aria-label="القطعة"></td><td class="td"><select class="mini" aria-label="الإجراء"><option>{{i.act}}</option><option>إصلاح</option><option>تبديل</option><option>دهان</option></select></td><td class="td"><input class="mini" value="{{i.parts}}" aria-label="قطع الغيار"></td><td class="td"><input class="mini" value="{{i.labor}}" aria-label="الأجور"></td><td class="td" style="font-weight:700;white-space:nowrap">{{i.total}}</td></tr></sc-for></tbody>
+</table></div>
+<button onClick="{{add}}" style="align-self:flex-start;height:38px;padding:0 14px;border-radius:9px;border:1px dashed #0F5C4D;background:#FFFFFF;color:#0F5C4D;font-family:inherit;font-weight:700;cursor:pointer">+ بند</button>
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #F0EEE8;padding-top:12px;flex-wrap:wrap;gap:10px"><span style="font-size:14px">إجمالي التقدير قبل الضريبة <b style="font-size:20px;font-family:'Readex Pro',sans-serif;margin-right:6px">{{sum}}</b></span><span style="display:flex;gap:8px"><button style="height:42px;padding:0 14px;border-radius:10px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">إرفاق صور وPDF</button><button onClick="{{submit}}" style="{{subSt}}">{{subTxt}}</button></span></div>
+</section>
+<aside class="card" style="flex:1 1 300px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px">التسليم للناقل</h2>
+<span style="font-size:13.5px;color:#5A6670">يعرض السائق رمزاً في تطبيقه، أدخله هنا لتسجيل خروج المركبة من المركز.</span>
+<div style="display:flex;gap:8px;direction:ltr;justify-content:center"><sc-for list="{{otp}}" as="d" hint-placeholder-count="4"><span style="width:48px;height:56px;border-radius:12px;border:1.5px solid #CFCBC0;display:flex;align-items:center;justify-content:center;font-family:'Readex Pro',sans-serif;font-size:24px;font-weight:600">{{d.v}}</span></sc-for></div>
+<button onClick="{{handover}}" style="{{hoSt}}">{{hoTxt}}</button>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 0, extra: 0, sent: false, ho: false }; }
+  renderVals() {
+    const S = this.state;
+    const Q = [['تويوتا كامري 2024','النقل الآمن · شركة الأفق','/_blob/6d485106e211762173ac5fb3b6aa5a2b','قيد التقدير','background:#FDF1D6;color:#6B4700'],
+               ['نيسان باترول 2021','النقل الآمن · تأمين الخليج','/_blob/e707456bcb8a495925d826341bb0492d','تصل 11:30','background:#E7EEFA;color:#1D4A8C'],
+               ['هيونداي إلنترا 2022','ناقلات الحجاز · فرد','/_blob/87dde0eb6cf935068264fc2181d57d42','تصل 1:15 م','background:#E7EEFA;color:#1D4A8C']];
+    const items = [['الصدام الخلفي','دهان',0,450],['حساس الركن الخلفي','تبديل',380,120],['الباب الأمامي الأيمن','إصلاح',0,250]];
+    for (let i = 0; i < S.extra; i++) items.push(['','إصلاح',0,0]);
+    const f = n => n.toLocaleString('en-US') + ' ر.س';
+    const sum = items.reduce((a, i) => a + i[2] + i[3], 0);
+    return {
+      q: Q.map((c, i) => ({ car:c[0], from:c[1], img:c[2], status:c[3], badge: 'align-self:flex-start;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;margin-top:2px;' + c[4], pick: () => this.setState({ sel: i }),
+        st: 'display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;font-family:inherit;cursor:pointer;color:#0E1B24;' + (i === S.sel ? 'background:#FFFFFF;border:2px solid #0F5C4D' : 'background:#FFFFFF;border:1px solid #E6E4DE') })),
+      items: items.map(i => ({ part:i[0], act:i[1], parts:f(i[2]), labor:f(i[3]), total:f(i[2] + i[3]) })),
+      add: () => this.setState({ extra: S.extra + 1 }), sum: f(sum),
+      submit: () => this.setState({ sent: true }), subTxt: S.sent ? 'أُرسل التقرير للعميل ✓' : 'اعتماد وإرسال التقرير',
+      subSt: 'height:42px;padding:0 16px;border-radius:10px;border:0;font-family:inherit;font-weight:700;cursor:pointer;' + (S.sent ? 'background:#E3EFEA;color:#0B4539' : 'background:#0F5C4D;color:#FFFFFF'),
+      otp: ['4','8','1','7'].map(v => ({ v: S.sent ? v : '' })),
+      handover: () => { if (S.sent) this.setState({ ho: true }); },
+      hoTxt: S.ho ? 'خرجت مع فهد العتيبي ✓' : S.sent ? 'تأكيد التسليم للناقل' : 'أرسل التقرير أولاً',
+      hoSt: 'height:46px;border-radius:10px;border:0;font-family:inherit;font-weight:700;cursor:pointer;' + (S.ho ? 'background:#E3EFEA;color:#0B4539' : S.sent ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#E6E4DE;color:#5A6670')
+    };
+  }
+}
+</script>
+</body>
+</html>

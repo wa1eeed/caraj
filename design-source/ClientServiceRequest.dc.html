@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — طلب تخزين أو نقل ملكية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="new" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الأسطول" page="طلب جديد" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">طلب تخزين أو نقل ملكية</h1><p style="margin:6px 0 0;color:#5A6670">النقل له نموذج المسارات. هنا التخزين لدى مستودع معتمد، ونقل الملكية بالمستندات المطلوبة لكل نوع.</p></div>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;flex-wrap:wrap"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:16px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="muted">المركبة</span><b>تويوتا كامري GLE 2024</b><span class="muted" dir="ltr">VH26AC19</span><dc-import name="Plate" letters="KTE" digits="4040" format="standard" width="92" hint-size="92px,46px"></dc-import><a href="ClientVehicles.dc.html" style="margin-right:auto;font-weight:700;font-size:13.5px">تغيير</a></section>
+<sc-if value="{{isSt}}" hint-placeholder-val="{{true}}">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2">تفاصيل التخزين</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label class="lbl">يبدأ<input class="inp" value="1 ديسمبر 2026"></label>
+<label class="lbl">المدة<select class="inp"><option>شهري (يُجدّد آلياً)</option><option>بالأيام</option></select></label>
+<label class="lbl">الوصول للمستودع<select class="inp"><option>تنقلها المنصة (طلب نقل مرتبط)</option><option>نوصلها بأنفسنا</option></select></label>
+<label class="lbl">مركز التكلفة<select class="inp"><option>فرع العليا</option><option>المركز الرئيسي</option></select></label>
+</div>
+<h2 class="h2" style="margin-top:6px">عروض المستودعات (سيدان)</h2>
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" style="{{o.st}}"><span style="flex:1;display:flex;flex-direction:column;text-align:right"><b>{{o.t}}</b><span class="muted">{{o.d}}</span></span><b class="t">{{o.p}}</b></button></sc-for>
+</section>
+</sc-if>
+<sc-if value="{{isOt}}" hint-placeholder-val="{{false}}">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2">تفاصيل نقل الملكية</h2>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{types}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<label class="lbl">المشتري<input class="inp" value="{{buyer}}"></label>
+<label class="lbl">جوال المشتري<input class="inp" dir="ltr" value="+966 50 ••• 2218" style="text-align:right"></label>
+<label class="lbl">سعر البيع (للعقد)<input class="inp" value="{{priceVal}}"></label>
+<label class="lbl">المزوّد<select class="inp"><option>مزادات الخليج · أتعاب 350 ر.س</option><option>مكتب الوسطى للتعقيب · 300 ر.س</option></select></label>
+</div>
+<h2 class="h2">المستندات المطلوبة لهذا النوع</h2>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #F0EEE8;padding-bottom:8px"><span style="display:flex;flex-direction:column"><b style="font-size:14px">{{d.t}}</b><span class="muted">{{d.who}} · {{d.v}}</span></span><span style="{{d.st}}">{{d.s}}</span></div></sc-for>
+</section>
+</sc-if>
+</div>
+<aside class="card" style="flex:1 1 300px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">الملخص</h2>
+<sc-for list="{{sum}}" as="x" hint-placeholder-count="4"><div style="{{x.st}}"><span>{{x.t}}</span><b>{{x.v}}</b></div></sc-for>
+<span class="muted">{{approval}}</span>
+<button onClick="{{submit}}" style="{{subSt}}">{{subTxt}}</button>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1050}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { svc: 'st', off: 0, ot: 0, sent: false }; }
+  renderVals() {
+    const tabSt = on => 'height:38px;padding:0 14px;border-radius:9px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C');    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
+    const S = this.state;
+    const O = [['مستودعات الشرقية · السلي','مغطّى · كاميرات 24 ساعة · 18 كم',600],['مستودع الشمال · الصناعية الثانية','مكشوف مسيّج · 26 كم',550],['ساحة مزادات الخليج','مغطّى · قريب من المزاد · 31 كم',650]];
+    const TY = [['شركة إلى فرد','فيصل الحربي'],['شركة إلى شركة','معرض النخبة للسيارات'],['بعد مزاد','عبدالله الغامدي (AU26AA95)']];
+    const DOCS = { 0: [['السجل التجاري للشركة','الشركة','واثق','ok'],['خطاب تفويض المندوب','الشركة','مراجعة يدوية','warn'],['هوية المشتري','المشتري','النفاذ الوطني','neu'],['استمارة المركبة','الشركة','مطابقة رقم الهيكل','ok'],['وثيقة التأمين','المشتري','مراجعة يدوية','neu']], 1: [['السجل التجاري للطرفين','الطرفان','واثق','ok'],['خطاب تفويض المندوبين','الطرفان','مراجعة يدوية','warn'],['استمارة المركبة','البائع','مطابقة رقم الهيكل','ok']], 2: [['محضر رسوّ المزاد','المنصة','آلي','ok'],['إيصال السداد الكامل','المنصة','آلي','warn'],['هوية المشتري','المشتري','النفاذ الوطني','ok'],['استمارة المركبة','البائع','مطابقة رقم الهيكل','ok']] };
+    const SL = { ok:'مرفق', warn:'ناقص', neu:'يطلب من المشتري' };
+    const st = S.svc === 'st';
+    const price = st ? O[S.off][2] : 350;
+    const vat = price * 0.15;
+    return {
+      tabs: [['st','تخزين'],['ot','نقل ملكية']].map(([k,t]) => ({ t, on: S.svc === k, pick: () => this.setState({ svc: k, sent: false }), st: tabSt(S.svc === k) })),
+      isSt: st, isOt: !st,
+      offers: O.map(([t,d,p], i) => ({ t, d, p: p.toLocaleString('en-US') + ' ر.س / شهر', pick: () => this.setState({ off: i }), st: 'display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;cursor:pointer;font-family:inherit;color:#0E1B24;' + (S.off === i ? 'background:#F1F7F4;border:1.5px solid #0F5C4D' : 'background:#FFFFFF;border:1px solid #E6E4DE') })),
+      types: TY.map(([t], i) => ({ t, pick: () => this.setState({ ot: i }), st: 'height:36px;padding:0 14px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;' + (S.ot === i ? 'background:#0E1B24;color:#FFFFFF;border:1px solid #0E1B24' : 'background:#FFFFFF;color:#34424C;border:1px solid #CFCBC0') })),
+      buyer: TY[S.ot][1], priceVal: ['74,000 ر.س','68,500 ر.س','92,000 ر.س'][S.ot],
+      docs: DOCS[S.ot].map(([t,who,v,k]) => ({ t, who, v, s: SL[k], st: pill(k) })),
+      sum: (st ? [['المستودع', O[S.off][0].split(' · ')[0]], ['التخزين الشهري', fmt(price)], ['الضريبة 15%', fmt(vat)], ['أول فاتورة', fmt(price + vat)]] : [['النوع', TY[S.ot][0]], ['أتعاب المزوّد', fmt(price)], ['الضريبة 15%', fmt(vat)], ['الرسوم الحكومية', 'يدفعها المشتري']])
+        .map(([t,v], i) => ({ t, v, st: 'display:flex;justify-content:space-between;font-size:14px;' + (i === 3 ? 'border-top:1px solid #E6E4DE;padding-top:8px' : '') })),
+      approval: st ? 'شهري على الحساب الائتماني · ضمن فوترة المستودع الشهرية.' : 'تُرسل لك موافقة أخيرة قبل رفع الطلب للجهة المختصة.',
+      submit: () => this.setState({ sent: true }),
+      subTxt: S.sent ? (st ? '✓ أُرسل ST26AC44 · وطلب نقل مرتبط' : '✓ أُرسل OT26AA52 للمزوّد') : (st ? 'طلب التخزين' : 'إرسال طلب نقل الملكية'),
+      subSt: 'height:46px;border-radius:12px;border:0;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;' + (S.sent ? 'background:#E3EFEA;color:#0B4539' : 'background:#0F5C4D;color:#FFFFFF')
+    };
+  }
+}
+</script>
+</body>
+</html>

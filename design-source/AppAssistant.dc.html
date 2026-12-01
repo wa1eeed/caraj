@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — مساعد مدار</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.sug{text-align:right;font-family:inherit;font-size:13.5px;font-weight:600;color:#0B1620;background:#FFFFFF;border:1px solid #E6E2D8;border-radius:16px;padding:12px 14px;cursor:pointer;line-height:1.5}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 12px;display:flex;align-items:center;gap:12px">
+<a href="AppHome.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<span style="width:44px;height:44px;border-radius:50%;background:#0B1620;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5" fill="#F2B33D"></circle></svg></span>
+<div style="display:flex;flex-direction:column"><b class="t" style="font-size:18px;font-weight:600">مساعد مدار</b><span style="font-size:12px;color:#0F5C4D;font-weight:600">يعرف سياراتك وأسعار المزوّدين</span></div>
+</div>
+
+<div style="flex:1;overflow:hidden;padding:4px 16px 0;display:flex;flex-direction:column;gap:12px">
+<div style="align-self:flex-start;max-width:86%;background:#FFFFFF;border-radius:20px 20px 20px 6px;padding:12px 14px;font-size:14px;line-height:1.7">أهلاً عبدالله. اكتب ما تحتاجه بكلامك، وأجهّز لك الطلب بأفضل سعر متاح.</div>
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+<span style="font-size:12.5px;color:#6A747C;font-weight:600">جرّب مثلاً</span>
+<sc-for list="{{prompts}}" as="p" hint-placeholder-count="4"><button class="sug" onClick="{{p.go}}">{{p.t}}</button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{has}}" hint-placeholder-val="{{false}}">
+<div style="align-self:flex-end;max-width:80%;background:#0F5C4D;color:#FFFFFF;border-radius:20px 20px 6px 20px;padding:12px 14px;font-size:14px;line-height:1.6">{{r.q}}</div>
+<div style="align-self:flex-start;max-width:92%;display:flex;flex-direction:column;gap:8px">
+<div style="background:#FFFFFF;border-radius:20px 20px 20px 6px;padding:12px 14px;font-size:14px;line-height:1.7">{{r.say}}</div>
+<div style="background:#0B1620;color:#FFFFFF;border-radius:22px;overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px"><img src="{{r.img}}" alt="" style="width:64px;height:44px;border-radius:10px;object-fit:cover"><div style="display:flex;flex-direction:column"><b style="font-size:14.5px">{{r.title}}</b><span style="font-size:12px;color:#8FA1AD">{{r.car}}</span></div></div>
+<div style="padding:0 14px 6px">
+<sc-for list="{{r.rows}}" as="k" hint-placeholder-count="4"><div class="kv"><span style="color:#8FA1AD">{{k.k}}</span><b>{{k.v}}</b></div></sc-for>
+</div>
+<div style="display:flex;gap:8px;padding:10px 14px 14px">
+<a href="{{r.href}}" style="flex:1;height:46px;border-radius:14px;background:#F2B33D;color:#0B1620;text-decoration:none;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center">{{r.cta}}</a>
+<button onClick="{{reset}}" style="height:46px;padding:0 14px;border-radius:14px;border:1px solid #2A3B47;background:transparent;color:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">تعديل</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="margin:10px 12px 16px;display:flex;align-items:center;gap:8px;background:#FFFFFF;border-radius:22px;padding:6px 6px 6px 8px;box-shadow:0 12px 28px -18px rgba(11,22,32,0.45)">
+<button aria-label="تحدّث بالصوت" style="width:46px;height:46px;border-radius:16px;border:0;background:#F6F4EF;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg></button>
+<input aria-label="اكتب طلبك" placeholder="اكتب ما تحتاجه لسيارتك…" style="flex:1;min-width:0;border:0;outline:0;font-family:inherit;font-size:15px;background:transparent">
+<button aria-label="إرسال" style="width:46px;height:46px;border-radius:16px;border:0;background:#0B1620;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2.2" aria-hidden="true"><path d="M20 4L9 15M20 4l-7 17-4-6-6-4z"></path></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q: -1 }; }
+  renderVals() {
+    const EL = '/_blob/87dde0eb6cf935068264fc2181d57d42', TA = '/_blob/1b433e0a25fbb6803d3da0e8d0d9fe43';
+    const R = [
+      { q:'انقل الإلنترا لأخوي في الدمام يوم السبت', say:'جهّزت طلب نقل. اخترت لك أرخص سطحة تصل السبت قبل الظهر.', title:'نقل · الرياض ← الدمام', car:'هيونداي إلنترا 2022 · DRS 8812', img:EL,
+        rows:[['الاستلام','منزلك · النرجس'],['التسليم','الدمام · حي الشاطئ (من آخر طلب)'],['الموعد','السبت 21 نوفمبر · 8–12 ص'],['الناقل','ساحة الجنوب · 845 ر.س'],['الإجمالي مع الضريبة','971.75 ر.س']], cta:'تأكيد الطلب', href:'AppTransport.dc.html' },
+      { q:'مسافر شهرين، أبي أخزّن التاهو', say:'لمدة شهرين الباقة الشهرية أوفر. اخترت «مميّز» لأن التاهو دفع رباعي وتحتاج تشغيل المحرك أسبوعياً.', title:'تخزين · باقة مميّز', car:'شيفروليه تاهو 2022 · SAD 4410', img:TA,
+        rows:[['المستودع','مستودعات الشرقية · السلي'],['المدة','شهران · 22 نوفمبر – 22 يناير'],['السعر','850 × 1.4 (دفع رباعي) × 2'],['نقل للمستودع','مضاف · 150 ر.س'],['الإجمالي مع الضريبة','2,909.50 ر.س']], cta:'متابعة الحجز', href:'AppStorage.dc.html' },
+      { q:'كم تسوى الإلنترا لو بعتها؟', say:'حسب آخر 14 مزاداً لسيارات مشابهة في الرياض، القيمة التقديرية بين 56 و61 ألف ريال.', title:'تقدير القيمة', car:'هيونداي إلنترا 2022 · 47,300 كم', img:EL,
+        rows:[['متوسط البيع','58,400 ر.س'],['أعلى بيع مشابه','62,750 ر.س'],['أنسب أقل سعر تقترحه','55,000 ر.س'],['المزاد القادم','21 نوفمبر · مزادات الخليج']], cta:'اعرضها في مزاد', href:'AppSell.dc.html' },
+      { q:'وين وصلت سيارتي؟', say:'سيارتك مع ناقلات الحجاز على طريق الدمام، قطعت 58% من المسافة.', title:'تتبّع · TR26AM02', car:'هيونداي إلنترا 2022', img:EL,
+        rows:[['الموقع الآن','بعد خريص بـ 120 كم'],['الوصول المتوقع','4:30 م'],['السائق','محمد الشهري']], cta:'افتح التتبّع', href:'AppTrack.dc.html' }
+    ];
+    const S = this.state, r = R[S.q];
+    return {
+      empty: S.q < 0, has: S.q >= 0,
+      prompts: R.map((x, i) => ({ t: x.q, go: () => this.setState({ q: i }) })),
+      reset: () => this.setState({ q: -1 }),
+      r: r ? { ...r, rows: r.rows.map(([k, v]) => ({ k, v })) } : { rows: [] }
+    };
+  }
+}
+</script>
+</body>
+</html>

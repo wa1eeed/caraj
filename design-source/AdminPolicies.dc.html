@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السوبر أدمن — السياسات والإشعارات والأدوار</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px}
+.mini{height:38px;width:110px;border:1px solid #CFCBC0;border-radius:8px;padding:0 10px;font-family:inherit;font-size:14px}
+.var{font-family:'Readex Pro',sans-serif;font-size:12px;background:#E7EEFA;color:#1D4A8C;border-radius:6px;padding:1px 6px}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="roles" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="إعدادات المنصة" page="السياسات والإشعارات والأدوار" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">السياسات والإشعارات والأدوار</h1><p style="margin:6px 0 0;color:#5A6670">قواعد تطبّق على كل المستأجرين. أي تعديل يُسجَّل في سجل التدقيق ويسري على الطلبات الجديدة فقط.</p></div>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for>
+</div>
+</div>
+
+<sc-if value="{{isCancel}}" hint-placeholder-val="{{true}}">
+<section class="card" style="overflow:hidden">
+<div style="padding:16px 20px;border-bottom:1px solid #F0EEE8"><h2 style="margin:0;font-size:17px">سياسة الإلغاء</h2><span style="font-size:13px;color:#5A6670">تظهر للعميل في صفحة الدفع قبل التأكيد. رسوم الإلغاء تذهب للمزوّد تعويضاً عن الحجز.</span></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الخدمة</th><th class="th">متى يُلغى</th><th class="th">رسوم الإلغاء</th><th class="th">الاسترداد للعميل</th></tr></thead>
+<tbody>
+<tr><td class="td" style="font-weight:600">نقل</td><td class="td">قبل إسناد سائق</td><td class="td"><input class="mini" value="0 ر.س"></td><td class="td">كامل</td></tr>
+<tr><td class="td" style="font-weight:600">نقل</td><td class="td">بعد الإسناد وقبل التحرك</td><td class="td"><input class="mini" value="25 ر.س"></td><td class="td">المبلغ ناقص الرسوم</td></tr>
+<tr><td class="td" style="font-weight:600">نقل</td><td class="td">بعد وصول السائق للاستلام</td><td class="td"><input class="mini" value="75 ر.س"></td><td class="td">المبلغ ناقص الرسوم</td></tr>
+<tr><td class="td" style="font-weight:600">تخزين</td><td class="td">قبل تاريخ الدخول بـ 24 ساعة</td><td class="td"><input class="mini" value="0 ر.س"></td><td class="td">كامل</td></tr>
+<tr><td class="td" style="font-weight:600">تخزين</td><td class="td">خروج قبل نهاية الباقة الشهرية</td><td class="td"><input class="mini" value="بالأيام"></td><td class="td">الأيام المتبقية ناقص 15%</td></tr>
+<tr><td class="td" style="font-weight:600">مزاد</td><td class="td">سحب السيارة بعد بدء المزاد</td><td class="td"><input class="mini" value="500 ر.س"></td><td class="td">—</td></tr>
+<tr><td class="td" style="font-weight:600">مزاد</td><td class="td">الفائز لم يسدد خلال 48 ساعة</td><td class="td"><input class="mini" value="العربون"></td><td class="td">يُصادر العربون</td></tr>
+</tbody></table></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isNotif}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 520px;min-width:0;overflow:hidden">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الحدث</th><th class="th">لمن</th><th class="th">رسالة نصية</th><th class="th">واتساب</th><th class="th">إشعار التطبيق</th><th class="th">بريد</th></tr></thead>
+<tbody><sc-for list="{{events}}" as="e" hint-placeholder-count="7"><tr style="{{e.rowSt}}">
+<td class="td"><button onClick="{{e.pick}}" style="border:0;background:transparent;padding:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#0E1B24;text-align:right;min-height:32px">{{e.t}}</button></td><td class="td" style="color:#5A6670">{{e.to}}</td>
+<sc-for list="{{e.ch}}" as="c" hint-placeholder-count="4"><td class="td"><input type="checkbox" checked="{{c.on}}" aria-label="{{c.label}}" style="width:18px;height:18px"></td></sc-for>
+</tr></sc-for></tbody>
+</table></div>
+</section>
+<section class="card" style="flex:1 1 320px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px">نص الرسالة · {{ev.t}}</h2>
+<div style="background:#E7F4EE;border-radius:16px 16px 16px 4px;padding:14px;font-size:14px;line-height:1.8">{{ev.msg}}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:#5A6670">المتغيرات: <span class="var">{الاسم}</span><span class="var">{رقم_الطلب}</span><span class="var">{اللوحة}</span><span class="var">{الرابط}</span><span class="var">{الرمز}</span></div>
+<span style="font-size:12.5px;color:#5A6670">رسائل SMS تُرسل من اسم المرسل المسجّل للمنصة. رسائل واتساب تحتاج قالباً معتمداً لدى Meta.</span>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isRoles}}" hint-placeholder-val="{{false}}">
+<section class="card" style="overflow:hidden">
+<div style="padding:16px 20px;border-bottom:1px solid #F0EEE8"><h2 style="margin:0;font-size:17px">أدوار فريق المنصة</h2><span style="font-size:13px;color:#5A6670">لفريق مدار الداخلي. أدوار فرق المستأجرين يديرها مدير كل منشأة من لوحته.</span></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الدور</th><th class="th">الأعضاء</th><th class="th">المستأجرون</th><th class="th">الطلبات والتدخّل</th><th class="th">المطالبات</th><th class="th">المالية والتسويات</th><th class="th">إعدادات المنصة</th><th class="th">الدخول لحساب مستأجر</th></tr></thead>
+<tbody><sc-for list="{{roles}}" as="r" hint-placeholder-count="5"><tr><td class="td" style="font-weight:600">{{r.t}}</td><td class="td">{{r.n}}</td><sc-for list="{{r.p}}" as="p" hint-placeholder-count="6"><td class="td"><span style="{{p.st}}">{{p.t}}</span></td></sc-for></tr></sc-for></tbody>
+</table></div>
+<div style="padding:14px 20px;font-size:13px;color:#5A6670">الدخول لحساب مستأجر يتطلب سبباً مكتوباً، ويُسجَّل ويُشعَر به مدير المنشأة.</div>
+</section>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'cancel', ev: 2 }; }
+  renderVals() {
+    const S = this.state;
+    const T = [['cancel','سياسة الإلغاء'],['notif','قوالب الإشعارات'],['roles','أدوار فريق المنصة']];
+    const E = [
+      ['تأكيد الطلب','العميل',[1,1,1,1],'أهلاً {الاسم}، استلمنا طلبك {رقم_الطلب} لسيارتك {اللوحة}. تابعه من هنا: {الرابط}'],
+      ['قبول المزوّد وإسناد السائق','العميل',[0,1,1,0],'تم إسناد طلبك {رقم_الطلب}. السائق في طريقه، وتتبّعه مباشرة: {الرابط}'],
+      ['رمز تأكيد التسليم','المستلم',[1,1,0,0],'رمز استلام سيارتك {اللوحة} هو {الرمز}. لا تعطه للسائق إلا بعد معاينة السيارة.'],
+      ['طلب وارد للمزوّد','المزوّد',[1,0,1,1],'طلب جديد {رقم_الطلب} بانتظار ردك خلال 15 دقيقة: {الرابط}'],
+      ['قرار مطالبة','العميل والمزوّد',[0,1,1,1],'صدر قرار المطالبة على الطلب {رقم_الطلب}. التفاصيل: {الرابط}'],
+      ['قرب انتهاء الاستمارة','العميل الفرد',[0,1,1,0],'استمارة سيارتك {اللوحة} تنتهي بعد 7 أيام. جدّدها من أبشر.'],
+      ['تسوية أسبوعية','المزوّد',[0,0,1,1],'حُوّلت مستحقاتك عن الأسبوع إلى حسابك. الكشف: {الرابط}']
+    ];
+    const CH = ['رسالة نصية','واتساب','إشعار التطبيق','بريد'];
+    const R = [
+      ['مشرف عام', 2, ['كامل','كامل','كامل','كامل','كامل','بسبب مكتوب']],
+      ['العمليات', 6, ['عرض','كامل','عرض','—','—','بسبب مكتوب']],
+      ['المطالبات والجودة', 3, ['عرض','عرض','كامل','عرض','—','—']],
+      ['المالية', 2, ['عرض','عرض','عرض','كامل','—','—']],
+      ['الدعم', 8, ['عرض','عرض','فتح فقط','—','—','قراءة فقط']]
+    ];
+    const pill = t => 'font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;' + (t === 'كامل' ? 'background:#E3EFEA;color:#0B4539' : t === '—' ? 'color:#9AA5AD' : 'background:#F0EEE8;color:#34424C');
+    return {
+      tabs: T.map(([k, t]) => ({ t, pick: () => this.setState({ t: k }), st: 'height:36px;padding:0 14px;border-radius:8px;border:0;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;' + (k === S.t ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      isCancel: S.t === 'cancel', isNotif: S.t === 'notif', isRoles: S.t === 'roles',
+      events: E.map((e, i) => ({ t:e[0], to:e[1], pick: () => this.setState({ ev: i }), rowSt: i === S.ev ? 'background:#F1F7F4' : '',
+        ch: e[2].map((v, j) => ({ on: !!v, label: CH[j] + ' · ' + e[0] })) })),
+      ev: { t: E[S.ev][0], msg: E[S.ev][3] },
+      roles: R.map(r => ({ t:r[0], n:r[1], p: r[2].map(t => ({ t, st: pill(t) })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

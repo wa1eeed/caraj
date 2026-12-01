@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كشف حساب شهري</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.k{font-size:11px;color:#5A6670}
+.v{font-size:12.5px;font-weight:600}
+.box{border:1px solid #E6E4DE;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.th{font-size:11px;color:#34424C;font-weight:700;padding:7px 8px;background:#F4F3EF;text-align:right;border-bottom:1px solid #E6E4DE}
+.td{font-size:12px;padding:7px 8px;border-bottom:1px solid #F0EEE8}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="width:794px;height:1123px;box-sizing:border-box;padding:44px 48px;background:#FFFFFF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="display:flex;align-items:center;gap:10px"><span style="width:38px;height:38px;border-radius:11px;background:#0F5C4D;display:flex;align-items:center;justify-content:center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5" fill="#F2B33D"></circle></svg></span><span style="display:flex;flex-direction:column"><b class="t" style="font-size:19px">مدار</b><span class="k">منصة خدمات المركبات</span></span></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><b class="t" style="font-size:22px;font-weight:600">كشف حساب شهري</b><span class="k">1 – 30 نوفمبر 2026</span><span class="v" dir="ltr">STM-CO26AB02-2611</span></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div class="box" style="gap:4px"><span class="k">العميل</span><b style="font-size:14px">شركة الأفق لتأجير السيارات</b><span class="k">CO26AB02 · الرقم الضريبي <span dir="ltr">310122334400003</span></span><span class="k">الحد الائتماني 150,000 ر.س · مدة السداد 30 يوماً</span></div>
+<div class="box" style="gap:4px;background:#0B1620;color:#FFFFFF;border:0"><span style="font-size:11px;color:#8FA1AD">المستحق للسداد</span><b class="t" style="font-size:26px;font-weight:600">38,420.00 ر.س</b><span style="font-size:12px;color:#C9D3DA">تاريخ الاستحقاق 30 ديسمبر 2026 · آيبان السداد SA03 8000 0000 6080 1016 7519</span></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+<sc-for list="{{sum}}" as="x" hint-placeholder-count="4"><div class="box"><span class="k">{{x.t}}</span><span class="v t" style="font-size:15px">{{x.v}}</span></div></sc-for>
+</div>
+<table style="width:100%;border-collapse:collapse;border:1px solid #E6E4DE"><thead><tr><th class="th">التاريخ</th><th class="th">المستند</th><th class="th">البيان</th><th class="th">مركز التكلفة</th><th class="th">مدين</th><th class="th">دائن</th><th class="th">الرصيد</th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10"><tr><td class="td">{{r.d}}</td><td class="td" dir="ltr" style="text-align:right">{{r.doc}}</td><td class="td">{{r.t}}</td><td class="td">{{r.cc}}</td><td class="td">{{r.dr}}</td><td class="td">{{r.cr}}</td><td class="td"><b>{{r.bal}}</b></td></tr></sc-for>
+</tbody></table>
+<div style="display:flex;gap:14px">
+<div style="flex:1;border:1px solid #E6E4DE;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px"><b style="font-size:12.5px">أعمار الرصيد</b>
+<sc-for list="{{aging}}" as="a" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;font-size:12px"><span>{{a.t}}</span><b>{{a.v}}</b></div></sc-for></div>
+<div style="flex:1;border:1px solid #E6E4DE;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px"><b style="font-size:12.5px">حسب مركز التكلفة</b>
+<sc-for list="{{cc}}" as="a" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;font-size:12px"><span>{{a.t}}</span><b>{{a.v}}</b></div></sc-for></div>
+</div>
+<span class="k" style="margin-top:auto;line-height:1.7;border-top:1px solid #E6E4DE;padding-top:10px">الفواتير المدرجة صادرة باسم المزوّدين وأرقامهم الضريبية، ومعتمدة لدى هيئة الزكاة. يُعدّ الكشف صحيحاً ما لم يُعترض عليه خلال 14 يوماً عبر مركز المساعدة. المبالغ المحجوزة لمطالبات قائمة لا تُخصم إلا بعد القرار.</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 794, "height": 1123}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const f = n => n ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
+    const R = [['1 نوفمبر','—','الرصيد الافتتاحي','',0,0],['3 نوفمبر','IN26AB88','تخزين شهري · 11 مركبة · مستودعات الشرقية','فرع العليا',7590,0],['5 نوفمبر','PAY-2611-02','سداد كشف أكتوبر · تحويل بنكي','',0,26310],['9 نوفمبر','IN26AC02','نقل TR26AJ70 · الرياض ← جدة','فرع جدة',1667.5,0],['12 نوفمبر','IN26AC31','نقل TR26AK31 · العليا ← السلي','فرع العليا',207,0],['12 نوفمبر','IN26AC33','تخزين يومي ST26AC12 · كامري 2024','فرع العليا',258.75,0],['15 نوفمبر','IN26AC57','نقل جماعي 6 مركبات · الدمام','فرع الدمام',4830,0],['18 نوفمبر','IN26AC88','نقل TR26AJ88 · الرياض ← القصيم','فرع العليا',747.5,0],['19 نوفمبر','IN26AD01','نقل ملكية OT26AA47 · أتعاب','المركز الرئيسي',402.5,0],['22 نوفمبر','CN26AA04','إشعار دائن · خصم تأخير TR26AJ70','فرع جدة',0,150],['30 نوفمبر','IN26AD40','تخزين ونقل · بقية الشهر (12 فاتورة)','متعدد',22866.75,0]];
+    let bal = 26310; const opening = 26310;
+    const rows = R.map(([d,doc,t,cc,dr,cr], i) => { if (i === 0) return { d, doc, t, cc, dr:'', cr:'', bal: f(bal) }; bal += dr - cr; return { d, doc, t, cc, dr: f(dr), cr: f(cr), bal: f(bal) }; });
+    const debits = R.reduce((a, r) => a + r[4], 0), credits = R.reduce((a, r) => a + r[5], 0);
+    return {
+      rows,
+      sum: [ { t:'الرصيد الافتتاحي', v: f(opening) }, { t:'فواتير الشهر', v: f(debits) }, { t:'مدفوعات وإشعارات دائنة', v: f(credits) }, { t:'الرصيد الختامي', v: f(bal) } ],
+      aging: [ ['حالي (0 – 30 يوماً)', f(38420)], ['31 – 60 يوماً', '0.00'], ['61 – 90 يوماً', '0.00'], ['أكثر من 90 يوماً', '0.00'] ].map(([t,v]) => ({ t, v })),
+      cc: [ ['فرع العليا', f(31670)], ['فرع الدمام', f(4830)], ['فرع جدة', f(1517.5)], ['المركز الرئيسي', f(402.5)] ].map(([t,v]) => ({ t, v }))
+    };
+  }
+}
+</script>
+</body>
+</html>

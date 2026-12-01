@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مدار — المساعدة وتواصل معنا</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+.navlink{color:#24323C;text-decoration:none;font-size:15px;font-weight:500;padding:10px 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:0;font-family:inherit}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F6F5F1;width:100%;min-height:100vh">
+<header style="max-width:1280px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0E1B24"><div style="width:40px;height:40px;border-radius:12px;background:#0F5C4D;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5" fill="#F2B33D"></circle></svg></div><span style="font-family:'Readex Pro',sans-serif;font-weight:700;font-size:24px">مدار</span></a>
+<nav aria-label="القائمة الرئيسية" style="display:flex;flex-wrap:wrap;gap:24px"><a class="navlink" href="Main.dc.html" style="">الخدمات</a><a class="navlink" href="Main.dc.html" style="">للشركات</a><a class="navlink" href="Main.dc.html" style="">للمزوّدين</a><a class="navlink" href="MarketingPricing.dc.html" style="">اطلب عرض سعر</a><a class="navlink" href="MarketingHelp.dc.html" style="color:#0F5C4D;font-weight:700">المساعدة</a></nav>
+<div style="display:flex;gap:10px"><a class="btn" href="Login.dc.html" style="background:transparent;color:#0E1B24;border:1px solid #CFCBC0">تسجيل الدخول</a><a class="btn" href="Register.dc.html" style="background:#0E1B24;color:#FFFFFF">إنشاء حساب</a></div>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:24px 32px 64px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px"><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:36px;font-weight:600">كيف نساعدك؟</h1>
+<div class="card" style="display:flex;align-items:center;gap:10px;height:56px;padding:0 18px;max-width:640px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6670" stroke-width="2" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-3.5-3.5"></path></svg><span class="muted">ابحث في الأسئلة الشائعة</span></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;align-self:flex-start"><sc-for list="{{aud}}" as="a" hint-placeholder-count="3"><button role="tab" aria-selected="{{a.on}}" onClick="{{a.pick}}" style="{{a.st}}">{{a.t}}</button></sc-for></div>
+<div class="card" style="overflow:hidden"><sc-for list="{{faq}}" as="f" hint-placeholder-count="5"><div style="border-bottom:1px solid #F0EEE8"><button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width:100%;text-align:right;display:flex;justify-content:space-between;gap:10px;padding:18px 20px;border:0;background:transparent;font-family:inherit;font-size:16px;font-weight:600;color:#0E1B24;cursor:pointer"><span>{{f.q}}</span><span>{{f.sign}}</span></button><sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:0 20px 18px;font-size:15px;line-height:1.9;color:#34424C">{{f.a}}</p></sc-if></div></sc-for></div>
+</div>
+<aside class="card" style="flex:1 1 340px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">تواصل معنا</h2>
+<sc-for list="{{ch}}" as="c" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;font-size:14px;border-bottom:1px solid #F0EEE8;padding-bottom:8px"><span class="muted">{{c.t}}</span><b dir="ltr">{{c.v}}</b></div></sc-for>
+<label class="lbl">الاسم<input class="inp" value="محمد العمري"></label>
+<label class="lbl">الجوال أو البريد<input class="inp" value="m.alomari@example.sa" dir="ltr"></label>
+<label class="lbl">نوع الاستفسار<select class="inp"><option>أرغب بالانضمام كمزوّد</option><option>حساب شركة</option><option>استفسار عن طلب</option><option>أخرى</option></select></label>
+<label class="lbl">الرسالة<textarea class="inp" style="height:90px;padding-top:10px">لدينا 6 سطحات في جدة ونرغب بالانضمام.</textarea></label>
+<button onClick="{{send}}" style="{{sendSt}}">{{sendTxt}}</button>
+<span class="muted" style="font-size:12.5px;line-height:1.7">لديك حساب؟ سجّل الدخول لفتح تذكرة مرتبطة بطلبك، فهي أسرع.</span>
+</aside>
+</div>
+</div>
+<footer style="border-top:1px solid #E3E1DA;background:#FFFFFF"><div style="max-width:1280px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;color:#4A5761;font-size:14px"><span style="font-family:'Readex Pro',sans-serif;font-weight:700;color:#0E1B24;font-size:20px">مدار</span><div style="display:flex;gap:20px;flex-wrap:wrap"><a href="LegalPages.dc.html">الشروط والسياسات</a><a href="MarketingPricing.dc.html">اطلب عرض سعر</a><a href="MarketingHelp.dc.html">المساعدة وتواصل معنا</a></div><span>السجل التجاري [رقم السجل] · الرقم الضريبي [الرقم]</span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { a: 'ind', open: 0, sent: false }; }
+  renderVals() {
+    const S = this.state;
+    const F = {
+      ind: [['متى أعطي رمز التسليم للسائق؟','بعد أن تعاين سيارتك وتطابقها مع صور الاستلام. الرمز إقرار بالاستلام، وبعده يُحرَّر المبلغ للمزوّد.'],['كم رسوم الإلغاء؟','مجاناً قبل الإسناد، 25 ر.س بعد الإسناد، و75 ر.س بعد تحرك السائق للاستلام.'],['ماذا لو تضررت سيارتي؟','افتح مطالبة من الطلب خلال 48 ساعة مع صور. يُحجز المبلغ من مستحقات الناقل حتى القرار، ولك حق الاعتراض خلال 7 أيام.'],['هل أستطيع شراء سيارة من المزاد؟','نعم بعد التحقق ودفع عربون يُعاد إن لم تفز. حد مزايدتك 50 ضعف العربون.'],['ما هو رصيد مدار؟','رصيد من الاستردادات والتعويضات تستخدمه في أي طلب، أو تعيده لبطاقتك. لا يُشحن نقداً.']],
+      co: [['كيف تعمل الاعتمادات؟','تحدد سلسلة اعتماد حسب المبلغ أو نوع الخدمة. الطلب لا يُرسل للمزوّد قبل اكتمالها.'],['هل نحصل على فاتورة ضريبية؟','فاتورة إلكترونية متوافقة مع هيئة الزكاة لكل طلب، وكشف حساب شهري بمراكز التكلفة.'],['كيف نطلب نقل 20 سيارة؟','من «الطلبات الجماعية»: ارفع ملفاً أو اختر من الأسطول، ويُقسم على أكثر من ناقل تلقائياً.']],
+      prov: [['ما شروط الانضمام؟','سجل تجاري ساري، وتأمين نقل للمركبات، وحساب بنكي باسم المنشأة. المزادات ونقل الملكية تحتاج ترخيصاً إضافياً.'],['متى أستلم مستحقاتي؟','تسوية أسبوعية كل أحد عن الطلبات المسلّمة، بعد خصم رسوم الخدمة وأي مبلغ مطالبة محجوز.'],['هل أدخل طلبات عملائي الحاليين؟','نعم، من «طلب يدوي جديد» لعميل مسجل أو غير مسجل أو فرد، بموافقته برمز تحقق.']]
+    };
+    const list = F[S.a];
+    return {
+      aud: [['ind','الأفراد'],['co','الشركات'],['prov','المزوّدون']].map(([k,t]) => ({ t, on: S.a === k, pick: () => this.setState({ a: k, open: 0 }), st: 'height:42px;padding:0 18px;border-radius:9px;border:0;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;' + (S.a === k ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      faq: list.map(([q,a], i) => ({ q, a, open: S.open === i, sign: S.open === i ? '−' : '+', toggle: () => this.setState({ open: S.open === i ? -1 : i }) })),
+      ch: [['الهاتف','920000000'],['البريد','help@madar.sa'],['أوقات العمل','أحد–خميس 8 ص – 10 م']].map(([t,v]) => ({ t, v })),
+      send: () => this.setState({ sent: true }), sendTxt: S.sent ? '✓ وصلت رسالتك · نرد خلال يوم عمل' : 'إرسال',
+      sendSt: 'height:46px;border-radius:10px;border:0;font-family:inherit;font-weight:700;cursor:pointer;' + (S.sent ? 'background:#E3EFEA;color:#0B4539' : 'background:#0E1B24;color:#FFFFFF')
+    };
+  }
+}
+</script>
+</body>
+</html>

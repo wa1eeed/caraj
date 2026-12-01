@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — مزاداتي</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.c{background:#FFFFFF;border-radius:20px}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px"><a href="AppAuctions.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><b class="t" style="font-size:20px;font-weight:600;flex:1">مزاداتي</b></div>
+<div style="display:flex;gap:6px;padding:14px 20px 4px;overflow:hidden"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+<div style="flex:1;overflow:hidden;padding:10px 20px 96px;display:flex;flex-direction:column;gap:10px">
+<sc-if value="{{isSell}}" hint-placeholder-val="{{false}}">
+<div class="c" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:12px;align-items:center"><img src="/_blob/87dde0eb6cf935068264fc2181d57d42" alt="هيونداي إلنترا 2022" style="width:72px;height:52px;border-radius:12px;object-fit:cover"><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:15px">هيونداي إلنترا 2022</b><span style="font-size:12px;color:#6A747C"><span dir="ltr">AR26AA07</span> · مزادات الخليج</span></span></div>
+<sc-for list="{{sellSteps}}" as="s" hint-placeholder-count="6"><div style="display:flex;gap:10px;align-items:flex-start"><span style="{{s.dot}}">{{s.m}}</span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:13.5px">{{s.t}}</b><span style="font-size:12px;color:#6A747C">{{s.d}}</span></span></div></sc-for>
+<div style="background:#F6F4EF;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;font-size:13px"><span>صافيك لو بيعت بحدّك الأدنى</span><b class="t">40,793 ر.س</b></div>
+</div>
+</sc-if>
+<sc-if value="{{isList}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{items}}" as="i" hint-placeholder-count="3"><a href="{{i.href}}" class="c" style="padding:12px;display:flex;gap:12px;align-items:center;text-decoration:none;color:#0B1620">
+<img src="{{i.img}}" alt="" style="width:76px;height:58px;border-radius:12px;object-fit:cover;flex-shrink:0">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><b style="font-size:14.5px">{{i.car}}</b><span style="font-size:12px;color:#6A747C">{{i.meta}}</span><span style="display:flex;gap:6px;align-items:center"><span style="{{i.pill}}">{{i.st}}</span><span class="t" style="font-size:13.5px;font-weight:600">{{i.amt}}</span></span></span>
+<span style="{{i.ctaSt}}">{{i.cta}}</span>
+</a></sc-for>
+<sc-if value="{{showDeposit}}" hint-placeholder-val="{{true}}"><div class="c" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px"><span>عربون محجوز · مزادات الخليج · سقفك 250,000</span><b class="t">5,000 ر.س</b></div></sc-if>
+</sc-if>
+</div>
+<div style="position:absolute;bottom:16px;left:16px"><dc-import name="AppNav" active="auctions" hint-size="358px,68px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'bids' }; }
+  renderVals() {
+    const pill = (bg, c) => 'font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:' + bg + ';color:' + c;
+    const T = { ok:['#E3EFEA','#0B4539'], warn:['#FDF1D6','#6B4700'], bad:['#FBE4DD','#912018'], info:['#E7EEFA','#1D4A8C'], pur:['#F3E8F7','#6B2C85'], neu:['#F0EEE8','#34424C'] };
+    const P = k => pill(T[k][0], T[k][1]);
+    const tab = this.state.tab;
+    const C='/_blob/6d485106e211762173ac5fb3b6aa5a2b', U='/_blob/e34437368822e8a6b94c734485efe088', PA='/_blob/e707456bcb8a495925d826341bb0492d', H='/_blob/da36afb06c9937311bd591e342fe68ea', TA='/_blob/1b433e0a25fbb6803d3da0e8d0d9fe43';
+    const D = {
+      bids: [ ['نيسان باترول 2021',PA,'لوت 16 · يُغلق 9:07 م · تحت الحد الأدنى','ok','أنت الأعلى','158,000 ر.س','زيادة','AppAuctionCar.dc.html','#0F5C4D'], ['هيونداي توسان 2023',U,'لوت 15 · يُغلق بعد 2:14 د','bad','تجاوزك مزايد','73,500 ر.س','زايد','AppAuctionCar.dc.html','#912018'] ],
+      won: [ ['تويوتا كامري GLE 2024',C,'مسدّدة · نقل الملكية OT26AA47 جارٍ · ثم التسليم','info','نقل الملكية','92,000 ر.س','التفاصيل','AppOrders.dc.html','#0F5C4D'] ],
+      watch: [ ['تويوتا كامري GLE 2024',C,'لوت 14 · يُغلق 9:05 م','neu','تتابعها','87,000 ر.س','فتح','AppAuctionCar.dc.html','#0F5C4D'], ['شيفروليه تاهو 2022',TA,'مزاد ديسمبر · يبدأ 5 ديسمبر','info','مجدول','—','تذكير','AppAuctions.dc.html','#0F5C4D'] ]
+    };
+    const TB = [['bids','مزايداتي'],['won','فزت بها'],['watch','أتابعها'],['sell','أبيعها']];
+    const sellSteps = [['طلب الإدراج','أُرسل اليوم 9:31 ص · حدّك الأدنى 42,000','done'],['قبول المزوّد وموعد الفحص','بانتظار مزادات الخليج · خلال يوم عمل','now'],['الفحص','في الساحة أو بالنقل إليها','todo'],['النشر في مزاد','المقترح: مزاد ديسمبر العام · يبدأ 5 ديسمبر','todo'],['البيع','بأعلى مزايدة فوق حدّك، أو قرارك خلال 24 ساعة','todo'],['استلام المبلغ','بعد التسليم ونقل الملكية','todo']];
+    return {
+      tabs: TB.map(([k,t]) => ({ t, pick: () => this.setState({ tab: k }), st: 'height:36px;padding:0 13px;border-radius:999px;border:0;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;' + (tab === k ? 'background:#0B1620;color:#FFFFFF' : 'background:#FFFFFF;color:#34424C') })),
+      isSell: tab === 'sell', isList: tab !== 'sell', showDeposit: tab === 'bids',
+      items: (D[tab] || []).map(([car,img,meta,k,st,amt,cta,href,c]) => ({ car, img, meta, st, pill: P(k), amt, cta, href, ctaSt: 'font-size:12px;font-weight:700;white-space:nowrap;color:' + c })),
+      sellSteps: sellSteps.map(([t,d,st], i) => ({ t, d, m: st === 'done' ? '✓' : String(i + 1), dot: 'width:24px;height:24px;border-radius:50%;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;' + (st === 'done' ? 'background:#0F5C4D;color:#FFFFFF' : st === 'now' ? 'background:#F2B33D;color:#0B1620' : 'background:#F0ECE3;color:#6A747C') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

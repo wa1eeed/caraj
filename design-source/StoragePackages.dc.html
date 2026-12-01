@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المستودع — باقات التخزين</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:46px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px;background:#FFFFFF;color:#0E1B24}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="storage" active="packages" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="التخزين" page="باقات التخزين" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">باقات التخزين</h1><p style="margin:6px 0 0;color:#5A6670">الباقات المنشورة تظهر للأفراد في التطبيق وللشركات عند طلب التخزين. الأسعار لكل مركبة وغير شاملة الضريبة.</p></div>
+<button style="height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">حفظ ونشر</button>
+</div>
+
+<div role="tablist" style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}"><span>{{t.name}}</span><span style="font-size:12px;opacity:0.75">{{t.sub}}</span></button></sc-for>
+<button style="height:56px;padding:0 18px;border-radius:12px;border:1.5px dashed #0F5C4D;background:#FFFFFF;color:#0F5C4D;font-family:inherit;font-weight:700;cursor:pointer">+ باقة جديدة</button>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 520px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:20px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+<label class="lbl">اسم الباقة<input class="inp" value="{{pk.name}}" onChange="{{setName}}"></label>
+<label class="lbl">السعر اليومي (ر.س)<input class="inp" dir="ltr" inputmode="numeric" value="{{pk.d}}" onChange="{{setDay}}" style="text-align:right"></label>
+<label class="lbl">السعر الشهري (ر.س)<input class="inp" dir="ltr" inputmode="numeric" value="{{pk.m}}" onChange="{{setMonth}}" style="text-align:right"></label>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">مميزات الباقة</b><span style="font-size:13px;color:#5A6670">{{featCount}} مختارة · تظهر بالترتيب للعميل</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{lib}}" as="f" hint-placeholder-count="10"><button aria-pressed="{{f.on}}" onClick="{{f.toggle}}" style="{{f.st}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="{{f.icon}}"></path></svg>{{f.t}}</button></sc-for>
+<button style="height:38px;padding:0 12px;border-radius:999px;border:1.5px dashed #A7A399;background:#FFFFFF;color:#34424C;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">+ ميزة مخصّصة</button>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">أنواع المركبات المقبولة</b>
+<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:14px"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" checked style="width:18px;height:18px">سيدان</label><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" checked style="width:18px;height:18px">هاتشباك</label><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" checked style="width:18px;height:18px">دفع رباعي (+40%)</label><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" style="width:18px;height:18px">بيك أب</label></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">النشر</b>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked="{{pk.app}}" onChange="{{toggleApp}}" style="width:18px;height:18px">متاحة في تطبيق الأفراد</label>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked style="width:18px;height:18px">احتساب ضريبة القيمة المضافة 15%</label></div>
+</div>
+</section>
+
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;color:#5A6670;font-weight:600">معاينة: كما تظهر في التطبيق</span>
+<div style="background:#F6F4EF;border-radius:28px;padding:18px;border:1px solid #E6E4DE;display:flex;flex-direction:column;gap:8px">
+<div style="background:#0F5C4D;color:#FFFFFF;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:8px"><span style="width:18px;height:18px;border-radius:50%;border:5px solid #F2B33D;background:#0B1620;box-sizing:border-box"></span><b style="font-size:16px">{{pk.name}}</b></span><span><b style="font-family:'Readex Pro',sans-serif;font-size:18px">{{pk.m}}</b><span style="font-size:12px;opacity:0.75"> ر.س/شهر</span></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{chosen}}" as="c" hint-placeholder-count="3"><span style="font-size:12px;background:rgba(255,255,255,0.12);border-radius:999px;padding:4px 9px">✓ {{c.t}}</span></sc-for></div>
+<span style="font-size:12px;color:#BFE3D5">أو {{pk.d}} ر.س يومياً</span>
+</div>
+<sc-for list="{{others}}" as="o" hint-placeholder-count="2"><div style="background:#FFFFFF;border:1px solid #E6E2D8;border-radius:20px;padding:14px;display:flex;justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:8px"><span style="width:18px;height:18px;border-radius:50%;border:2px solid #A7A399;box-sizing:border-box"></span><b style="font-size:15px">{{o.name}}</b></span><span><b style="font-family:'Readex Pro',sans-serif">{{o.m}}</b><span style="font-size:12px;color:#6A747C"> ر.س/شهر</span></span></div></sc-for>
+</div>
+<sc-if value="{{hidden}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;color:#9A5B00;font-weight:600">هذه الباقة مخفية عن تطبيق الأفراد.</span></sc-if>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { sel: 1, pk: [
+      { name:'أساسي', d:22, m:550, app:true, feats:[0,1,2] },
+      { name:'مميّز', d:35, m:850, app:true, feats:[3,5,6,10] },
+      { name:'نخبة', d:60, m:1500, app:true, feats:[4,7,8,9] }
+    ] };
+  }
+  renderVals() {
+    const L = ['مظلّة مكشوفة الجوانب','جرد بالصور عند الدخول','حراسة على مدار الساعة','مظلّة مغطاة بالكامل','مستودع مغلق ومكيّف','تشغيل المحرك أسبوعياً','غسيل خفيف شهرياً','غطاء سيارة','بطارية على شاحن ذكي','صور أسبوعية في التطبيق','تقرير حالة شهري','كاميرات مراقبة'];
+    const S = this.state, i = S.sel, pk = S.pk[i];
+    const upd = patch => { const a = S.pk.slice(); a[i] = { ...pk, ...patch }; this.setState({ pk: a }); };
+    const num = v => Math.max(0, parseInt(String(v).replace(/\D/g, ''), 10) || 0);
+    return {
+      tabs: S.pk.map((p, k) => ({ name: p.name || 'بلا اسم', sub: p.m + ' ر.س/شهر' + (p.app ? '' : ' · مخفية'), pick: () => this.setState({ sel: k }),
+        st: 'height:56px;padding:0 18px;border-radius:12px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;' + (k === i ? 'background:#0B1620;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#0E1B24;border:1px solid #E6E4DE') })),
+      pk,
+      setName: e => upd({ name: e.target.value }),
+      setDay: e => upd({ d: num(e.target.value) }),
+      setMonth: e => upd({ m: num(e.target.value) }),
+      toggleApp: () => upd({ app: !pk.app }),
+      hidden: !pk.app,
+      featCount: pk.feats.length,
+      lib: L.map((t, k) => { const on = pk.feats.includes(k); return { t, on, icon: on ? 'M5 12l4 4 10-10' : 'M12 5v14M5 12h14',
+        toggle: () => upd({ feats: on ? pk.feats.filter(x => x !== k) : pk.feats.concat([k]) }),
+        st: 'height:38px;padding:0 12px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;' + (on ? 'background:#0F5C4D;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#34424C;border:1px solid #DAD7CE') }; }),
+      chosen: pk.feats.map(k => ({ t: L[k] })),
+      others: S.pk.filter((p, k) => k !== i && p.app).map(p => ({ name: p.name, m: p.m }))
+    };
+  }
+}
+</script>
+</body>
+</html>

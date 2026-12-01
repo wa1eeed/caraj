@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مدار — الشروط والسياسات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+.navlink{color:#24323C;text-decoration:none;font-size:15px;font-weight:500;padding:10px 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:0;font-family:inherit}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F6F5F1;width:100%;min-height:100vh">
+<header style="max-width:1280px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0E1B24"><div style="width:40px;height:40px;border-radius:12px;background:#0F5C4D;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5" fill="#F2B33D"></circle></svg></div><span style="font-family:'Readex Pro',sans-serif;font-weight:700;font-size:24px">مدار</span></a>
+<nav aria-label="القائمة الرئيسية" style="display:flex;flex-wrap:wrap;gap:24px"><a class="navlink" href="Main.dc.html" style="">الخدمات</a><a class="navlink" href="Main.dc.html" style="">للشركات</a><a class="navlink" href="Main.dc.html" style="">للمزوّدين</a><a class="navlink" href="MarketingPricing.dc.html" style="">اطلب عرض سعر</a><a class="navlink" href="MarketingHelp.dc.html" style="">المساعدة</a></nav>
+<div style="display:flex;gap:10px"><a class="btn" href="Login.dc.html" style="background:transparent;color:#0E1B24;border:1px solid #CFCBC0">تسجيل الدخول</a><a class="btn" href="Register.dc.html" style="background:#0E1B24;color:#FFFFFF">إنشاء حساب</a></div>
+</header>
+<div style="max-width:1280px;margin:0 auto;padding:24px 32px 64px;display:flex;flex-direction:column;gap:28px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:36px;font-weight:600">الشروط والسياسات</h1><p style="margin:8px 0 0;color:#5A6670">{{ver}}</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<nav aria-label="الوثائق" style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;position:sticky;top:20px"><sc-for list="{{docs}}" as="d" hint-placeholder-count="4"><button onClick="{{d.pick}}" style="{{d.st}}">{{d.t}}</button></sc-for>
+<div class="card" style="padding:14px;margin-top:8px;font-size:13px;line-height:1.7;color:#4A5761">نص قانوني مبدئي لأغراض التصميم. يُراجع من مستشار نظامي قبل الإطلاق.</div></nav>
+<article class="card" style="flex:999 1 640px;min-width:0;padding:32px 36px;display:flex;flex-direction:column;gap:22px">
+<h2 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:26px;font-weight:600">{{cur.t}}</h2>
+<sc-for list="{{cur.secs}}" as="x" hint-placeholder-count="5"><section style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:17px;font-weight:700">{{x.h}}</h3><p style="margin:0;font-size:15px;line-height:1.9;color:#34424C">{{x.p}}</p></section></sc-for>
+</article>
+</div>
+</div>
+<footer style="border-top:1px solid #E3E1DA;background:#FFFFFF"><div style="max-width:1280px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;color:#4A5761;font-size:14px"><span style="font-family:'Readex Pro',sans-serif;font-weight:700;color:#0E1B24;font-size:20px">مدار</span><div style="display:flex;gap:20px;flex-wrap:wrap"><a href="LegalPages.dc.html">الشروط والسياسات</a><a href="MarketingPricing.dc.html">اطلب عرض سعر</a><a href="MarketingHelp.dc.html">المساعدة وتواصل معنا</a></div><span>السجل التجاري [رقم السجل] · الرقم الضريبي [الرقم]</span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1250}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { d: 'terms' }; }
+  renderVals() {
+    const S = this.state;
+    const D = {
+      terms: ['شروط الاستخدام', [
+        ['1. الأطراف والدور','مدار منصة وسيطة تربط العملاء بمزوّدي خدمات النقل والتخزين والمزادات ونقل الملكية المرخّصين. المزوّد هو مقدّم الخدمة والمسؤول عن تنفيذها.'],
+        ['2. الحساب والتحقق','يُتحقق من الأفراد برقم الجوال ومن الشركات والمزوّدين عبر السجل التجاري (واثق). أنت مسؤول عن سرية رمز الدخول وعن تصرفات فريقك حسب الصلاحيات التي تمنحها.'],
+        ['3. الدفع والضمان','يُحتجز مبلغ الطلب لدى مزوّد دفع مرخّص، ولا يُحرَّر للمزوّد إلا بعد التسليم برمز التحقق والتوقيع. رسوم المنصة وضريبة القيمة المضافة تظهر قبل التأكيد.'],
+        ['4. التسليم ورمز الاستلام','لا تعطِ رمز التسليم إلا بعد معاينة السيارة. إعطاء الرمز إقرار بالاستلام بالحالة الموثّقة في الصور.'],
+        ['5. المطالبات','تُفتح خلال 48 ساعة من التسليم، ويُحجز المبلغ المطلوب من مستحقات المزوّد حتى القرار. يحق للطرفين الاعتراض خلال 7 أيام، ويراجع الاعتراض مراجع ثانٍ وقراره نهائي داخل المنصة دون الإخلال بحق اللجوء للجهات المختصة.'],
+        ['6. القانون الحاكم','تخضع هذه الشروط لأنظمة المملكة العربية السعودية، وتختص محاكم الرياض بأي نزاع.']]],
+      privacy: ['سياسة الخصوصية', [
+        ['البيانات التي نجمعها','الاسم والجوال والهوية عند الحاجة، بيانات السيارات واللوحات، العناوين، صور الاستلام والتسليم، وموقع السائق أثناء المهمة فقط.'],
+        ['لماذا نستخدمها','تنفيذ الطلبات، التحقق ومنع الاحتيال، الفوترة الإلكترونية لدى هيئة الزكاة، ودعمك. لا نبيع بياناتك.'],
+        ['مع من نشاركها','المزوّد المنفذ لطلبك بالقدر اللازم، مزوّد الدفع، مزوّدو الرسائل والبريد (Authentica وResend)، والجهات الحكومية عند الإلزام النظامي.'],
+        ['أين تُحفظ','داخل المملكة، وفق نظام حماية البيانات الشخصية ولوائحه. لكل مستأجر عزل بيانات مستقل.'],
+        ['حقوقك','الاطلاع، والتصحيح، وطلب الحذف، ونسخة من بياناتك، من «إعدادات الحساب» أو عبر الدعم، والرد خلال 30 يوماً. تُستثنى السجلات المالية التي يلزم النظام بحفظها.']]],
+      refund: ['الإلغاء والاسترداد', [
+        ['قبل الإسناد لسائق','إلغاء مجاني واسترداد كامل.'],
+        ['بعد الإسناد وقبل التحرك','رسوم 25 ر.س، ويُعاد الباقي.'],
+        ['بعد تحرك السائق للاستلام','رسوم 75 ر.س تعويضاً للمزوّد، ويُعاد الباقي.'],
+        ['التخزين','يُحتسب الشهر الجاري كاملاً للباقات، واليومي بالأيام الفعلية. التجديد التلقائي يمكن إيقافه قبل موعده.'],
+        ['مدة الاسترداد','يُعاد للوسيلة الأصلية خلال 3–5 أيام عمل، أو فوراً إلى رصيد مدار إن اخترته.']]],
+      auction: ['شروط المزادات', [
+        ['الأهلية والعربون','يلزم التحقق من الهوية ودفع عربون. حدّ المزايدة 50 ضعف العربون. عربون الشركات بضمان الحد الائتماني.'],
+        ['المزايدة','المزايدة ملزمة ولا تُسحب. المزايدة في آخر دقيقتين تمدّد الوقت دقيقتين.'],
+        ['بعد الفوز','عمولة المشتري 2.5% + ضريبة القيمة المضافة. السداد خلال 48 ساعة وإلا يُصادر العربون. للبائع 24 ساعة لقبول أعلى سعر إن لم يبلغ الحد الأدنى.'],
+        ['نقل الملكية والتسليم','يُنقل التسجيل عبر مكتب نقل ملكية معتمد على المنصة، ثم تُسلَّم السيارة من مكانها أو تُنقل بطلب نقل.'],
+        ['الحالة','تُباع السيارة بحالتها الموثّقة في تقرير الفحص المرفق بالإدراج.']]]
+    };
+    const cur = D[S.d];
+    return {
+      ver: 'الإصدار 1.0 · ساري من 1 يناير 2027 · نُبلغك بأي تعديل قبل 30 يوماً',
+      docs: Object.keys(D).map(k => ({ t: D[k][0], pick: () => this.setState({ d: k }), st: 'text-align:right;height:46px;padding:0 14px;border-radius:10px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;border:0;' + (S.d === k ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      cur: { t: cur[0], secs: cur[1].map(([h,p]) => ({ h, p })) }
+    };
+  }
+}
+</script>
+</body>
+</html>

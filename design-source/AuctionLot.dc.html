@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزادات — ملف اللوت</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="auction" active="lots" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المزادات" page="ملف اللوت" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">ملف اللوت</h1><p style="margin:6px 0 0;color:#5A6670">كل سيارة تُعرض بملف واحد: تقرير الفحص، التسعير، مكان المعاينة، وسجلها حتى البيع.</p></div>
+<a href="AuctionLots.dc.html" class="btn2" style="display:flex;align-items:center;text-decoration:none">← كل اللوتات</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:18px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+<img src="/_blob/6d485106e211762173ac5fb3b6aa5a2b" alt="تويوتا كامري GLE 2024" style="width:200px;height:124px;border-radius:12px;object-fit:cover">
+<div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b class="t" style="font-size:20px;font-weight:600">تويوتا كامري GLE 2024</b><span style="font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#F3E8F7;color:#6B2C85">لوت 14</span><span style="{{stPill}}">{{stTxt}}</span></div>
+<span class="muted"><span dir="ltr">AU26AB14</span> · VIN <span dir="ltr">4T1B11HK8RU204417</span> · 18,420 كم · أبيض لؤلؤي</span>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><dc-import name="Plate" letters="LTD" digits="6630" format="standard" width="110" hint-size="110px,55px"></dc-import><span style="font-size:13px;color:#34424C">المصدر: <b>إيداع شركة</b> · شركة الأفق لتأجير السيارات</span></div>
+</div>
+</section>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px;flex-wrap:wrap;align-self:flex-start"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+
+<sc-if value="{{isInsp}}" hint-placeholder-val="{{true}}">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 class="h2">تقرير الفحص</h2><span style="display:flex;align-items:center;gap:8px"><span class="muted">التقييم العام</span><b class="t" style="font-size:26px;font-weight:600;color:#0F5C4D">{{score}}</b><span class="muted">/ 10</span></span></div>
+<sc-for list="{{insp}}" as="i" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #F0EEE8;padding-bottom:10px;flex-wrap:wrap"><b style="width:140px;font-size:14px">{{i.t}}</b><div style="display:flex;gap:4px"><sc-for list="{{i.opts}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" style="{{o.st}}">{{o.t}}</button></sc-for></div><span class="muted" style="flex:1;min-width:160px">{{i.note}}</span></div></sc-for>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="muted">فحص بواسطة: فيصل · ساحة مزادات الخليج · 18 نوفمبر</span><a href="WarehouseVehicle.dc.html" style="font-size:13.5px;font-weight:700">مقارنة بجرد المستودع ←</a></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isPrice}}" hint-placeholder-val="{{false}}">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2">التسعير</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label class="lbl">سعر الافتتاح<input class="inp" value="62,000 ر.س"></label>
+<label class="lbl">الحد الأدنى (سرّي)<input class="inp" value="88,000 ر.س"><span class="muted" style="font-weight:400">من البائع · لا يظهر للمزايدين</span></label>
+<label class="lbl">قيمة الزيادة<select class="inp"><option>500 ر.س</option><option>1,000 ر.س</option></select></label>
+<label class="lbl">العربون المطلوب<input class="inp" value="2,000 ر.س (حسب الفئة)" disabled></label>
+</div>
+<div style="background:#FDF6E7;border:1px solid #F0D9A0;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7">إن انتهى المزاد تحت الحد الأدنى تُعرض أعلى مزايدة على البائع 24 ساعة. أعلى سعر متوقع حسب سوق المنصة: <b>86,000 – 94,000 ر.س</b>.</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isLoc}}" hint-placeholder-val="{{false}}">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">مكان السيارة والمعاينة</h2>
+<sc-for list="{{locs}}" as="l" hint-placeholder-count="2"><button onClick="{{l.pick}}" style="{{l.st}}"><b style="font-size:14.5px">{{l.t}}</b><span class="muted">{{l.d}}</span></button></sc-for>
+<label class="lbl">مواعيد المعاينة<input class="inp" value="السبت – الأربعاء · 4 – 9 مساءً"></label>
+<span class="muted">المعاينة في مستودع المنصة تُحجز من التطبيق، ويُسجَّل خروج ودخول المعاين بلا تحريك السيارة.</span>
+</section>
+</sc-if>
+
+<sc-if value="{{isLog}}" hint-placeholder-val="{{false}}">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">سجل اللوت</h2>
+<sc-for list="{{log}}" as="g" hint-placeholder-count="6"><div style="display:flex;gap:12px;align-items:flex-start"><span style="width:10px;height:10px;border-radius:50%;background:#0F5C4D;margin-top:6px;flex-shrink:0"></span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px">{{g.t}}</b><span class="muted">{{g.w}}</span></span></div></sc-for>
+</section>
+</sc-if>
+</div>
+<aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">جاهزية النشر</h2>
+<sc-for list="{{ready}}" as="r" hint-placeholder-count="5"><span style="{{r.st}}">{{r.m}} {{r.t}}</span></sc-for>
+<label class="lbl">الفعالية<select class="inp"><option>مزاد سيارات التأجير · نوفمبر</option><option>مزاد ديسمبر العام</option></select></label>
+<button onClick="{{publish}}" style="{{pubSt}}">{{pubTxt}}</button>
+<span class="muted">يُشعَر البائع عند النشر، ويرى المزايدات لحظياً من بوابته.</span>
+</section>
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px">
+<h2 class="h2">البائع</h2>
+<span style="font-size:14px;font-weight:600">شركة الأفق لتأجير السيارات</span><span class="muted"><span dir="ltr">CO26AB02</span> · إيداع <span dir="ltr">AR26AA11</span> · عمولة البائع 2.5%</span>
+<span class="muted">مستحقات البائع تُحوَّل بعد اكتمال نقل الملكية وتسليم السيارة.</span>
+</section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'insp', grade: { eng:0, gear:0, body:1, int:0, tyres:1, elec:0 }, loc: 1, pub: false }; }
+  renderVals() {
+    const tabSt = on => 'height:38px;padding:0 14px;border-radius:9px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C');    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
+    const S = this.state, gr = S.grade;
+    const T = [['insp','تقرير الفحص'],['price','التسعير'],['loc','المكان والمعاينة'],['log','السجل']];
+    const I = [['eng','المحرك','لا تسريب · صوت طبيعي'],['gear','ناقل الحركة','تبديل سلس'],['body','الهيكل والطلاء','خدش سطحي في الصدام الخلفي'],['int','المقصورة','نظيفة · رائحة طبيعية'],['tyres','الإطارات','الأمامية 60% · الخلفية 70%'],['elec','الكهرباء والشاشة','كل الأنظمة تعمل']];
+    const O = [['سليم','ok'],['ملاحظة','warn'],['عيب','bad']];
+    const score = (10 - Object.values(gr).reduce((a, v) => a + (v === 1 ? 0.45 : v === 2 ? 1.5 : 0), 0)).toFixed(1);
+    const L = [['الساحة','ساحة مزادات الخليج · الرياض، طريق الخرج','تُنقل السيارة للساحة بطلب نقل مرتبط'],['مستودع المنصة','مستودعات الشرقية · السلي · الموقع B-14','تبقى في مكانها وتُعرض منه، وتخرج نهائياً بعد البيع فقط']];
+    const ready = [['تقرير الفحص مكتمل', true],['8 صور على الأقل', true],['الحد الأدنى من البائع', true],['موافقة البائع على الشروط', true],['مكان المعاينة محدّد', true]];
+    return {
+      tabs: T.map(([k,t]) => ({ t, on: S.tab === k, pick: () => this.setState({ tab: k }), st: tabSt(S.tab === k) })),
+      isInsp: S.tab === 'insp', isPrice: S.tab === 'price', isLoc: S.tab === 'loc', isLog: S.tab === 'log',
+      score,
+      insp: I.map(([k,t,note]) => ({ t, note, opts: O.map(([ot,tk], i) => ({ t: ot, pick: () => this.setState({ grade: { ...gr, [k]: i } }), st: 'height:32px;padding:0 10px;border-radius:8px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;' + (gr[k] === i ? tone(tk) + ';border:1px solid transparent' : 'background:#FFFFFF;color:#5A6670;border:1px solid #E6E4DE') })) })),
+      locs: L.map(([t,d,x], i) => ({ t: t + ' · ' + d, d: x, pick: () => this.setState({ loc: i }), st: 'display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:right;padding:14px;border-radius:12px;cursor:pointer;font-family:inherit;color:#0E1B24;' + (S.loc === i ? 'background:#F1F7F4;border:1.5px solid #0F5C4D' : 'background:#FFFFFF;border:1px solid #E6E4DE') })),
+      log: [ ['إيداع من شركة الأفق','نورة السبيعي · 14 نوفمبر'],['قبول الإيداع وحجز موعد الفحص','سعد العنزي · 15 نوفمبر'],['السيارة في مستودع المنصة B-14 (بلا نقل)','مستودعات الشرقية · 15 نوفمبر'],['اكتمال تقرير الفحص 9.1','فيصل · 18 نوفمبر'],['موافقة البائع على الحد الأدنى 88,000','نورة السبيعي · 18 نوفمبر'],['نُشر في مزاد سيارات التأجير · نوفمبر','سعد العنزي · 19 نوفمبر'] ].map(([t,w]) => ({ t, w })),
+      ready: ready.map(([t,v]) => ({ t, m: v ? '✓' : '○', st: 'font-size:13.5px;color:' + (v ? '#0B6B4F' : '#5A6670') })),
+      stTxt: S.pub ? 'منشور' : 'جاهز للنشر', stPill: pill(S.pub ? 'ok' : 'info'),
+      publish: () => this.setState({ pub: !S.pub }), pubTxt: S.pub ? 'منشور · سحب من المزاد' : 'نشر في الفعالية',
+      pubSt: 'height:46px;border-radius:12px;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;' + (S.pub ? 'background:#FFFFFF;color:#912018;border:1px solid #E8B4A8' : 'background:#0F5C4D;color:#FFFFFF;border:0')
+    };
+  }
+}
+</script>
+</body>
+</html>

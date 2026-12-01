@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الناقل — التتبّع المباشر</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1620}
+a{color:#0F5C4D}
+.tb{height:38px;padding:0 12px;border-radius:8px;border:1px solid #2A3B47;background:#13222C;color:#DCE3E8;font-family:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.ib{width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:#DCE3E8;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.mapctl{width:40px;height:40px;border-radius:10px;border:1px solid #2F4150;background:#16242E;color:#DCE3E8;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;font-size:20px}
+.dl{position:absolute;color:#7F93A1;font-size:12px;font-weight:600;pointer-events:none;white-space:nowrap}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#0B1620;width:100%;min-height:100vh;display:flex;flex-direction:column">
+
+<header style="background:#0B1620;border-bottom:1px solid #1E2F3A;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+<a href="ProviderHome.dc.html" aria-label="العودة للوحة التحكم" class="ib"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></a>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:32px;height:32px;border-radius:9px;background:#0F5C4D;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5" fill="#F2B33D"></circle></svg></span><span style="font-family:'Readex Pro',sans-serif;font-weight:700;font-size:20px;color:#FFFFFF">مدار</span><span style="color:#8FA1AD;font-size:14px">· التتبّع المباشر</span></div>
+<div role="tablist" aria-label="طريقة العرض" style="display:flex;border:1px solid #2A3B47;border-radius:9px;overflow:hidden">
+<button role="tab" aria-selected="true" style="height:38px;padding:0 14px;border:0;background:#E9EEF1;color:#0B1620;font-family:inherit;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"></path></svg>خريطة</button>
+<button role="tab" aria-selected="false" style="height:38px;padding:0 14px;border:0;background:#13222C;color:#DCE3E8;font-family:inherit;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>قائمة</button>
+</div>
+<button class="tb">اليوم · 19 نوفمبر <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button class="tb">كل الفرق · الرياض <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div style="margin-right:auto;display:flex;align-items:center;gap:6px">
+<button style="height:40px;padding:0 16px;border-radius:10px;border:0;background:#F2B33D;color:#0B1620;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer">+ طلب نقل يدوي</button>
+<button class="ib" aria-label="تحديث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.7M20 4v5h-5"></path></svg></button>
+<button class="ib" aria-label="الإشعارات"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"></path></svg></button>
+</div>
+</header>
+
+<div style="flex:1;display:flex;min-height:836px;position:relative">
+
+<sc-if value="{{showO}}" hint-placeholder-val="{{true}}">
+<section aria-label="الطلبات" style="width:380px;max-width:100%;flex-shrink:0;background:#FFFFFF;display:flex;flex-direction:column;border-left:1px solid #1E2F3A">
+<div style="background:#0F5C4D;color:#FFFFFF;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px"><span style="font-size:18px;font-weight:700">الطلبات</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></div>
+<div role="tablist" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #E6E4DE">
+<sc-for list="{{otabs}}" as="t" hint-placeholder-count="3"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}"><b style="font-family:'Readex Pro',sans-serif">{{t.n}}</b> {{t.t}}</button></sc-for>
+</div>
+<div style="flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#F4F3EF">
+<sc-for list="{{olist}}" as="o" hint-placeholder-count="3">
+<button onClick="{{o.pick}}" style="{{o.st}}">
+<span style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;align-items:center;gap:6px"><span class="code" dir="ltr" style="font-size:14px">{{o.id}}</span><sc-if value="{{o.ind}}" hint-placeholder-val="{{false}}"><span style="font-size:11.5px;font-weight:700;color:#6B2C85;background:#F3E8F7;border-radius:999px;padding:2px 9px;display:inline-flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect></svg>عميل فرد</span></sc-if></span><span style="{{o.badge}}">{{o.status}}</span></span>
+<span style="display:flex;gap:10px;align-items:stretch">
+<span style="display:flex;flex-direction:column;align-items:center;padding-top:5px"><span style="width:10px;height:10px;border-radius:50%;background:#0F5C4D"></span><span style="width:2px;flex:1;background:#CFCBC0;min-height:16px"></span><span style="width:10px;height:10px;border-radius:2px;background:#0E1B24"></span></span>
+<span style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;text-align:right"><span>{{o.from}}</span><span>{{o.to}}</span></span>
+</span>
+<span style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:#5A6670;border-top:1px solid #F0EEE8;padding-top:8px"><span>{{o.car}} · {{o.win}}</span><span style="font-weight:600;color:#0E1B24">{{o.driver}}</span></span>
+</button>
+</sc-for>
+<sc-if value="{{oEmpty}}" hint-placeholder-val="{{false}}"><span style="text-align:center;color:#5A6670;padding:40px 0">لا توجد طلبات في هذا التبويب اليوم</span></sc-if>
+</div>
+</section>
+</sc-if>
+
+<div style="flex:1;min-width:0;position:relative;background:#16212A;overflow:hidden">
+<svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1000 700" preserveAspectRatio="none" style="position:absolute;inset:0;display:block">
+<rect x="0" y="0" width="1000" height="700" fill="#16212A"></rect>
+<path d="M0 90 C200 110 380 70 560 120 S880 140 1000 110" stroke="#1F2C37" stroke-width="40" fill="none"></path>
+<path d="M120 0 L180 700 M420 0 L460 700 M700 0 L660 700 M0 360 L1000 330 M0 560 L1000 610" stroke="#22303C" stroke-width="7" fill="none"></path>
+<path d="M60 0 L90 700 M260 0 L300 700 M560 0 L560 700 M820 0 L780 700 M0 200 L1000 230 M0 470 L1000 450" stroke="#1E2A35" stroke-width="3" fill="none"></path>
+<ellipse cx="480" cy="350" rx="330" ry="250" stroke="#2C3E4D" stroke-width="10" fill="none"></ellipse>
+<path d="M0 260 L1000 250" stroke="#2F4352" stroke-width="12" fill="none"></path>
+<path d="M500 0 L520 700" stroke="#2F4352" stroke-width="12" fill="none"></path>
+<sc-if value="{{hasRoute}}" hint-placeholder-val="{{true}}">
+<polyline points="{{route}}" fill="none" stroke="#F2B33D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="{{routeDash}}"></polyline>
+</sc-if>
+</svg>
+<span class="dl" style="left:28%;top:16%">الملقا</span>
+<span class="dl" style="left:33%;top:21%">النرجس</span>
+<span class="dl" style="left:56%;top:44%">العليا</span>
+<span class="dl" style="left:44%;top:55%">الملز</span>
+<span class="dl" style="left:24%;top:72%">السلي</span>
+<span class="dl" style="left:34%;top:42%">خريص</span>
+<span class="dl" style="left:82%;top:46%">الدرعية</span>
+<span class="dl" style="left:6%;top:30%">طريق الدمام ←</span>
+
+<sc-for list="{{opins}}" as="p" hint-placeholder-count="4"><button aria-label="{{p.label}}" onClick="{{p.pick}}" style="{{p.st}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" aria-hidden="true"><path d="M4 15l1.5-5A2 2 0 017.4 8.5h9.2a2 2 0 011.9 1.5L20 15v4H4z"></path></svg></button></sc-for>
+<sc-for list="{{dpins}}" as="p" hint-placeholder-count="5"><span title="{{p.name}}" style="{{p.st}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.4" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"></path></svg></span></sc-for>
+
+<button onClick="{{toggleO}}" aria-label="{{oToggleLabel}}" style="position:absolute;top:12px;right:0;width:32px;height:44px;border:0;border-radius:8px 0 0 8px;background:#2A3B47;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="{{oChevron}}"></path></svg></button>
+<button onClick="{{toggleD}}" aria-label="{{dToggleLabel}}" style="position:absolute;top:12px;left:0;width:32px;height:44px;border:0;border-radius:0 8px 8px 0;background:#2A3B47;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="{{dChevron}}"></path></svg></button>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{true}}">
+<div style="position:absolute;top:16px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 96px));background:#FFFFFF;border-radius:16px;box-shadow:0 20px 40px -12px rgba(0,0,0,0.5);padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;flex-direction:column"><span class="code" dir="ltr" style="text-align:right;font-size:16px">{{sel.id}}</span><span style="font-size:13px;color:#5A6670">{{sel.car}} · {{sel.win}}</span></div><dc-import name="Plate" letters="{{sel.l}}" digits="{{sel.d}}" format="standard" width="96" hint-size="96px,48px"></dc-import></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px">
+<div style="background:#F4F3EF;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column"><span style="color:#5A6670">المسافة</span><b>{{sel.km}}</b></div>
+<div style="background:#F4F3EF;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column"><span style="color:#5A6670">الوصول المتوقع</span><b>{{sel.eta}}</b></div>
+<div style="background:#F4F3EF;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column"><span style="color:#5A6670">السعر</span><b>{{sel.price}}</b></div>
+</div>
+<sc-if value="{{sel.needsDriver}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700">إسناد إلى سائق متاح</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{assignables}}" as="a" hint-placeholder-count="2"><button onClick="{{a.go}}" style="height:38px;padding:0 12px;border-radius:9px;border:1px solid #0F5C4D;background:#E3EFEA;color:#0B4539;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer">{{a.name}} · {{a.km}}</button></sc-for></div></div>
+</sc-if>
+<sc-if value="{{sel.hasDriver}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px"><span>السائق: <b>{{sel.driver}}</b></span><div style="display:flex;gap:6px"><button style="height:36px;padding:0 12px;border-radius:9px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">اتصال</button><button style="height:36px;padding:0 12px;border-radius:9px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">إعادة إسناد</button></div></div>
+</sc-if>
+</div>
+</sc-if>
+
+<div style="position:absolute;bottom:20px;right:20px;display:flex;gap:8px;flex-wrap:wrap">
+<span style="background:rgba(11,22,32,0.85);color:#DCE3E8;border:1px solid #2F4150;border-radius:999px;padding:8px 14px;font-size:13px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#3FB68B"></span>سائق متاح<span style="width:10px;height:10px;border-radius:50%;background:#F2B33D;margin-right:8px"></span>في رحلة<span style="width:10px;height:10px;border-radius:50%;background:#3F8EDB;margin-right:8px"></span>طلب</span>
+</div>
+<div style="position:absolute;bottom:20px;left:20px;display:flex;flex-direction:column;gap:6px">
+<button class="mapctl" aria-label="تكبير">+</button>
+<button class="mapctl" aria-label="تصغير">−</button>
+<button class="mapctl" aria-label="موقعي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg></button>
+</div>
+</div>
+
+<sc-if value="{{showD}}" hint-placeholder-val="{{true}}">
+<section aria-label="السائقون" style="width:360px;max-width:100%;flex-shrink:0;background:#FFFFFF;display:flex;flex-direction:column;border-right:1px solid #1E2F3A">
+<div style="background:#0F5C4D;color:#FFFFFF;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px"><span style="font-size:18px;font-weight:700">السائقون</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></div>
+<div role="tablist" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #E6E4DE">
+<sc-for list="{{dtabs}}" as="t" hint-placeholder-count="3"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}"><b style="font-family:'Readex Pro',sans-serif">{{t.n}}</b> {{t.t}}</button></sc-for>
+</div>
+<div style="flex:1;overflow:auto">
+<sc-for list="{{dlist}}" as="d" hint-placeholder-count="3">
+<div style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #F0EEE8">
+<span style="position:relative;width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:700;{{d.av}}">{{d.i}}<span style="{{d.dot}}"></span></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><b style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{d.name}}</b><span dir="ltr" style="font-size:12.5px;color:#5A6670;text-align:right">{{d.phone}}</span><span style="font-size:12.5px;color:#34424C">{{d.truck}}</span></span>
+<span style="display:flex;flex-direction:column;align-items:center;gap:6px"><dc-import name="Plate" letters="{{d.l}}" digits="{{d.dg}}" type="truck" format="standard" width="72" hint-size="72px,36px"></dc-import><span style="font-size:12px;color:#5A6670"><b style="color:#0F5C4D">{{d.tasks}}</b> طلبات</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { ot: 'un', dt: 'free', sel: 'TR26AM18', showO: true, showD: true, assigned: {} };
+  }
+  renderVals() {
+    const S = this.state;
+    const D = [
+      { name:'فهد العتيبي', i:'ف', phone:'+966 5• ••• 4410', truck:'سطحة هيدروليك', l:'RSD', dg:'4721', st:'busy', x:650, y:470, tasks:1 },
+      { name:'محمد الشهري', i:'م', phone:'+966 5• ••• 1876', truck:'ناقلة طابقين · 5 من 8', l:'TBE', dg:'3150', st:'busy', x:880, y:220, tasks:5 },
+      { name:'سلمان القحطاني', i:'س', phone:'+966 5• ••• 9021', truck:'سطحة مغلقة', l:'KNA', dg:'908', st:'busy', x:360, y:200, tasks:1 },
+      { name:'عبدالرحمن الدوسري', i:'ع', phone:'+966 5• ••• 3307', truck:'سطحة هيدروليك', l:'BDR', dg:'1180', st:'free', x:470, y:420, tasks:0 },
+      { name:'ماجد الحربي', i:'ج', phone:'+966 5• ••• 5503', truck:'ونش رفع', l:'JKS', dg:'5503', st:'free', x:250, y:380, tasks:0 },
+      { name:'ياسر المالكي', i:'ي', phone:'+966 5• ••• 7720', truck:'سطحة هيدروليك', l:'GHN', dg:'6412', st:'off', tasks:0 },
+      { name:'تركي العنزي', i:'ت', phone:'+966 5• ••• 2219', truck:'ناقلة 4 مركبات', l:'ZRB', dg:'2081', st:'off', tasks:0 },
+      { name:'نايف السهلي', i:'ن', phone:'+966 5• ••• 6634', truck:'سطحة مغلقة', l:'XAD', dg:'930', st:'off', tasks:0 }
+    ];
+    const O = [
+      { id:'TR26AM18', st:'un', ind:true, from:'النرجس، منزل العميل', to:'الملز، شارع الستين', car:'هيونداي إلنترا', l:'DRS', d:'8812', win:'خلال ساعتين', pts:[[330,170],[420,260],[500,330],[560,385]], km:'14 كم', eta:'28 د', price:'150 ر.س' },
+      { id:'TR26AM11', st:'un', from:'النرجس، شارع الأمير سعود', to:'مستودعات الشرقية · السلي', car:'هيونداي سوناتا', l:'HRD', d:'6021', win:'10:00 – 12:00', pts:[[310,150],[420,260],[520,400],[700,520]], km:'31 كم', eta:'45 د', price:'180 ر.س' },
+      { id:'TR26AM12', st:'un', from:'العليا، برج الفيصلية', to:'مركز تقدير معتمد · الملز', car:'هيونداي إلنترا', l:'DRS', d:'8812', win:'11:00 – 13:00', pts:[[420,330],[500,360],[560,385]], km:'9 كم', eta:'20 د', price:'180 ر.س' },
+      { id:'TR26AM14', st:'un', from:'الدرعية، حي البجيري', to:'ورشة الوكيل · خريص', car:'شيفروليه تاهو', l:'NTR', d:'219', win:'13:00 – 16:00', pts:[[860,330],[700,320],[520,300],[350,300]], km:'27 كم', eta:'40 د', price:'240 ر.س' },
+      { id:'TR26AK47', st:'as', drv:'فهد العتيبي', from:'مستودعات الشرقية · B-12', to:'مركز تقدير الملز ← المستودع', car:'تويوتا كامري', l:'ABJ', d:'1234', win:'08:30 – 13:00', pts:[[700,520],[650,470],[600,420],[560,385]], km:'14 كم', eta:'12 د', price:'300 ر.س' },
+      { id:'TR26AM05', st:'as', drv:'محمد الشهري', from:'الرياض، المستودع المركزي', to:'الدمام، حي الشاطئ', car:'تويوتا هايلكس', l:'TNR', d:'3307', win:'وصول 4:30 م', pts:[[520,260],[700,240],[880,220],[1000,200]], km:'395 كم', eta:'3 س 20 د', price:'990 ر.س' },
+      { id:'TR26AM09', st:'as', drv:'سلمان القحطاني', from:'الملقا، طريق أنس بن مالك', to:'العليا، شارع التحلية', car:'لكزس ES', l:'LKS', d:'4400', win:'09:30 – 11:00', pts:[[300,120],[360,200],[430,320]], km:'12 كم', eta:'18 د', price:'180 ر.س' },
+      { id:'TR26AL93', st:'done', drv:'فهد العتيبي', from:'العليا', to:'مستودعات الشرقية · السلي', car:'نيسان صني', l:'SED', d:'9', win:'تم 07:40 ص', pts:[], km:'18 كم', eta:'—', price:'180 ر.س' },
+      { id:'TR26AL88', st:'done', drv:'سلمان القحطاني', from:'خريص', to:'الملز', car:'تويوتا يارس', l:'BAN', d:'5120', win:'تم 07:05 ص', pts:[], km:'8 كم', eta:'—', price:'180 ر.س' }
+    ];
+    // apply assignments made from the map
+    O.forEach(o => { if (S.assigned[o.id]) { o.st = 'as'; o.drv = S.assigned[o.id]; } });
+    D.forEach(d => { const n = Object.values(S.assigned).filter(v => v === d.name).length; if (n) { d.st = 'busy'; d.tasks += n; } });
+
+    const statusOf = { un:['بانتظار الإسناد','background:#FBE4E2;color:#912018'], as:['في الطريق','background:#FDF1D6;color:#6B4700'], done:['مكتمل','background:#E3EFEA;color:#0B4539'] };
+    const tabBtn = (on) => 'height:48px;border:0;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;letter-spacing:0.2px;' + (on ? 'background:#FFFFFF;color:#0F5C4D;box-shadow:inset 0 -3px 0 #0F5C4D' : 'background:#FAFAF8;color:#5A6670');
+    const OT = [['un','غير مسندة'],['as','مسندة'],['done','مكتملة']];
+    const DT = [['free','متاح'],['busy','مشغول'],['off','غير متصل']];
+    const olist = O.filter(o => o.st === S.ot);
+    const sel = O.find(o => o.id === S.sel);
+    const free = D.filter(d => d.st === 'free');
+    const dist = (d, p) => Math.round(Math.hypot(d.x - p[0], d.y - p[1]) / 9) + ' كم';
+    const pinBase = 'position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;';
+    const chevR = 'M9 6l6 6-6 6', chevL = 'M15 6l-6 6 6 6';
+    return {
+      showO: S.showO, showD: S.showD,
+      toggleO: () => this.setState({ showO: !S.showO }), toggleD: () => this.setState({ showD: !S.showD }),
+      oChevron: S.showO ? chevR : chevL, dChevron: S.showD ? chevL : chevR,
+      oToggleLabel: S.showO ? 'إخفاء قائمة الطلبات' : 'إظهار قائمة الطلبات',
+      dToggleLabel: S.showD ? 'إخفاء قائمة السائقين' : 'إظهار قائمة السائقين',
+      otabs: OT.map(([k, t]) => ({ t, n: O.filter(o => o.st === k).length, pick: () => this.setState({ ot: k }), st: tabBtn(k === S.ot) })),
+      dtabs: DT.map(([k, t]) => ({ t, n: D.filter(d => d.st === k).length, pick: () => this.setState({ dt: k }), st: tabBtn(k === S.dt) })),
+      olist: olist.map(o => ({ ...o, ind: !!o.ind, driver: o.drv || 'غير مسند', status: statusOf[o.st][0],
+        badge: 'font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;' + statusOf[o.st][1],
+        pick: () => this.setState({ sel: o.id }),
+        st: 'width:100%;text-align:right;font-family:inherit;color:#0E1B24;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:#FFFFFF;' + (o.id === S.sel ? 'border:2px solid #0F5C4D;box-shadow:0 4px 12px -4px rgba(15,92,77,0.35)' : 'border:1px solid #E6E4DE') })),
+      oEmpty: olist.length === 0,
+      dlist: D.filter(d => d.st === S.dt).map(d => ({ ...d,
+        av: d.st === 'off' ? 'background:#9AA5AD' : (d.st === 'busy' ? 'background:#C77A12' : 'background:#0F5C4D'),
+        dot: 'position:absolute;bottom:0;left:0;width:12px;height:12px;border-radius:50%;border:2px solid #FFFFFF;background:' + (d.st === 'off' ? '#9AA5AD' : '#3FB68B') })),
+      opins: O.filter(o => o.st !== 'done' && o.pts.length).map(o => {
+        const p = o.pts[0], on = o.id === S.sel;
+        return { label: 'طلب ' + o.id, pick: () => this.setState({ sel: o.id }),
+          st: pinBase + 'left:' + (p[0] / 10) + '%;top:' + (p[1] / 7) + '%;width:' + (on ? 34 : 26) + 'px;height:' + (on ? 34 : 26) + 'px;background:#3F8EDB;border:3px solid ' + (on ? '#F2B33D' : '#FFFFFF') + ';z-index:' + (on ? 3 : 2) };
+      }),
+      dpins: D.filter(d => d.st !== 'off').map(d => ({ name: d.name,
+        st: pinBase + 'left:' + (d.x / 10) + '%;top:' + (d.y / 7) + '%;width:32px;height:32px;cursor:default;border:3px solid #16212A;box-shadow:0 0 0 4px ' + (d.st === 'free' ? 'rgba(63,182,139,0.25)' : 'rgba(242,179,61,0.25)') + ';background:' + (d.st === 'free' ? '#3FB68B' : '#F2B33D') })),
+      hasRoute: !!(sel && sel.pts.length),
+      route: sel ? sel.pts.map(p => p.join(',')).join(' ') : '',
+      routeDash: sel && sel.st === 'un' ? 'stroke-dasharray:12 10' : '',
+      hasSel: !!sel,
+      sel: sel ? { ...sel, needsDriver: sel.st === 'un', hasDriver: sel.st !== 'un', driver: sel.drv || '' } : {},
+      assignables: sel && sel.st === 'un' ? free.map(d => ({ name: d.name, km: dist(d, sel.pts[0]),
+        go: () => this.setState({ assigned: { ...S.assigned, [sel.id]: d.name }, ot: 'as' }) })) : []
+    };
+  }
+}
+</script>
+</body>
+</html>

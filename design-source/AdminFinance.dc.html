@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السوبر أدمن — المالية والتسويات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:13px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.num{font-family:'Readex Pro',sans-serif;font-size:26px;font-weight:600}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="admin" active="finance" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="العمليات" page="المالية والتسويات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">المالية والتسويات</h1><p style="margin:6px 0 0;color:#5A6670">يدفع العميل للمنصة، ويبقى المبلغ معلّقاً حتى يؤكد المستلم التسليم، ثم يُحوَّل للمزوّد في التسوية الأسبوعية بعد خصم رسوم المنصة.</p></div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px"><span style="color:#5A6670;font-size:13px">محصّل هذا الأسبوع</span><span class="num">412,880 ر.س</span><span style="font-size:12.5px;color:#5A6670">مدى 61% · Apple Pay 27% · آجل 12%</span></div>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px"><span style="color:#5A6670;font-size:13px">معلّق حتى تأكيد التسليم</span><span class="num" style="color:#9A5B00">58,340 ر.س</span><span style="font-size:12.5px;color:#5A6670">96 طلباً جارياً</span></div>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px"><span style="color:#5A6670;font-size:13px">مستحق للمزوّدين · الأحد</span><span class="num">318,605 ر.س</span><span style="font-size:12.5px;color:#5A6670">23 مزوّداً</span></div>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px;background:#0B1620;border-color:#0B1620;color:#FFFFFF"><span style="color:#A9B6BF;font-size:13px">رسوم المنصة هذا الأسبوع</span><span class="num" style="color:#F2B33D">21,770 ر.س</span><span style="font-size:12.5px;color:#A9B6BF">لكل طلب 9,440 · اشتراكات 12,330</span></div>
+</div>
+
+<section class="card" style="overflow:hidden">
+<div style="padding:12px 16px;border-bottom:1px solid #F0EEE8;display:flex;gap:4px;flex-wrap:wrap" role="tablist">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for>
+</div>
+<sc-if value="{{isPay}}" hint-placeholder-val="{{true}}">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">المزوّد</th><th class="th">الفترة</th><th class="th">إجمالي الطلبات</th><th class="th">رسوم المنصة</th><th class="th">محجوز لمطالبات</th><th class="th">الصافي المحوَّل</th><th class="th">الآيبان</th><th class="th"></th></tr></thead>
+<tbody><sc-for list="{{payouts}}" as="p" hint-placeholder-count="4"><tr><td class="td" style="font-weight:600">{{p.n}}</td><td class="td">{{p.per}}</td><td class="td">{{p.g}}</td><td class="td" style="color:#912018">{{p.f}}</td><td class="td" style="color:#912018">{{p.c}}</td><td class="td" style="font-weight:700">{{p.net}}</td><td class="td" dir="ltr" style="text-align:right">{{p.iban}}</td>
+<td class="td"><sc-if value="{{p.open}}" hint-placeholder-val="{{true}}"><button onClick="{{p.approve}}" style="height:36px;padding:0 12px;border-radius:9px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">اعتماد التحويل</button></sc-if><sc-if value="{{p.paid}}" hint-placeholder-val="{{false}}"><span style="font-size:12px;font-weight:700;color:#0B4539;background:#E3EFEA;border-radius:999px;padding:4px 10px">مُحوّل</span></sc-if></td></tr></sc-for></tbody>
+</table></div>
+</sc-if>
+<sc-if value="{{isInv}}" hint-placeholder-val="{{false}}">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الفاتورة</th><th class="th">المزوّد</th><th class="th">الشهر</th><th class="th">النموذج</th><th class="th">المبلغ مع الضريبة</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">IN26PF31</td><td class="td">النقل الآمن</td><td class="td">أكتوبر</td><td class="td">لكل طلب · 412 طلباً</td><td class="td" style="font-weight:600">7,107 ر.س</td><td class="td"><span style="font-size:12px;font-weight:700;color:#0B4539;background:#E3EFEA;border-radius:999px;padding:4px 10px">مخصومة من التسوية</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">IN26PF32</td><td class="td">مستودعات الشرقية</td><td class="td">أكتوبر</td><td class="td">اشتراك شهري</td><td class="td" style="font-weight:600">1,380 ر.س</td><td class="td"><span style="font-size:12px;font-weight:700;color:#0B4539;background:#E3EFEA;border-radius:999px;padding:4px 10px">مدفوعة</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">IN26PF33</td><td class="td">مزادات الخليج</td><td class="td">أكتوبر</td><td class="td">اشتراك شهري</td><td class="td" style="font-weight:600">2,300 ر.س</td><td class="td"><span style="font-size:12px;font-weight:700;color:#912018;background:#FBE4E2;border-radius:999px;padding:4px 10px">متأخرة 5 أيام</span></td></tr>
+</tbody></table></div>
+</sc-if>
+<sc-if value="{{isRef}}" hint-placeholder-val="{{false}}">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الطلب</th><th class="th">العميل</th><th class="th">السبب</th><th class="th">المبلغ</th><th class="th">على من</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">TR26AM14</td><td class="td">شركة الأفق</td><td class="td">إلغاء قبل الإسناد</td><td class="td">276 ر.س</td><td class="td">لا أحد · استرداد كامل</td><td class="td"><span style="font-size:12px;font-weight:700;color:#6B4700;background:#FDF1D6;border-radius:999px;padding:4px 10px">بانتظار التأكيد الثاني</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">TR26AL61</td><td class="td">فرد · التطبيق</td><td class="td">إلغاء بعد وصول السائق</td><td class="td">97.75 ر.س</td><td class="td">رسوم إلغاء 75 ر.س للناقل</td><td class="td"><span style="font-size:12px;font-weight:700;color:#0B4539;background:#E3EFEA;border-radius:999px;padding:4px 10px">مُسترد لمدى</span></td></tr>
+<tr><td class="td" dir="ltr" style="text-align:right;font-family:'Readex Pro',sans-serif">CL26AA02</td><td class="td">فرد · التطبيق</td><td class="td">تعويض مطالبة</td><td class="td">350 ر.س</td><td class="td">مستودعات الشرقية</td><td class="td"><span style="font-size:12px;font-weight:700;color:#0B4539;background:#E3EFEA;border-radius:999px;padding:4px 10px">رصيد في المحفظة</span></td></tr>
+</tbody></table></div>
+</sc-if>
+<sc-if value="{{isCredit}}" hint-placeholder-val="{{false}}">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">الشركة</th><th class="th">الحد الائتماني</th><th class="th">المستخدم</th><th class="th">مدة السداد</th><th class="th">آخر كشف</th><th class="th">الحالة</th></tr></thead>
+<tbody>
+<tr><td class="td" style="font-weight:600">شركة الأفق لتأجير السيارات</td><td class="td">150,000 ر.س</td><td class="td">38,420 ر.س · 26%</td><td class="td">30 يوماً</td><td class="td">31 أكتوبر · مسدد</td><td class="td"><span style="font-size:12px;font-weight:700;color:#0B4539;background:#E3EFEA;border-radius:999px;padding:4px 10px">ممتاز</span></td></tr>
+<tr><td class="td" style="font-weight:600">تأمين الخليج</td><td class="td">300,000 ر.س</td><td class="td">271,900 ر.س · 91%</td><td class="td">45 يوماً</td><td class="td">31 أكتوبر · مسدد جزئياً</td><td class="td"><span style="font-size:12px;font-weight:700;color:#912018;background:#FBE4E2;border-radius:999px;padding:4px 10px">قريب من الحد</span></td></tr>
+</tbody></table></div>
+</sc-if>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'pay', paid: { 3: true } }; }
+  renderVals() {
+    const S = this.state;
+    const f = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ر.س';
+    const P = [
+      ['النقل الآمن للخدمات اللوجستية', 98400, 1725, 1200, 'SA44 •••• 0291'],
+      ['مستودعات الشرقية', 61250, 0, 350, 'SA03 •••• 7712'],
+      ['ناقلات الحجاز', 74980, 1380, 0, 'SA81 •••• 5508'],
+      ['مزادات الخليج للمركبات', 52100, 0, 0, 'SA19 •••• 3364']
+    ];
+    const T = [['pay','تسويات المزوّدين'],['inv','فواتير رسوم المنصة'],['ref','الاسترداد والإلغاء'],['credit','الحسابات الآجلة']];
+    return {
+      tabs: T.map(([k, t]) => ({ t, pick: () => this.setState({ t: k }), st: 'height:38px;padding:0 14px;border-radius:8px;border:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (k === S.t ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      isPay: S.t === 'pay', isInv: S.t === 'inv', isRef: S.t === 'ref', isCredit: S.t === 'credit',
+      payouts: P.map((p, i) => ({ n:p[0], per:'10 – 16 نوفمبر', g:f(p[1]), f: p[2] ? '− ' + f(p[2]) : 'اشتراك', c: p[3] ? '− ' + f(p[3]) : '—', net: f(p[1] - p[2] - p[3]), iban:p[4],
+        open: !S.paid[i], paid: !!S.paid[i], approve: () => this.setState({ paid: { ...S.paid, [i]: true } }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

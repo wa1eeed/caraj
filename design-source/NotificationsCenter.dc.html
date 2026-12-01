@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مركز الإشعارات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="provider" active="notifications" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الحساب" page="الإشعارات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">الإشعارات</h1><p style="margin:6px 0 0;color:#5A6670">كل ما يحتاج انتباهك، مع رابط مباشر للإجراء. نفس المركز في كل البوابات.</p></div>
+
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;overflow:hidden">
+<div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #F0EEE8"><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button onClick="{{f.pick}}" style="{{f.st}}">{{f.t}}</button></sc-for></div><button onClick="{{readAll}}" class="btn2" style="height:36px">تعليم الكل كمقروء</button></div>
+<sc-if value="{{has}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="8"><div style="{{n.st}}">
+<span style="{{n.ic}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{n.path}}"></path></svg></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><b style="font-size:14.5px">{{n.t}}</b><span style="font-size:13.5px;color:#34424C">{{n.d}}</span><span class="muted">{{n.at}} · {{n.ch}}</span></span>
+<a href="{{n.href}}" style="font-size:13.5px;font-weight:700;white-space:nowrap">{{n.cta}}</a>
+<sc-if value="{{n.unread}}" hint-placeholder-val="{{true}}"><span aria-label="غير مقروء" style="width:9px;height:9px;border-radius:50%;background:#D4502F;flex-shrink:0;margin-top:6px"></span></sc-if>
+</div></sc-for>
+</sc-if>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="padding:60px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span style="width:56px;height:56px;border-radius:50%;background:#F0EEE8;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5A6670" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"></path></svg></span><b>لا توجد إشعارات هنا</b><span class="muted">ستظهر هنا عند حدوث شيء يخص هذا القسم.</span></div></sc-if>
+</section>
+<aside class="card" style="flex:1 1 300px;min-width:0;padding:18px;display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">كيف تصلك الإشعارات</h2>
+<span class="muted">داخل المنصة دائماً، والرسائل النصية عبر Authentica، والبريد عبر Resend.</span>
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #F0EEE8;padding-bottom:8px"><span style="font-size:13.5px;font-weight:600">{{r.t}}</span><span style="display:flex;gap:4px"><sc-for list="{{r.ch}}" as="c" hint-placeholder-count="3"><span style="{{c.st}}">{{c.t}}</span></sc-for></span></div></sc-for>
+<a href="AccountSettings.dc.html" class="btn2" style="display:flex;align-items:center;justify-content:center;text-decoration:none">تعديل التفضيلات</a>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: 'all', read: {} }; }
+  renderVals() {
+    const P = { order:'M4 6h16M4 12h16M4 18h10', money:'M12 3v18M17 7H9.5a2.5 2.5 0 000 5h5a2.5 2.5 0 010 5H7', alert:'M12 3l9 16H3zM12 10v4M12 17h.01', sys:'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-2-4-2 1-2-2 1-2-4-2-1 2h-2L8 2 4 4l1 2-2 2-2-1-2 4 2 1v2l-2 1 2 4 2-1 2 2-1 2 4 2 1-2h2l1 2 4-2-1-2 2-2 2 1 2-4-2-1z' };
+    const C = { order:['#E7EEFA','#1D4A8C'], money:['#E3EFEA','#0B4539'], alert:['#FBE4DD','#912018'], sys:['#F0EEE8','#34424C'] };
+    const N = [
+      ['n1','order','طلب نقل جديد من عميل فرد','TR26AM18 · النرجس ← الملز · 150 ر.س','قبل 3 د','داخل المنصة + SMS','TransportOrders.dc.html','عرض الطلب'],
+      ['n2','alert','مطالبة ضرر على طلب مكتمل','CL26AA05 · خدش في الباب الخلفي الأيسر · الرد خلال 48 ساعة','قبل 25 د','داخل المنصة + بريد','AdminClaims.dc.html','الرد'],
+      ['n3','order','وصل السائق لنقطة الاستلام','TR26AL93 · فهد العتيبي · العليا','قبل 40 د','داخل المنصة','ProviderTracking.dc.html','تتبّع'],
+      ['n4','money','تمت تسوية الأسبوع','95,475 ر.س إلى الآيبان المنتهي بـ 4410','اليوم 09:00','داخل المنصة + بريد','ProviderFinance.dc.html','الكشف'],
+      ['n5','order','مركبة جاهزة للاستلام من المستودع','ST26AC12 · B-12 · خروج مؤقت','أمس','داخل المنصة','WarehouseExits.dc.html','عرض'],
+      ['n6','sys','اقتربت من حد الرسائل النصية','2,310 من 3,000 هذا الشهر','أمس','داخل المنصة + بريد','ProviderServices.dc.html','إضافة حزمة'],
+      ['n7','money','فاتورة رسوم المنصة لشهر نوفمبر','1,725 ر.س · معتمدة لدى هيئة الزكاة','28 نوفمبر','بريد','ProviderFinance.dc.html','تنزيل'],
+      ['n8','sys','تسجيل دخول من جهاز جديد','Chrome على Windows · الرياض','27 نوفمبر','SMS + بريد','AccountSettings.dc.html','مراجعة']
+    ];
+    const rd = this.state.read; const f = this.state.f;
+    const F = [['all','الكل'],['unread','غير المقروءة'],['order','الطلبات'],['money','المالية'],['alert','التنبيهات'],['sys','النظام']];
+    const unreadIds = ['n1','n2','n3','n6'];
+    const vis = N.filter(n => f === 'all' || (f === 'unread' ? unreadIds.includes(n[0]) && !rd[n[0]] : n[1] === f));
+    const chip = on => ({ st: 'font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px;' + (on ? 'background:#E3EFEA;color:#0B4539' : 'background:#F4F3EF;color:#A7A399;text-decoration:line-through') });
+    return {
+      filters: F.map(([k,t]) => ({ t: k === 'unread' ? t + ' ' + unreadIds.filter(x => !rd[x]).length : t, pick: () => this.setState({ f: k }), st: 'height:34px;padding:0 12px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (f === k ? 'background:#0E1B24;color:#FFFFFF;border:1px solid #0E1B24' : 'background:#FFFFFF;color:#34424C;border:1px solid #CFCBC0') })),
+      readAll: () => this.setState({ read: { n1:1, n2:1, n3:1, n6:1 } }),
+      has: vis.length > 0, empty: vis.length === 0,
+      items: vis.map(([id,k,t,d,at,ch,href,cta]) => { const un = unreadIds.includes(id) && !rd[id]; return { t,d,at,ch,href,cta, unread: un, path: P[k],
+        ic: 'width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:' + C[k][0] + ';color:' + C[k][1],
+        st: 'display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid #F0EEE8;' + (un ? 'background:#FBFAF6' : '') }; }),
+      rules: [ ['طلبات جديدة',[1,1,0]], ['المطالبات والنزاعات',[1,1,1]], ['التسويات والفواتير',[1,0,1]], ['حالة السائقين',[1,0,0]], ['الأمان وتسجيل الدخول',[1,1,1]] ].map(([t,c]) => ({ t, ch: ['المنصة','SMS','بريد'].map((x,i) => ({ t:x, ...chip(c[i]) })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

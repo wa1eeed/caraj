@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزوّد — الخدمات والإضافات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="provider" active="services" modules="{{sbMods}}" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المنشأة" page="الخدمات المفعّلة" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">الخدمات المفعّلة والإضافات</h1><p style="margin:6px 0 0;color:#5A6670">ما تملكه منشأتك الآن من وحدات وحدود وإضافات. التغييرات تُطبَّق فوراً وتظهر في الفاتورة القادمة.</p></div>
+
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 class="h2">الوحدات</h2><span class="muted">تفعيل وحدة يضيف قوائمها إلى حسابك فوراً</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+<sc-for list="{{mods}}" as="m" hint-placeholder-count="4"><button onClick="{{m.toggle}}" aria-pressed="{{m.on}}" style="{{m.st}}"><span style="display:flex;justify-content:space-between;align-items:center;width:100%"><b style="font-size:15px">{{m.t}}</b><span style="{{m.sw}}"><span style="{{m.knob}}"></span></span></span><span style="font-size:13px;color:#5A6670;text-align:right">{{m.d}}</span><span style="{{m.stSt}}">{{m.status}}</span></button></sc-for>
+</div>
+<div style="border-top:1px solid #F0EEE8;padding-top:12px;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700;color:#34424C">تظهر في قائمتك الآن</span><sc-for list="{{pages}}" as="g" hint-placeholder-count="2"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b style="font-size:13px;min-width:86px">{{g.t}}</b><sc-for list="{{g.items}}" as="p" hint-placeholder-count="4"><a href="{{p.href}}" style="font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 10px;background:#F1F7F4;color:#0B4539;text-decoration:none">{{p.t}}</a></sc-for></div></sc-for></div>
+</section>
+<a href="AuctionActivation.dc.html" style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:#F3E8F7;color:#6B2C85;text-decoration:none;font-weight:600;font-size:14px;line-height:1.6"><span style="flex:1">المزادات ونقل الملكية وحدتان مرخّصتان: تُفعَّلان بعد اعتماد المنصة لمتطلباتهما (الترخيص، الحساب، الشروط، التسعير).</span><b>متطلبات التفعيل ←</b></a>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2">الاستهلاك والحدود · الخطة الاحترافية</h2>
+<sc-for list="{{limits}}" as="l" hint-placeholder-count="5"><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>{{l.t}}</b><span>{{l.u}} من {{l.max}}</span></div><div style="height:8px;border-radius:4px;background:#F0EEE8;overflow:hidden"><div style="{{l.bar}}"></div></div><sc-if value="{{l.warn}}" hint-placeholder-val="{{false}}"><span style="font-size:12.5px;color:#9A5B00;font-weight:600">اقتربت من الحد · أضف حزمة أو رقِّ خطتك</span></sc-if></div></sc-for>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">إضافات متاحة</h2>
+<sc-for list="{{addons}}" as="a" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:12px;border:1px solid #F0EEE8;border-radius:12px;padding:12px 14px;flex-wrap:wrap"><span style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px"><b>{{a.t}}</b><span class="muted">{{a.d}}</span></span><b class="t">{{a.price}}</b><button onClick="{{a.toggle}}" style="{{a.st}}">{{a.btn}}</button></div></sc-for>
+</section>
+</div>
+<aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px;background:#0B1620;color:#FFFFFF;border:0">
+<span style="font-size:13px;color:#8FA1AD">خطتك</span><b class="t" style="font-size:24px;font-weight:600">احترافية</b><span style="color:#C9D3DA;font-size:14px">1,200 ر.س شهرياً · تتجدد 1 ديسمبر</span>
+<div style="border-top:1px solid #1E3341;padding-top:10px;display:flex;justify-content:space-between;font-size:14px"><span style="color:#8FA1AD">الإضافات</span><b>{{addonTotal}}</b></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#8FA1AD">الفاتورة القادمة</span><b>{{nextBill}}</b></div>
+<a href="ProviderFinance.dc.html" style="height:44px;border-radius:10px;background:#F2B33D;color:#0B1620;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">مقارنة الخطط والترقية</a>
+</section>
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px"><h2 class="h2">آخر التغييرات</h2>
+<sc-for list="{{log}}" as="g" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;border-bottom:1px solid #F0EEE8;padding-bottom:8px"><b style="font-size:13.5px">{{g.t}}</b><span class="muted">{{g.w}}</span></div></sc-for>
+</section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1250}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { mods: { t:'on', s:'on', a:'off', o:'off' }, add: { drv:true, sms:true, api:false, ai:false } }; }
+  renderVals() {
+    const m = this.state.mods, ad = this.state.add;
+    const M = [['t','نقل المركبات','الطلبات، الأسطول، التتبّع، تسعير المدن'],['s','تخزين المركبات','الاستلام، المواقع، الخروج، الباقات'],['a','المزادات','اللوتات، الفعاليات، التشغيل المباشر، ما بعد البيع'],['o','نقل الملكية','طلبات النقل، المستندات والأتعاب']];
+    const LIC = { a: true, o: true };
+    const PG = { t: ['النقل', [['التتبّع المباشر','ProviderTracking.dc.html'],['طلبات النقل','TransportOrders.dc.html'],['السائقون والشاحنات','ProviderFleet.dc.html']]],
+      s: ['التخزين', [['بانتظار الاستلام','WarehouseIntake.dc.html'],['المركبات المخزّنة','WarehouseVehicle.dc.html'],['خريطة المواقع','WarehouseBays.dc.html'],['الخروج والفوترة','WarehouseExits.dc.html'],['باقات التخزين','StoragePackages.dc.html']]],
+      a: ['المزادات', [['المزادات والإدراجات','Auctions.dc.html'],['التشغيل المباشر','AuctionLive.dc.html'],['اللوتات','AuctionLots.dc.html'],['الطلبات','AuctionRequests.dc.html'],['الفعاليات','AuctionEvents.dc.html'],['ما بعد البيع','AuctionSales.dc.html'],['المزايدون','AuctionBidders.dc.html'],['تسعير المزادات','AuctionPricing.dc.html']]],
+      o: ['نقل الملكية', [['طلبات نقل الملكية','Ownership.dc.html'],['المستندات والأتعاب','OwnershipDocs.dc.html']]] };
+    const next = (k, v) => v === 'on' ? 'off' : (LIC[k] ? (v === 'off' ? 'review' : 'on') : 'on');
+    const STAT = (k, v) => v === 'on' ? ['مفعّلة · قوائمها ظاهرة في القائمة الجانبية', '#0B6B4F'] : v === 'review' ? ['طلب التفعيل قيد مراجعة المنصة · اضغط لمحاكاة الاعتماد', '#1D4A8C'] : LIC[k] ? ['غير مفعّلة · تتطلب ترخيصاً · اضغط لإرسال طلب التفعيل', '#6B2C85'] : ['غير مفعّلة · تُفعَّل فوراً', '#5A6670'];
+    const sw = on => 'width:44px;height:26px;border-radius:13px;position:relative;flex-shrink:0;background:' + (on ? '#0F5C4D' : '#CFCBC0');
+    const knob = on => 'position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;' + (on ? 'left:3px' : 'right:3px');
+    const A = [['drv','10 سائقين إضافيين','يرفع حد السائقين من 20 إلى 30',250,'/ شهر'],['sms','حزمة 1,000 رسالة','رسائل OTP والإشعارات عبر Authentica',90,'مرة واحدة'],['api','الوصول عبر API','ربط نظامك بطلبات مدار وحالاتها',500,'/ شهر'],['ai','كشف الأضرار بالذكاء الاصطناعي','قريباً بعد الإطلاق',0,'']];
+    const addonTotal = A.filter(a => ad[a[0]] && a[3]).reduce((x, a) => x + a[3], 0);
+    const drivers = ad.drv ? 30 : 20;
+    const L = [['السائقون',12,drivers],['مواقع المستودع',184,500],['مقاعد الفريق',13,15],['رسائل SMS هذا الشهر',2310,ad.sms ? 4000 : 3000],['طلبات API',0,ad.api ? 10000 : 0]];
+    return {
+      mods: M.map(([k,t,d]) => { const v = m[k], on = v === 'on'; const st = STAT(k, v); return { t, d, on, status: st[0], stSt: 'font-size:12.5px;font-weight:700;text-align:right;color:' + st[1], toggle: () => this.setState({ mods: { ...m, [k]: next(k, v) } }), sw: sw(on), knob: knob(on),
+        st: 'display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:14px;border-radius:14px;cursor:pointer;font-family:inherit;color:#0E1B24;text-align:right;' + (on ? 'background:#F1F7F4;border:1px solid #B9D6CB' : v === 'review' ? 'background:#E7EEFA;border:1px solid #B5C8EA' : 'background:#FFFFFF;border:1px solid #E6E4DE') }; }),
+      sbMods: ['t','s','a','o'].filter(k => m[k] === 'on').join(','),
+      pages: ['t','s','a','o'].filter(k => m[k] === 'on').map(k => ({ t: PG[k][0], items: PG[k][1].map(([t, href]) => ({ t, href })) })),
+      limits: L.filter(l => l[2] > 0).map(([t,u,max]) => { const r = u / max; return { t, u: u.toLocaleString('en-US'), max: max.toLocaleString('en-US'), warn: r >= 0.85, bar: 'height:100%;border-radius:4px;width:' + Math.round(r * 100) + '%;background:' + (r >= 0.85 ? '#D98A1F' : '#0F5C4D') }; }),
+      addons: A.map(([k,t,d,p,per]) => { const on = ad[k], soon = k === 'ai'; return { t, d, price: soon ? '—' : p + ' ر.س ' + per, btn: soon ? 'قريباً' : on ? 'مفعّلة · إلغاء' : 'تفعيل', toggle: soon ? () => {} : () => this.setState({ add: { ...ad, [k]: !on } }),
+        st: 'height:38px;padding:0 14px;border-radius:10px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;' + (soon ? 'background:#F0EEE8;color:#5A6670;border:0' : on ? 'background:#FFFFFF;color:#0F5C4D;border:1px solid #0F5C4D' : 'background:#0F5C4D;color:#FFFFFF;border:0') }; }),
+      addonTotal: addonTotal.toLocaleString('en-US') + ' ر.س', nextBill: (1200 + addonTotal).toLocaleString('en-US') + ' ر.س + الضريبة',
+      log: [ { t:'تفعيل حزمة 1,000 رسالة', w:'خالد المطيري · 22 نوفمبر' }, { t:'تفعيل 10 سائقين إضافيين', w:'خالد المطيري · 3 نوفمبر' }, { t:'الترقية إلى الخطة الاحترافية', w:'خالد المطيري · 1 أكتوبر' }, { t:'تفعيل وحدة التخزين', w:'اعتمدها مشرف المنصة · 14 سبتمبر' } ]
+    };
+  }
+}
+</script>
+</body>
+</html>

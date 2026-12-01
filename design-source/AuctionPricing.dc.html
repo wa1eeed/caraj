@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزادات — إعدادات التسعير</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="auction" active="auctionpricing" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المنشأة" page="إعدادات التسعير" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">إعدادات تسعير المزادات</h1><p style="margin:6px 0 0;color:#5A6670">العمولات، ورسوم الإدراج، والعربون حسب فئة السعر. يراها المشتري والبائع قبل المزايدة.</p></div>
+
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2">العمولات والرسوم</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label class="lbl">عمولة المشتري<input class="inp" value="{{buyer}}" aria-describedby="b1"><span id="b1" class="muted" style="font-weight:400">نسبة من سعر البيع النهائي</span></label>
+<label class="lbl">عمولة البائع<input class="inp" value="2.5%"><span class="muted" style="font-weight:400">تُخصم من مستحقات البائع</span></label>
+<label class="lbl">رسوم الإدراج للأفراد<input class="inp" value="150 ر.س"><span class="muted" style="font-weight:400">تُدفع عند قبول طلب الإدراج</span></label>
+<label class="lbl">رسوم الإدراج للشركات<input class="inp" value="0 ر.س"><span class="muted" style="font-weight:400">ضمن عقد الشركة</span></label>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{rates}}" as="r" hint-placeholder-count="4"><button onClick="{{r.pick}}" style="{{r.st}}">عمولة المشتري {{r.t}}</button></sc-for></div>
+</section>
+<section class="card" style="overflow:hidden"><div style="padding:16px 18px"><h2 class="h2">العربون حسب فئة السعر</h2><p class="muted" style="margin:4px 0 0">يحدد العربون سقف المزايدة: السقف = العربون × 50، ويُخصم العربون من السعر عند الفوز.</p></div>
+<table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">فئة السعر المتوقع</th><th class="th">العربون</th><th class="th">سقف المزايدة</th></tr></thead><tbody>
+<sc-for list="{{bands}}" as="b" hint-placeholder-count="4"><tr><td class="td">{{b.t}}</td><td class="td"><b>{{b.d}}</b></td><td class="td">{{b.cap}}</td></tr></sc-for>
+</tbody></table></section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">الضريبة والسداد</h2>
+<button onClick="{{vatT}}" aria-pressed="{{vat}}" style="{{vatSt}}"><span style="{{vatSw}}"><span style="{{vatKnob}}"></span></span>العمولات خاضعة لضريبة القيمة المضافة 15%</button>
+<label class="lbl">مهلة سداد الفائز<select class="inp"><option>48 ساعة</option><option>72 ساعة</option></select></label>
+<label class="lbl">عند عدم السداد<select class="inp"><option>مصادرة العربون وعرض السيارة على الثاني</option><option>مصادرة العربون وإعادة الإدراج</option></select></label>
+</section>
+</div>
+<aside class="card" style="flex:1 1 320px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">مثال: بيع بـ 92,000 ر.س</h2>
+<sc-for list="{{ex}}" as="e" hint-placeholder-count="6"><div style="{{e.st}}"><span>{{e.t}}</span><b>{{e.v}}</b></div></sc-for>
+<span class="muted" style="line-height:1.7">رسوم منصة مدار (15 ر.س + الضريبة لكل عملية) تُخصم في كشف التسوية، ولا تظهر للمشتري.</span>
+<button class="btn" style="margin-top:6px">حفظ التسعير</button>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1200}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { rate: 2.5, vat: true }; }
+  renderVals() {
+    const r = this.state.rate, vat = this.state.vat;
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
+    const price = 92000, bc = price * r / 100, sc = price * 0.025, v = vat ? 0.15 : 0;
+    const B = [['حتى 50,000 ر.س',1000],['50,000 – 150,000 ر.س',2000],['150,000 – 400,000 ر.س',5000],['أكثر من 400,000 ر.س',10000]];
+    return {
+      buyer: r + '%',
+      rates: [2,2.5,3,5].map(x => ({ t: x + '%', pick: () => this.setState({ rate: x }), st: 'height:34px;padding:0 12px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (x === r ? 'background:#0E1B24;color:#FFFFFF;border:1px solid #0E1B24' : 'background:#FFFFFF;color:#34424C;border:1px solid #CFCBC0') })),
+      bands: B.map(([t,d]) => ({ t, d: fmt(d), cap: fmt(d * 50) })),
+      vat, vatT: () => this.setState({ vat: !vat }),
+      vatSt: 'display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid #E6E4DE;background:#FFFFFF;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#0E1B24;text-align:right',
+      vatSw: 'width:44px;height:26px;border-radius:13px;position:relative;flex-shrink:0;background:' + (vat ? '#0F5C4D' : '#CFCBC0'),
+      vatKnob: 'position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;' + (vat ? 'left:3px' : 'right:3px'),
+      ex: [
+        ['سعر البيع', fmt(price)], ['عمولة المشتري ' + r + '%', fmt(bc)], ['ضريبة العمولة', fmt(bc * v)], ['يدفع المشتري', fmt(price + bc * (1 + v))],
+        ['عمولة البائع 2.5% + الضريبة', '− ' + fmt(sc * (1 + v))], ['يستلم البائع', fmt(price - sc * (1 + v))]
+      ].map(([t,val], i) => ({ t, v: val, st: 'display:flex;justify-content:space-between;font-size:14px;padding:6px 0;' + (i === 3 || i === 5 ? 'border-top:1px solid #E6E4DE;font-weight:700;padding-top:10px' : '') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

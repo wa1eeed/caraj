@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — الدفع</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="padding:18px 20px 0;display:flex;align-items:center;gap:12px">
+<a href="AppTransport.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<b class="t" style="font-size:20px;font-weight:600">الدفع</b>
+</div>
+
+<sc-if value="{{notPaid}}" hint-placeholder-val="{{true}}">
+<div style="flex:1;padding:16px 20px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div style="background:#FFFFFF;border-radius:22px;padding:14px;display:flex;align-items:center;gap:12px">
+<img src="/_blob/87dde0eb6cf935068264fc2181d57d42" alt="" style="width:70px;height:48px;border-radius:10px;object-fit:cover">
+<div style="flex:1;display:flex;flex-direction:column"><b style="font-size:14.5px">نقل · النرجس ← الملز</b><span style="font-size:12.5px;color:#6A747C">النقل الآمن · اليوم خلال ساعتين</span></div>
+</div>
+<div style="background:#FFFFFF;border-radius:22px;padding:10px 16px">
+<div class="row"><span style="color:#6A747C">سعر النقل</span><span>150.00 ر.س</span></div>
+<div class="row"><span style="color:#6A747C">ضريبة القيمة المضافة 15%</span><span>22.50 ر.س</span></div>
+<sc-if value="{{useW}}" hint-placeholder-val="{{false}}"><div class="row" style="color:#0B6B4F"><span>من رصيد المحفظة</span><span>− {{wUsed}}</span></div></sc-if>
+<div class="row" style="border-top:1px solid #EEEAE0;margin-top:4px;padding-top:10px;font-weight:700;font-size:16px"><span>المطلوب</span><span class="t">{{due}}</span></div>
+</div>
+<button onClick="{{toggleW}}" aria-pressed="{{useW}}" style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border:0;border-radius:18px;padding:12px 14px;font-family:inherit;cursor:pointer;color:#0B1620;text-align:right"><span style="width:40px;height:40px;border-radius:12px;background:#E3EFEA;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B4539" stroke-width="2" aria-hidden="true"><path d="M3 7h18v12H3zM3 7l3-4h12l3 4M16 13h2"></path></svg></span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px">استخدم رصيد المحفظة</b><span style="font-size:12px;color:#6A747C">متاح 350 ر.س · من تعويض مطالبة سابقة</span></span><span style="{{switchSt}}"><span style="{{knobSt}}"></span></span></button>
+<div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">طريقة الدفع</b>
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="4"><button onClick="{{m.pick}}" style="{{m.st}}"><span style="{{m.logo}}">{{m.short}}</span><span style="flex:1;text-align:right;font-weight:600;font-size:14.5px">{{m.t}}</span><span style="{{m.radio}}"></span></button></sc-for>
+</div>
+<details style="background:#FFFFFF;border-radius:18px;padding:12px 14px;font-size:13px;color:#34424C"><summary style="font-weight:700;cursor:pointer">سياسة الإلغاء</summary><div style="margin-top:8px;line-height:1.8">مجاناً قبل إسناد السائق · 25 ر.س بعد الإسناد · 75 ر.س بعد وصول السائق لموقعك.</div></details>
+</div>
+<div style="margin:10px 12px 16px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;color:#6A747C;text-align:center">يبقى المبلغ محفوظاً لدى مدار ولا يصل للناقل إلا بعد تأكيدك الاستلام.</span>
+<button onClick="{{pay}}" style="height:56px;border-radius:18px;border:0;background:#0B1620;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer">{{payTxt}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{paid}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;padding:30px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<span style="width:88px;height:88px;border-radius:50%;background:#E3EFEA;display:flex;align-items:center;justify-content:center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0F5C4D" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>
+<b class="t" style="font-size:23px;font-weight:600">تم الدفع · TR26AM18</b>
+<span style="font-size:14.5px;color:#4A5761;line-height:1.8">دفعت {{due}}. المبلغ محفوظ حتى تُدخل رمز الاستلام عند وصول سيارتك، وصلتك الفاتورة الضريبية في «طلباتي».</span>
+<a href="AppTrack.dc.html" style="margin-top:auto;width:100%;height:54px;border-radius:18px;background:#0B1620;color:#FFFFFF;text-decoration:none;font-weight:700;display:flex;align-items:center;justify-content:center">تتبّع الطلب</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { m: 0, w: false, paid: false }; }
+  renderVals() {
+    const S = this.state;
+    const total = 172.5, wUsed = S.w ? Math.min(350, total) : 0, due = total - wUsed;
+    const f = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س';
+    const M = [['Apple Pay','Pay','#0B1620','#FFFFFF'],['مدى','mada','#FFFFFF','#0B4539'],['STC Pay','stc','#4F008C','#FFFFFF'],['بطاقة ائتمانية','VISA','#1A1F71','#FFFFFF']];
+    return {
+      notPaid: !S.paid, paid: S.paid, useW: S.w, wUsed: f(wUsed), due: due === 0 ? 'مغطّى بالكامل' : f(due),
+      toggleW: () => this.setState({ w: !S.w }),
+      switchSt: 'width:46px;height:28px;border-radius:14px;position:relative;flex-shrink:0;background:' + (S.w ? '#0F5C4D' : '#D5D0C4'),
+      knobSt: 'position:absolute;top:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;' + (S.w ? 'left:3px' : 'right:3px'),
+      methods: M.map((m, i) => ({ t: m[0], short: m[1], pick: () => this.setState({ m: i }),
+        logo: 'width:52px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:\'Readex Pro\',sans-serif;font-weight:700;font-size:12.5px;border:1px solid #E6E2D8;background:' + m[2] + ';color:' + m[3],
+        radio: 'width:20px;height:20px;border-radius:50%;box-sizing:border-box;' + (i === S.m ? 'border:6px solid #0F5C4D' : 'border:2px solid #A7A399'),
+        st: 'display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;font-family:inherit;cursor:pointer;color:#0B1620;width:100%;' + (i === S.m ? 'background:#FFFFFF;border:2px solid #0F5C4D' : 'background:#FFFFFF;border:1px solid #E6E2D8') })),
+      payTxt: (S.w ? 'تأكيد' : 'ادفع ' + f(due)) + (S.w ? '' : ' عبر ' + M[S.m][0]),
+      pay: () => this.setState({ paid: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

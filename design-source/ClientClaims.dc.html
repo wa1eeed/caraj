@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العميل — المطالبات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="client" active="claims" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الأسطول" page="المطالبات" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">المطالبات</h1><p style="margin:6px 0 0;color:#5A6670">أضرار أو نواقص بعد خدمة مكتملة. الصور تُقارن تلقائياً بصور الاستلام.</p></div>
+
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;overflow:hidden">
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">المطالبة</th><th class="th">الطلب</th><th class="th">المركبة</th><th class="th">الوصف</th><th class="th">المبلغ</th><th class="th">الحالة</th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3"><tr><td class="td"><b dir="ltr">{{r.code}}</b></td><td class="td" dir="ltr" style="text-align:right">{{r.order}}</td><td class="td">{{r.car}}</td><td class="td">{{r.d}}</td><td class="td">{{r.amt}}</td><td class="td"><span style="{{r.stSt}}">{{r.st}}</span></td></tr></sc-for>
+</tbody></table></div>
+</section>
+<aside class="card" style="flex:1 1 340px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">مطالبة جديدة</h2>
+<label class="lbl">الطلب<select class="inp"><option>TR26AJ88 · هيونداي إلنترا 2022 · سُلّم أمس 5:10 م</option></select></label>
+<label class="lbl">النوع<select class="inp"><option>ضرر جديد في الهيكل</option><option>نقص في الملحقات</option><option>تأخر عن الموعد</option></select></label>
+<span style="font-size:13px;font-weight:600;color:#34424C">مكان الضرر</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{zones}}" as="z" hint-placeholder-count="6"><button onClick="{{z.pick}}" style="{{z.st}}">{{z.t}}</button></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"><div style="display:flex;flex-direction:column;gap:3px"><img src="/_blob/87dde0eb6cf935068264fc2181d57d42" alt="صورة الاستلام" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px"><span class="muted">الاستلام · تلقائياً</span></div><div style="aspect-ratio:4/3;border-radius:8px;border:1.5px dashed #CFCBC0;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#5A6670;text-align:center;padding:6px">+ صورتك الحالية للضرر</div></div>
+<label class="lbl">المبلغ المطلوب<input class="inp" value="1,200 ر.س (تقدير ورشة)"></label>
+<button onClick="{{send}}" style="{{sendSt}}">{{sendTxt}}</button>
+<span class="muted">مفتوحة 48 ساعة من التسليم. يرد المزوّد خلال 48 ساعة، ثم تقرر المنصة. يُضاف التعويض كإشعار دائن على فاتورتكم.</span>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1050}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { z: { 'باب خلفي أيسر': true }, sent: false }; }
+  renderVals() {
+    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';    const CL = [['CL26AA05','TR26AM09','هيونداي إلنترا 2022','خدش في الباب الخلفي الأيسر',1200,'awaiting_provider','31 س'],['CL26AA03','TR26AK31','تويوتا كامري GLE 2024','خدش في الصدام الخلفي بعد النقل',1200,'decision','انتهت']];
+    const CST = { awaiting_provider:['بانتظار رد المزوّد','warn'], decision:['بانتظار قرار المنصة','info'], compensated:['عُوّض','ok'], rejected:['مرفوضة','bad'], responded:['ردّ المزوّد · بانتظار القرار','info'] };
+    const S = this.state;
+    const Z = ['صدام أمامي','صدام خلفي','باب أمامي أيمن','باب خلفي أيسر','مرآة','سقف'];
+    const rows = CL.filter(c => c[0] === 'CL26AA03').map(([code,order,car,d,amt,st]) => ({ code, order, car, d, amt: fmt(amt), st: CST[st][0], stSt: pill(CST[st][1]) }));
+    if (S.sent) rows.unshift({ code:'CL26AA06', order:'TR26AJ88', car:'هيونداي إلنترا 2022', d:'ضرر جديد في الهيكل', amt:'1,200 ر.س', st:'بانتظار رد المزوّد', stSt: pill('warn') });
+    return {
+      rows,
+      zones: Z.map(t => { const on = !!S.z[t]; return { t, pick: () => this.setState({ z: { ...S.z, [t]: !on } }), st: 'height:34px;padding:0 10px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;' + (on ? 'background:#FBE4DD;color:#912018;border:1px solid #E8B4A8' : 'background:#FFFFFF;color:#34424C;border:1px solid #CFCBC0') }; }),
+      send: () => this.setState({ sent: true }), sendTxt: S.sent ? '✓ أُرسلت CL26AA06' : 'إرسال المطالبة',
+      sendSt: 'height:46px;border-radius:12px;border:0;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;' + (S.sent ? 'background:#E3EFEA;color:#0B4539' : 'background:#0F5C4D;color:#FFFFFF')
+    };
+  }
+}
+</script>
+</body>
+</html>

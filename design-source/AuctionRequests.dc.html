@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مزوّد المزادات — طلبات الأفراد</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.code{font-family:'Readex Pro',sans-serif;letter-spacing:1px;font-weight:600}
+.tag{font-size:11.5px;font-weight:700;color:#6B2C85;background:#F3E8F7;border-radius:999px;padding:3px 9px;display:inline-flex;align-items:center;gap:4px}
+.ph{aspect-ratio:4/3;border-radius:10px;background:#E4E2DB;display:flex;align-items:flex-end;padding:6px;font-size:11px;color:#34424C;box-sizing:border-box}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="auction" active="listreq" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المزادات" page="طلبات الأفراد" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">طلبات الإدراج من الأفراد</h1><p style="margin:6px 0 0;color:#5A6670">طلبات وصلت من تطبيق الأفراد لعرض سياراتهم في مزاداتك. راجع الصور وحدّد موعد الفحص.</p></div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:1 1 420px;min-width:0;overflow:hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<button onClick="{{r.pick}}" style="{{r.st}}">
+<img src="{{r.img}}" alt="" style="width:88px;height:60px;border-radius:10px;object-fit:cover;flex-shrink:0">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:right">
+<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="code" dir="ltr" style="font-size:13.5px">{{r.id}}</span><span class="tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect></svg>عميل فرد</span></span>
+<b style="font-size:15px">{{r.car}}</b>
+<span style="font-size:12.5px;color:#5A6670">{{r.meta}}</span>
+</span>
+<span style="{{r.badge}}">{{r.status}}</span>
+</button>
+</sc-for>
+</section>
+
+<section class="card" style="flex:1 1 480px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="display:flex;gap:8px;align-items:center"><span class="code" dir="ltr">{{sel.id}}</span><span class="tag">عميل فرد · التطبيق</span></span><h2 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:22px;font-weight:600">{{sel.car}}</h2><span style="font-size:13.5px;color:#5A6670">{{sel.owner}} · {{sel.when}}</span></div>
+<dc-import name="Plate" letters="{{sel.l}}" digits="{{sel.d}}" format="standard" width="130" hint-size="130px,65px"></dc-import>
+</div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">
+<img src="{{sel.img}}" alt="{{sel.car}}" style="grid-column:span 4;grid-row:span 2;width:100%;height:100%;min-height:150px;object-fit:cover;border-radius:10px"><div class="ph">خلفية</div><div class="ph">يمين</div><div class="ph">داخلية</div><div class="ph">العداد</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-size:13.5px">
+<div style="background:#F4F3EF;border-radius:10px;padding:10px;display:flex;flex-direction:column"><span style="color:#5A6670">أقل سعر يقبله</span><b>{{sel.reserve}}</b></div>
+<div style="background:#F4F3EF;border-radius:10px;padding:10px;display:flex;flex-direction:column"><span style="color:#5A6670">الحالة حسب المالك</span><b>{{sel.cond}}</b></div>
+<div style="background:#F4F3EF;border-radius:10px;padding:10px;display:flex;flex-direction:column"><span style="color:#5A6670">العداد</span><b>{{sel.km}}</b></div>
+<div style="background:#F4F3EF;border-radius:10px;padding:10px;display:flex;flex-direction:column"><span style="color:#5A6670">النقل للساحة</span><b>{{sel.transport}}</b></div>
+</div>
+<sc-if value="{{sel.pending}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">موعد الفحص</b>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{slots}}" as="s" hint-placeholder-count="3"><button onClick="{{s.pick}}" style="{{s.st}}">{{s.t}}</button></sc-for></div>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-top:4px"><input type="checkbox" checked style="width:18px;height:18px">إنشاء طلب نقل مرتبط لإحضار السيارة إلى الساحة</label>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #F0EEE8;padding-top:14px">
+<button onClick="{{accept}}" style="height:46px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer">قبول وتأكيد موعد الفحص</button>
+<button onClick="{{more}}" style="height:46px;padding:0 16px;border-radius:10px;border:1px solid #DAD7CE;background:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">طلب صور إضافية</button>
+<button onClick="{{decline}}" style="height:46px;padding:0 16px;border-radius:10px;border:1px solid #F0C9C3;background:#FFFFFF;color:#912018;font-family:inherit;font-weight:600;cursor:pointer">اعتذار</button>
+</div>
+</sc-if>
+<sc-if value="{{sel.closed}}" hint-placeholder-val="{{false}}">
+<div style="{{sel.resultSt}}">{{sel.result}}</div>
+</sc-if>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 'AR26AA07', slot: 0, res: { AR26AA01: 'ok' } }; }
+  renderVals() {
+    const R = [
+      { id:'AR26AA07', img:'/_blob/87dde0eb6cf935068264fc2181d57d42', car:'هيونداي إلنترا 2022', l:'DRS', d:'8812', owner:'عبدالله الغامدي', when:'وصل قبل 3 دقائق', reserve:'42,000 ر.س', cond:'جيدة', km:'47,300 كم', transport:'نعم · من النرجس' },
+      { id:'AR26AA05', img:'/_blob/6d485106e211762173ac5fb3b6aa5a2b', car:'تويوتا كامري 2024', l:'BAN', d:'7004', owner:'سارة القحطاني', when:'أمس 8:40 م', reserve:'88,000 ر.س', cond:'ممتازة', km:'22,400 كم', transport:'لا · ستحضرها بنفسها' },
+      { id:'AR26AA03', img:'/_blob/933e76f73803321549c1c644d62843e7', car:'نيسان صني 2022', l:'KHR', d:'3381', owner:'ماجد العتيبي', when:'17 نوفمبر', reserve:'21,000 ر.س', cond:'تحتاج إصلاح', km:'138,000 كم', transport:'نعم · من الملز' },
+      { id:'AR26AA01', img:'/_blob/da36afb06c9937311bd591e342fe68ea', car:'تويوتا هايلكس 2021', l:'ZAL', d:'560', owner:'نوف الحربي', when:'15 نوفمبر', reserve:'36,500 ر.س', cond:'جيدة', km:'61,000 كم', transport:'لا' }
+    ];
+    const S = this.state;
+    const ST = { new:['جديد','background:#FBE4E2;color:#912018'], ok:['موعد فحص مؤكد','background:#E3EFEA;color:#0B4539'], more:['بانتظار صور','background:#FDF1D6;color:#6B4700'], no:['تم الاعتذار','background:#F0EEE8;color:#5A6670'] };
+    const stateOf = r => S.res[r.id] || 'new';
+    const set = v => this.setState({ res: { ...S.res, [S.sel]: v } });
+    const SL = ['السبت 22 نوفمبر · 9:00 ص','السبت · 1:00 م','الأحد 23 نوفمبر · 10:00 ص'];
+    const sel = R.find(r => r.id === S.sel), ss = stateOf(sel);
+    const res = { ok:'قُبل الطلب · موعد الفحص ' + SL[S.slot] + ' · أُشعر العميل وأُنشئ طلب نقل مرتبط', more:'أُرسل للعميل طلب صور إضافية للمقصورة والإطارات', no:'تم الاعتذار وأُشعر العميل بالسبب' };
+    return {
+      rows: R.map(r => ({ ...r, meta: r.reserve + ' · ' + r.cond + ' · ' + r.when, status: ST[stateOf(r)][0],
+        badge: 'font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;' + ST[stateOf(r)][1],
+        pick: () => this.setState({ sel: r.id }),
+        st: 'width:100%;border:0;border-bottom:1px solid #F0EEE8;font-family:inherit;color:#0E1B24;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;' + (r.id === S.sel ? 'background:#F1F7F4;box-shadow:inset -3px 0 0 #0F5C4D' : 'background:#FFFFFF') })),
+      sel: { ...sel, pending: ss === 'new', closed: ss !== 'new', result: res[ss] || '',
+        resultSt: 'border-radius:12px;padding:14px;font-weight:600;font-size:14px;' + (ST[ss] ? ST[ss][1] : '') },
+      slots: SL.map((t, i) => ({ t, pick: () => this.setState({ slot: i }), st: 'height:42px;padding:0 14px;border-radius:10px;font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer;' + (i === S.slot ? 'background:#0B1620;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#0E1B24;border:1px solid #DAD7CE') })),
+      accept: () => set('ok'), more: () => set('more'), decline: () => set('no')
+    };
+  }
+}
+</script>
+</body>
+</html>

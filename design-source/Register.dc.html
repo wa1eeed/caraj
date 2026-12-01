@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تسجيل مزوّد خدمة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.lbl{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#24323C}
+.inp{height:48px;border:1px solid #CFCBC0;border-radius:12px;padding:0 14px;font-family:inherit;font-size:15px;background:#FFFFFF;color:#0E1B24}
+.card{text-align:right;font-family:inherit;cursor:pointer;border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start;min-height:88px;width:100%}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F6F5F1;width:100%;min-height:100vh">
+<header style="background:#FFFFFF;border-bottom:1px solid #E3E1DA">
+<div style="max-width:1200px;margin:0 auto;padding:16px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+<a href="Main.dc.html" style="font-family:'Readex Pro',sans-serif;font-weight:700;font-size:22px;color:#0E1B24;text-decoration:none">مدار</a>
+<span style="color:#5A6670;font-size:14px">لديك حساب؟ <a href="Login.dc.html">سجّل الدخول</a></span>
+</div>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:40px 32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:34px">سجّل منشأتك كمزوّد خدمة</h1>
+<p style="margin:0;color:#4A5761;font-size:17px">اختر الخدمات التي تقدّمها، وتُفعَّل وحداتها في حسابك. يمكنك إضافة خدمات لاحقاً من الإعدادات.</p>
+</div>
+
+<section style="background:#FFFFFF;border:1px solid #E3E1DA;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-size:20px">1. بيانات المنشأة</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<label class="lbl">اسم المنشأة<input class="inp" value="شركة النقل الآمن للخدمات اللوجستية"></label>
+<label class="lbl">رقم السجل التجاري<input class="inp" dir="ltr" value="1010XXXXXX" style="text-align:right"></label>
+<label class="lbl">الرقم الضريبي<input class="inp" dir="ltr" value="3XXXXXXXXXXXXX3" style="text-align:right"></label>
+<label class="lbl">المدينة<select class="inp"><option>الرياض</option><option>جدة</option><option>الدمام</option></select></label>
+<label class="lbl">بريد مدير الحساب<input class="inp" dir="ltr" value="admin@company.sa" style="text-align:right"></label>
+<label class="lbl">جوال مدير الحساب<input class="inp" dir="ltr" value="+966 5X XXX XXXX" style="text-align:right"></label>
+</div>
+<p style="margin:0;color:#5A6670;font-size:14px">صاحب هذا البريد يصبح مدير المنشأة، ويستطيع إضافة فريقه ومنحهم الصلاحيات.</p>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E3E1DA;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:20px">2. الخدمات التي تقدّمها</h2><span style="color:#5A6670;font-size:14px">اختر خدمة واحدة أو أكثر</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+<sc-for list="{{mods}}" as="m" hint-placeholder-count="4">
+<sc-if value="{{m.on}}" hint-placeholder-val="{{false}}">
+<button class="card" aria-pressed="true" onClick="{{m.toggle}}" style="background:#E3EFEA;border:2px solid #0F5C4D;color:#0E1B24">
+<span style="width:24px;height:24px;border-radius:7px;background:#0F5C4D;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span>
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:700;font-size:17px">{{m.t}}</span><span style="color:#34424C;font-size:14px;line-height:1.6">{{m.d}}</span></span>
+</button>
+</sc-if>
+<sc-if value="{{m.off}}" hint-placeholder-val="{{true}}">
+<button class="card" aria-pressed="false" onClick="{{m.toggle}}" style="background:#FFFFFF;border:2px solid #E3E1DA;color:#0E1B24">
+<span style="width:24px;height:24px;border-radius:7px;border:2px solid #A7A399;box-sizing:border-box;flex-shrink:0"></span>
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:700;font-size:17px">{{m.t}}</span><span style="color:#5A6670;font-size:14px;line-height:1.6">{{m.d}}</span></span>
+</button>
+</sc-if>
+</sc-for>
+</div>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E3E1DA;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:20px">3. نموذج رسوم المنصة</h2><span style="color:#5A6670;font-size:14px">الخيارات المعروضة يحددها مشرف المنصة</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="2">
+<sc-if value="{{p.on}}" hint-placeholder-val="{{false}}">
+<button class="card" aria-pressed="true" onClick="{{p.pick}}" style="flex-direction:column;background:#0E1B24;color:#FFFFFF;border:2px solid #0E1B24">
+<span style="font-weight:700;font-size:18px">{{p.t}}</span>
+<span style="font-family:'Readex Pro',sans-serif;font-size:30px;font-weight:700;color:#F2B33D">{{p.price}}</span>
+<span style="color:#C3CDD4;font-size:14px;line-height:1.6">{{p.d}}</span>
+</button>
+</sc-if>
+<sc-if value="{{p.off}}" hint-placeholder-val="{{true}}">
+<button class="card" aria-pressed="false" onClick="{{p.pick}}" style="flex-direction:column;background:#FFFFFF;color:#0E1B24;border:2px solid #E3E1DA">
+<span style="font-weight:700;font-size:18px">{{p.t}}</span>
+<span style="font-family:'Readex Pro',sans-serif;font-size:30px;font-weight:700;color:#0F5C4D">{{p.price}}</span>
+<span style="color:#5A6670;font-size:14px;line-height:1.6">{{p.d}}</span>
+</button>
+</sc-if>
+</sc-for>
+</div>
+<p style="margin:0;color:#5A6670;font-size:14px">الأسعار غير شاملة ضريبة القيمة المضافة. الرسوم منفصلة عن أسعار خدماتك التي يدفعها العملاء.</p>
+</section>
+<section style="background:#FFFFFF;border:1px solid #E3E1DA;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:20px">4. المستندات والتحقق</h2><span style="font-size:14px;font-weight:700;color:#0F5C4D">{{docsDone}} من {{docsTotal}} مرفوعة</span></div>
+<p style="margin:0;color:#5A6670;font-size:14px;line-height:1.7">يُتحقق من السجل التجاري والعنوان الوطني آلياً، وتراجع بقية المستندات يدوياً خلال يوم عمل.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="7">
+<button onClick="{{d.toggle}}" aria-pressed="{{d.up}}" style="{{d.st}}">
+<span style="{{d.ic}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="{{d.path}}"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:right"><b style="font-size:14px">{{d.t}}</b><span style="font-size:12.5px;color:#5A6670">{{d.s}}</span></span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E3E1DA;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:20px">5. العقد الإلكتروني</h2>
+<div style="background:#F6F5F1;border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.9;color:#34424C;max-height:150px;overflow:hidden">
+<b>اتفاقية تقديم الخدمات عبر منصة مدار</b><br>
+1. يلتزم المزوّد بالأسعار المعلنة في إعدادات التسعير وقت إنشاء الطلب.<br>
+2. تُحفظ مبالغ الطلبات لدى المنصة حتى تأكيد المستلم برمز التحقق، وتُسوّى أسبوعياً بعد خصم رسوم المنصة والمطالبات المعتمدة.<br>
+3. يتحمّل المزوّد الأضرار الثابتة بمقارنة صور الاستلام والتسليم وفق سياسة المطالبات.<br>
+4. يلتزم المزوّد بتأمين ساري على المركبات المنقولة أو المخزّنة طوال مدة الخدمة.
+</div>
+<button onClick="{{accept}}" aria-pressed="{{accepted}}" style="{{accSt}}"><span style="{{accBox}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span>أوافق على الاتفاقية، والتوقيع عبر النفاذ الوطني باسم المفوّض بالتوقيع</button>
+</section>
+</div>
+
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="background:#FFFFFF;border:1px solid #E3E1DA;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:18px">قائمة حسابك بعد التفعيل</h2>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="padding:10px 12px;border-radius:10px;background:#F6F5F1;font-weight:600">الرئيسية</span>
+<sc-for list="{{enabled}}" as="e" hint-placeholder-count="2">
+<span style="padding:10px 12px;border-radius:10px;background:#E3EFEA;color:#0B4539;font-weight:600">{{e.menu}}</span>
+</sc-for>
+<span style="padding:10px 12px;border-radius:10px;background:#F6F5F1;font-weight:600">الفريق والصلاحيات</span>
+<span style="padding:10px 12px;border-radius:10px;background:#F6F5F1;font-weight:600">إعدادات التسعير</span>
+<span style="padding:10px 12px;border-radius:10px;background:#F6F5F1;font-weight:600">الفواتير والمدفوعات</span>
+</div>
+<div style="border-top:1px solid #E3E1DA;padding-top:14px;display:flex;justify-content:space-between"><span style="color:#5A6670">نموذج الرسوم</span><span style="font-weight:700">{{planName}}</span></div>
+<sc-if value="{{canSubmit}}" hint-placeholder-val="{{false}}"><a href="RegisterStatus.dc.html" style="height:52px;border-radius:12px;background:#0F5C4D;color:#FFFFFF;font-weight:700;font-size:16px;text-decoration:none;display:flex;align-items:center;justify-content:center">إرسال طلب التسجيل</a></sc-if>
+<sc-if value="{{cantSubmit}}" hint-placeholder-val="{{true}}"><span style="height:52px;border-radius:12px;background:#E3E1DA;color:#34424C;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center">{{submitHint}}</span></sc-if>
+<span style="color:#5A6670;font-size:13px;line-height:1.6">يُراجع مشرف المنصة المستندات ويفعّل الحساب بعد اعتمادها جميعاً. تصلك النتيجة برسالة نصية وبريد.</span>
+</div>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { on: { t: true, s: true, a: false, o: false }, plan: 'order', up: { cr: true, vat: true, na: true }, accepted: false }; }
+  renderVals() {
+    const defs = [
+      { k:'t', t:'نقل المركبات', d:'ناقلات وسائقون وتسعير بين المدن', menu:'طلبات النقل · السائقون والشاحنات' },
+      { k:'s', t:'تخزين المركبات', d:'مستودعات وجرد ومواقع داخلية', menu:'المستودعات · المركبات المخزّنة' },
+      { k:'a', t:'المزادات', d:'إدراج المركبات وإدارة المزايدات', menu:'المزادات والإدراجات' },
+      { k:'o', t:'نقل الملكية', d:'استقبال طلبات نقل الملكية ومتابعتها', menu:'طلبات نقل الملكية' }
+    ];
+    const on = this.state.on;
+    const plans = [
+      { k:'order', t:'رسوم لكل طلب', price:'15 ر.س', d:'تُخصم عن كل طلب مكتمل. مناسب للبداية أو للحجم المتغيّر.' },
+      { k:'monthly', t:'اشتراك شهري ثابت', price:'1,200 ر.س', d:'مبلغ ثابت شهرياً دون رسوم على الطلبات.' }
+    ];
+    const up = this.state.up;
+    const docDefs = [
+      ['cr','السجل التجاري','تحقق آلي من وزارة التجارة'],
+      ['vat','شهادة ضريبة القيمة المضافة','PDF من هيئة الزكاة'],
+      ['na','العنوان الوطني','تحقق آلي من سبل'],
+      ['iban','خطاب الآيبان','مختوم من البنك باسم المنشأة'],
+      ['ins','وثيقة التأمين','تأمين البضائع المنقولة أو المخزّنة'],
+      ['sig','هوية المفوّض بالتوقيع','هوية وطنية أو إقامة سارية'],
+      ['auth','خطاب التفويض','إن لم يكن المفوّض مالك المنشأة']
+    ];
+    const docs = docDefs.map(([k,t,s0]) => { const u = !!up[k]; return { t, up: u, s: u ? 'تم الرفع · ' + s0 : s0,
+      path: u ? 'M5 12l4 4 10-10' : 'M12 16V4M7 9l5-5 5 5M4 20h16',
+      st: 'display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;cursor:pointer;font-family:inherit;color:#0E1B24;min-height:64px;' + (u ? 'background:#F1F7F4;border:1px solid #B9D6CB' : 'background:#FFFFFF;border:1.5px dashed #CFCBC0'),
+      ic: 'width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;' + (u ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#F0EEE8;color:#34424C'),
+      toggle: () => this.setState({ up: { ...up, [k]: !u } }) }; });
+    const done = docs.filter(d => d.up).length;
+    const acc = this.state.accepted;
+    const can = done === docs.length && acc;
+    return {
+      docs, docsDone: done, docsTotal: docs.length, accepted: acc,
+      accept: () => this.setState({ accepted: !acc }),
+      accSt: 'display:flex;align-items:center;gap:12px;text-align:right;padding:14px 16px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:600;color:#0E1B24;' + (acc ? 'background:#F1F7F4;border:1px solid #B9D6CB' : 'background:#FFFFFF;border:1px solid #CFCBC0'),
+      accBox: 'width:22px;height:22px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;' + (acc ? 'background:#0F5C4D' : 'background:#FFFFFF;border:1.5px solid #A7A399'),
+      canSubmit: can, cantSubmit: !can,
+      submitHint: done < docs.length ? 'أكمل المستندات (' + done + '/' + docs.length + ')' : 'وافق على العقد للإرسال',
+      mods: defs.map(m => ({ ...m, on: !!on[m.k], off: !on[m.k], toggle: () => this.setState({ on: { ...on, [m.k]: !on[m.k] } }) })),
+      enabled: defs.filter(m => on[m.k]),
+      plans: plans.map(p => ({ ...p, on: this.state.plan === p.k, off: this.state.plan !== p.k, pick: () => this.setState({ plan: p.k }) })),
+      planName: plans.find(p => p.k === this.state.plan).t
+    };
+  }
+}
+</script>
+</body>
+</html>

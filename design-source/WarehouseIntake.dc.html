@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المستودع — جرد الدخول</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.h{margin:0;font-size:16px}
+.zone{position:absolute;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.shot{aspect-ratio:4/3;border-radius:10px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;padding:0}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="storage" active="intake" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="بانتظار الاستلام" page="جرد دخول · ST26AC31" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:18px">
+<div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<img src="/_blob/e707456bcb8a495925d826341bb0492d" alt="نيسان باترول" style="width:120px;height:76px;border-radius:12px;object-fit:cover">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:18px">نيسان باترول LE 2021 · دفع رباعي</b><span style="color:#5A6670;font-size:13.5px">تأمين الخليج · ST26AC31 · باقة مميّز شهرية · وصلت مع ناقلات الحجاز 2:14 م</span></div>
+<dc-import name="Plate" letters="NTR" digits="219" format="standard" width="110" hint-size="110px,55px"></dc-import>
+</div>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap" aria-label="خطوات الجرد">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><span style="{{s.st}}"><span style="{{s.num}}">{{s.n}}</span>{{s.t}}</span></sc-for>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<p class="h"><b>1. المطابقة</b></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+<button onClick="{{tVin}}" style="{{vinSt}}"><span>رقم الهيكل يطابق الطلب</span><span dir="ltr" style="font-family:'Readex Pro',sans-serif;font-size:12.5px">JN8AY2NE9M9381102</span></button>
+<button onClick="{{tPlate}}" style="{{plateSt}}"><span>اللوحة تطابق الطلب</span><span dir="ltr" style="font-family:'Readex Pro',sans-serif;font-size:12.5px">NTR 219</span></button>
+</div>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<p class="h"><b>2. الفحص</b> <span style="font-weight:400;font-size:13px;color:#5A6670">· اضغط لتبديل الحالة</span></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="10"><button onClick="{{c.toggle}}" style="{{c.st}}"><span>{{c.t}}</span><b>{{c.v}}</b></button></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">قراءة العداد (كم)<input value="96,412" style="height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">مستوى الوقود<select style="height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:15px"><option>نصف خزان</option><option>ربع</option><option>ممتلئ</option></select></label>
+</div>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 240px;display:flex;flex-direction:column;gap:10px"><p class="h"><b>3. الأضرار</b></p><span style="font-size:13px;color:#5A6670">اضغط على الجزء لتسجيل ضرر. تُحفظ مع صورة مقرّبة.</span>
+<div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{dmgList}}" as="d" hint-placeholder-count="2"><span style="display:flex;align-items:center;gap:8px;font-size:13.5px"><span style="width:10px;height:10px;border-radius:50%;background:#D4502F"></span>{{d.t}}</span></sc-for><sc-if value="{{noDmg}}" hint-placeholder-val="{{false}}"><span style="font-size:13.5px;color:#0B6B4F;font-weight:600">لا أضرار مسجّلة</span></sc-if></div></div>
+<div style="position:relative;width:220px;height:300px;flex-shrink:0" role="group" aria-label="مخطط المركبة">
+<svg aria-hidden="true" width="220" height="300" viewBox="0 0 220 300" style="position:absolute;inset:0"><rect x="40" y="10" width="140" height="280" rx="48" fill="#F4F3EF" stroke="#A7A399" stroke-width="2"></rect><path d="M54 82h112M54 222h112" stroke="#A7A399" stroke-width="2"></path></svg>
+<sc-for list="{{zones}}" as="z" hint-placeholder-count="7"><button class="zone" aria-pressed="{{z.on}}" onClick="{{z.toggle}}" style="{{z.st}}">{{z.t}}</button></sc-for>
+</div>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<p class="h"><b>4. الصور</b> <span style="font-weight:400;font-size:13px;color:#5A6670">· {{shotN}} من 8 إلزامية</span></p>
+<div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px">
+<sc-for list="{{shots}}" as="s" hint-placeholder-count="8"><button class="shot" onClick="{{s.toggle}}" aria-label="{{s.label}}" style="{{s.st}}"><sc-if value="{{s.on}}" hint-placeholder-val="{{false}}"><img src="/_blob/e707456bcb8a495925d826341bb0492d" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{s.off}}" hint-placeholder-val="{{true}}"><span>＋</span><span>{{s.t}}</span></sc-if></button></sc-for>
+</div>
+</section>
+</div>
+
+<aside class="card" style="flex:1 1 300px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px;position:sticky;top:20px">
+<p class="h"><b>5. الموقع داخل المستودع</b></p>
+<div style="display:flex;align-items:center;gap:12px"><span style="background:#0B1620;color:#F2B33D;border-radius:12px;padding:10px 16px;font-family:'Readex Pro',sans-serif;font-size:26px;font-weight:600" dir="ltr">C-07</span><span style="font-size:13.5px;color:#5A6670">مقترح آلياً: منطقة الدفع الرباعي، مظلّة مغطاة حسب الباقة</span></div>
+<a href="WarehouseBays.dc.html" style="font-size:13.5px;font-weight:600">اختيار موقع آخر من الخريطة</a>
+<div style="border-top:1px solid #F0EEE8;padding-top:12px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">المطابقة</span><b>{{sumMatch}}</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">ملاحظات الفحص</span><b>{{sumIssues}}</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">الأضرار</span><b>{{sumDmg}}</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5A6670">الصور</span><b>{{shotN}} / 8</b></div>
+</div>
+<button onClick="{{confirm}}" style="{{confirmSt}}">{{confirmTxt}}</button>
+<span style="font-size:12.5px;color:#5A6670">عند التأكيد يبدأ احتساب التخزين، ويصل للعميل تقرير الجرد بالصور، ويُغلق طلب النقل للناقل.</span>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { vin: true, plate: false, chk: { 4: true }, dmg: { rl: true }, shots: [true,true,true,true,true,false,false,false], done: false }; }
+  renderVals() {
+    const S = this.state;
+    const C = ['المفاتيح (2)','الاستمارة','الإطار الاحتياطي','الزجاج','الإطارات','الأنوار','المقصورة','المرايا','عدّة الرفع','أغراض شخصية'];
+    const Z = [['front','الأمام','left:66px;top:12px;width:88px;height:40px'],['hood','الكبوت','left:66px;top:56px;width:88px;height:30px'],['roof','السقف','left:72px;top:110px;width:76px;height:80px'],['fl','يسار أمام','left:4px;top:70px;width:52px;height:60px'],['fr','يمين أمام','left:164px;top:70px;width:52px;height:60px'],['rl','يسار خلف','left:4px;top:170px;width:52px;height:60px'],['rr','يمين خلف','left:164px;top:170px;width:52px;height:60px'],['rear','الخلف','left:66px;top:248px;width:88px;height:40px']];
+    const names = ['أمامية','خلفية','يمين','يسار','العداد','المقصورة','الصندوق','الأضرار'];
+    const issues = Object.keys(S.chk).filter(k => S.chk[k]).length;
+    const dmg = Z.filter(z => S.dmg[z[0]]);
+    const n = S.shots.filter(Boolean).length;
+    const ready = S.vin && S.plate && n === 8;
+    const step = !(S.vin && S.plate) ? 0 : n < 8 ? 3 : 4;
+    const box = (on, warn) => 'display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;font-family:inherit;font-size:14px;cursor:pointer;text-align:right;' + (on ? 'background:#F1F7F4;border:1px solid #0F5C4D;color:#0B4539' : warn ? 'background:#FDF6E7;border:1px solid #E0A526;color:#6B4700' : 'background:#FFFFFF;border:1.5px dashed #A7A399;color:#34424C');
+    return {
+      steps: ['المطابقة','الفحص','الأضرار','الصور','الموقع'].map((t, i) => ({ t, n: i + 1,
+        st: 'display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 8px;border-radius:999px;font-size:13.5px;font-weight:600;' + (i < step ? 'background:#E3EFEA;color:#0B4539' : i === step ? 'background:#0B1620;color:#FFFFFF' : 'background:#FFFFFF;color:#5A6670;border:1px solid #E6E4DE'),
+        num: 'width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;' + (i === step ? 'background:#F2B33D;color:#0B1620' : 'background:rgba(0,0,0,0.06)') })),
+      tVin: () => this.setState({ vin: !S.vin }), tPlate: () => this.setState({ plate: !S.plate }),
+      vinSt: box(S.vin), plateSt: box(S.plate),
+      checks: C.map((t, i) => ({ t, v: S.chk[i] ? 'ملاحظة' : 'سليم', toggle: () => this.setState({ chk: { ...S.chk, [i]: !S.chk[i] } }), st: box(!S.chk[i], S.chk[i]).replace('dashed #A7A399', 'solid #E6E4DE') })),
+      zones: Z.map(([k, t, pos]) => ({ t, on: !!S.dmg[k], toggle: () => this.setState({ dmg: { ...S.dmg, [k]: !S.dmg[k] } }),
+        st: pos + ';' + (S.dmg[k] ? 'background:#D4502F;color:#FFFFFF;border:0' : 'background:rgba(255,255,255,0.8);color:#34424C;border:1px dashed #A7A399') })),
+      dmgList: dmg.map(z => ({ t: z[1] + ' · خدش سطحي' })), noDmg: dmg.length === 0,
+      shots: names.map((t, i) => ({ t, on: S.shots[i], off: !S.shots[i], label: (S.shots[i] ? 'إعادة التقاط ' : 'التقاط ') + t,
+        toggle: () => { const s = S.shots.slice(); s[i] = !s[i]; this.setState({ shots: s }); },
+        st: S.shots[i] ? 'border:0;background:#E4E2DB' : 'border:1.5px dashed #A7A399;background:#FFFFFF;color:#5A6670' })),
+      shotN: n,
+      sumMatch: S.vin && S.plate ? 'مطابقة ✓' : 'غير مكتملة', sumIssues: issues ? issues + ' ملاحظة' : 'لا يوجد', sumDmg: dmg.length ? dmg.length + ' موضع' : 'لا يوجد',
+      confirm: () => { if (ready) this.setState({ done: true }); },
+      confirmTxt: S.done ? 'دخلت C-07 · أُرسل التقرير للعميل' : ready ? 'تأكيد الدخول' : 'أكمل المطابقة والصور',
+      confirmSt: 'height:50px;border-radius:12px;border:0;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;' + (S.done ? 'background:#E3EFEA;color:#0B4539' : ready ? 'background:#0F5C4D;color:#FFFFFF' : 'background:#E6E4DE;color:#5A6670')
+    };
+  }
+}
+</script>
+</body>
+</html>

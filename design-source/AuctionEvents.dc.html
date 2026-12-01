@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مزوّد المزادات — إنشاء المزادات ونتائجها</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:11px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:11px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="auction" active="events" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="المزادات" page="إنشاء المزادات ونتائجها" action="" action-href="#" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">المزادات</h1>
+<div role="tablist" style="display:flex;gap:4px;background:#FFFFFF;border:1px solid #E6E4DE;border-radius:12px;padding:4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button role="tab" onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for>
+</div>
+</div>
+
+<sc-if value="{{isNew}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 520px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:17px">مزاد جديد</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label class="lbl">اسم المزاد<input class="inp" value="مزاد سيارات ديسمبر"></label>
+<label class="lbl">المدينة والساحة<select class="inp"><option>الرياض · ساحة مزادات الخليج</option></select></label>
+<label class="lbl">يبدأ<input class="inp" value="5 ديسمبر · 7:00 م"></label>
+<label class="lbl">ينتهي<input class="inp" value="7 ديسمبر · 9:00 م"></label>
+<label class="lbl">عربون المشاركة<input class="inp" value="2,000 ر.س"></label>
+<label class="lbl">عمولة البيع على البائع<input class="inp" value="2 %"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;font-size:14px">
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked style="width:18px;height:18px">تقرير فحص إلزامي لكل سيارة</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked style="width:18px;height:18px">تمديد دقيقتين عند المزايدة في آخر دقيقة</label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked style="width:18px;height:18px">يظهر للأفراد في التطبيق</label>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:15px">السيارات المدرجة <span style="font-weight:500;color:#5A6670">· {{picked}} مختارة</span></b>
+<sc-for list="{{cars}}" as="c" hint-placeholder-count="4"><button onClick="{{c.toggle}}" aria-pressed="{{c.on}}" style="{{c.st}}"><img src="{{c.img}}" alt="" style="width:72px;height:48px;border-radius:8px;object-fit:cover"><span style="flex:1;display:flex;flex-direction:column;text-align:right"><b style="font-size:14px">{{c.name}}</b><span style="font-size:12.5px;color:#5A6670">{{c.src}} · أقل سعر {{c.reserve}}</span></span><span style="{{c.box}}">{{c.mark}}</span></button></sc-for>
+</div>
+<button style="height:48px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;cursor:pointer;align-self:flex-start;padding:0 24px">جدولة المزاد ونشره</button>
+</section>
+<aside class="card" style="flex:1 1 300px;min-width:0;padding:18px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px">جدول المزادات</h2>
+<div style="padding:12px;border-radius:12px;background:#FBE4E2;display:flex;flex-direction:column;gap:2px"><b>مزاد سيارات نوفمبر</b><span style="font-size:13px;color:#912018">مباشر الآن · ينتهي 21 نوفمبر 9 م</span></div>
+<div style="padding:12px;border-radius:12px;background:#F4F3EF;display:flex;flex-direction:column;gap:2px"><b>مزاد الأساطيل · تأمين الخليج</b><span style="font-size:13px;color:#5A6670">28 نوفمبر · 64 سيارة · خاص بالتجار</span></div>
+<div style="padding:12px;border-radius:12px;background:#F4F3EF;display:flex;flex-direction:column;gap:2px"><b>مزاد أكتوبر</b><span style="font-size:13px;color:#5A6670">انتهى · بيع 37 من 45</span></div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{isRes}}" hint-placeholder-val="{{false}}">
+<section class="card" style="overflow:hidden">
+<div style="padding:16px 20px;border-bottom:1px solid #F0EEE8;display:flex;gap:20px;flex-wrap:wrap;align-items:center"><h2 style="margin:0;font-size:17px">نتائج مزاد أكتوبر</h2><span style="font-size:14px;color:#5A6670">بيع 37 من 45 · إجمالي 2.31 مليون ر.س · عمولاتك 46,200 ر.س</span></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+<thead><tr><th class="th">السيارة</th><th class="th">البائع</th><th class="th">سعر البيع</th><th class="th">المشتري</th><th class="th">السداد</th><th class="th">ما بعد البيع</th></tr></thead>
+<tbody>
+<tr><td class="td" style="font-weight:600">كامري GLE 2023</td><td class="td">شركة الأفق</td><td class="td">78,250 ر.س</td><td class="td">مزايد #2210 · فرد</td><td class="td"><span style="color:#0B6B4F;font-weight:600">مسدّد</span></td><td class="td">نقل الملكية OT26AA36 ✓ · خرجت من المستودع</td></tr>
+<tr><td class="td" style="font-weight:600">هايلكس 2021</td><td class="td">فرد · التطبيق</td><td class="td">52,100 ر.س</td><td class="td">معرض النخبة</td><td class="td"><span style="color:#0B6B4F;font-weight:600">مسدّد</span></td><td class="td">نقل الملكية جارٍ · طلب نقل TR26AL20</td></tr>
+<tr><td class="td" style="font-weight:600">سوناتا 2020</td><td class="td">تأمين الخليج</td><td class="td">33,900 ر.س</td><td class="td">مزايد #1874 · فرد</td><td class="td"><span style="color:#912018;font-weight:600">تأخر 48 ساعة · صودر العربون</span></td><td class="td"><button style="height:34px;padding:0 12px;border-radius:8px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:600;cursor:pointer">عرضها على المزايد الثاني</button></td></tr>
+<tr><td class="td" style="font-weight:600">باترول 2019</td><td class="td">شركة الأفق</td><td class="td">لم تبلغ أقل سعر</td><td class="td">—</td><td class="td">—</td><td class="td">تُدرج في المزاد القادم بموافقة البائع</td></tr>
+</tbody></table></div>
+</section>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { t: 'new', on: { 0: true, 1: true } }; }
+  renderVals() {
+    const S = this.state;
+    const C = [
+      ['هيونداي إلنترا 2022','فرد · AR26AA07 · فُحصت','42,000 ر.س','/_blob/87dde0eb6cf935068264fc2181d57d42'],
+      ['تويوتا كامري 2024','فرد · AR26AA05 · فُحصت','88,000 ر.س','/_blob/6d485106e211762173ac5fb3b6aa5a2b'],
+      ['نيسان صني 2022','تأمين الخليج · مستودع السلي','24,000 ر.س','/_blob/933e76f73803321549c1c644d62843e7'],
+      ['تويوتا هايلكس 2022','شركة الأفق · مستودع السلي','46,000 ر.س','/_blob/da36afb06c9937311bd591e342fe68ea']
+    ];
+    const T = [['new','مزاد جديد'],['res','النتائج وما بعد البيع']];
+    return {
+      tabs: T.map(([k, t]) => ({ t, pick: () => this.setState({ t: k }), st: 'height:36px;padding:0 14px;border-radius:8px;border:0;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;' + (k === S.t ? 'background:#0E1B24;color:#FFFFFF' : 'background:transparent;color:#34424C') })),
+      isNew: S.t === 'new', isRes: S.t === 'res',
+      picked: Object.values(S.on).filter(Boolean).length,
+      cars: C.map((c, i) => { const on = !!S.on[i]; return { name:c[0], src:c[1], reserve:c[2], img:c[3], on, mark: on ? '✓' : '',
+        toggle: () => this.setState({ on: { ...S.on, [i]: !on } }),
+        box: 'width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;' + (on ? 'background:#0F5C4D;color:#FFFFFF' : 'border:2px solid #A7A399;box-sizing:border-box'),
+        st: 'display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-family:inherit;cursor:pointer;width:100%;color:#0E1B24;' + (on ? 'background:#F1F7F4;border:1px solid #0F5C4D' : 'background:#FFFFFF;border:1px solid #E6E4DE') }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

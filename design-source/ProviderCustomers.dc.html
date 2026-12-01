@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المزوّد — العملاء</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#0F5C4D}a:hover{color:#0B4539}
+.card{background:#FFFFFF;border:1px solid #E6E4DE;border-radius:16px;box-shadow:0 1px 2px rgba(14,27,36,0.04)}
+.th{text-align:right;font-size:12px;color:#5A6670;font-weight:600;padding:12px 14px;border-bottom:1px solid #E6E4DE;background:#FAFAF8;white-space:nowrap}
+.td{padding:12px 14px;border-bottom:1px solid #F0EEE8;font-size:14px;white-space:nowrap}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#34424C}
+.inp{height:44px;border:1px solid #CFCBC0;border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px;background:#FFFFFF;color:#0E1B24}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:0;background:#0F5C4D;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn2{height:44px;padding:0 16px;border-radius:10px;border:1px solid #CFCBC0;background:#FFFFFF;color:#0E1B24;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.h2{margin:0;font-size:17px}
+.muted{color:#5A6670;font-size:13px}
+.t{font-family:'Readex Pro',sans-serif}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;color:#0E1B24;background:#F4F3EF;width:100%;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 264px;max-width:100%;background:#0B1620"><dc-import name="Sidebar" portal="provider" active="customers" hint-size="100%,900px"></dc-import></aside>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" section="الطلبات" page="العملاء" action="+ طلب يدوي" action-href="ProviderNewOrder.dc.html" hint-size="100%,68px"></dc-import>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-family:'Readex Pro',sans-serif;font-size:28px;font-weight:600">العملاء</h1><p style="margin:6px 0 0;color:#5A6670">كل من تخدمهم: شركات مسجّلة في مدار، شركات غير مسجّلة، وأفراد. الطلبات اليدوية تُربط بحساباتهم إن انضموا.</p></div>
+
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card" style="padding:16px;display:flex;flex-direction:column;gap:4px"><span class="muted">{{k.t}}</span><b class="t" style="font-size:24px;font-weight:600">{{k.v}}</b><span class="muted">{{k.s}}</span></div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" style="flex:999 1 560px;min-width:0;overflow:hidden">
+<div style="padding:14px 18px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #F0EEE8"><sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button onClick="{{f.pick}}" style="{{f.st}}">{{f.t}}</button></sc-for></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="th">العميل</th><th class="th">النوع</th><th class="th">التحقق</th><th class="th">مركبات لديك</th><th class="th">مستحق</th><th class="th">في مدار</th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><tr onClick="{{r.pick}}" style="{{r.rowSt}}"><td class="td"><b>{{r.t}}</b><br><span class="muted" dir="ltr">{{r.id}}</span></td><td class="td"><span style="{{r.typeSt}}">{{r.type}}</span></td><td class="td">{{r.ver}}</td><td class="td">{{r.cars}}</td><td class="td">{{r.due}}</td><td class="td"><span style="{{r.joinSt}}">{{r.join}}</span></td></tr></sc-for>
+</tbody></table></div>
+</section>
+<aside class="card" style="flex:1 1 320px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:10px">
+<b class="t" style="font-size:18px;font-weight:600">{{sel.t}}</b><span class="muted">{{sel.contact}}</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="background:#FAFAF8;border-radius:10px;padding:10px"><span class="muted">مركبات لديك</span><br><b>{{sel.cars}}</b></div>
+<div style="background:#FAFAF8;border-radius:10px;padding:10px"><span class="muted">مستحق</span><br><b>{{sel.due}}</b></div>
+</div>
+<span style="font-size:13px;font-weight:700">المركبات</span>
+<sc-for list="{{sel.list}}" as="v" hint-placeholder-count="2"><div style="display:flex;justify-content:space-between;font-size:13.5px;border-bottom:1px solid #F0EEE8;padding-bottom:6px"><span>{{v.t}}</span><span class="muted">{{v.d}}</span></div></sc-for>
+<span class="muted" style="line-height:1.7">{{sel.note}}</span>
+<a href="ProviderNewOrder.dc.html" class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none">طلب جديد لهذا العميل</a>
+<sc-if value="{{sel.canInvite}}" hint-placeholder-val="{{true}}"><button onClick="{{invite}}" class="btn2">{{inviteTxt}}</button></sc-if>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: 'all', sel: 1, invited: {} }; }
+  renderVals() {
+    const tone = k => ({ ok:'background:#E3EFEA;color:#0B4539', warn:'background:#FDF1D6;color:#6B4700', bad:'background:#FBE4DD;color:#912018', info:'background:#E7EEFA;color:#1D4A8C', pur:'background:#F3E8F7;color:#6B2C85', neu:'background:#F0EEE8;color:#34424C' }[k]);
+    const pill = k => 'font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;' + tone(k);
+    const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
+    const S = this.state;
+    const R = [
+      ['شركة الأفق لتأجير السيارات','CO26AB02','reg','واثق ✓',11,'آجل · فاتورة شهرية','joined','نورة السبيعي · مديرة العمليات',[['كامري 2024 · B-12','يومي منذ 12 نوفمبر'],['توسان 2023 · C-04','بيع مزاد · بانتظار المشتري']],'تصلهم طلباتك اليدوية للتأكيد قبل الاحتساب.'],
+      ['مؤسسة الريان لتأجير السيارات','EX-0007','ext','واثق ✓',4,'2,415 ر.س','invited','ماجد السبيعي · +966 55 ••• 1182',[['إلنترا 2022 · A-03','شهري منذ 3 نوفمبر'],['أكسنت 2021 · A-04','شهري منذ 3 نوفمبر']],'غير مسجّلة. أُرسلت دعوة 3 نوفمبر. فواتيرها إلكترونية برقمها الضريبي.'],
+      ['سلطان بن فهد العنزي','EX-0011','ind','رمز تحقق ✓',1,'—','none','+966 50 ••• 2093',[['إلنترا 2022 · RKB 7340','طلب اليوم · بانتظار الجرد']],'وافق برمز تحقق اليوم 09:42. الدفع عند الخروج.'],
+      ['عبدالله الغامدي','US26AB12','ind_reg','نفاذ ✓',1,'—','joined','مستخدم تطبيق مدار',[['توسان 2023 · C-03','باقة مميّز · تنتهي 2 ديسمبر']],'يدير تخزينه من التطبيق.'],
+      ['ورشة الجزيرة للصيانة','EX-0004','ext','لم يُتحقق',2,'960 ر.س','none','أحمد الدوسري · +966 56 ••• 4420',[['هايلكس 2019 · D-02','يومي منذ 1 نوفمبر']],'سجلها التجاري لم يُتحقق بعد: لا تصدر لها فاتورة ضريبية B2B حتى التحقق.'],
+      ['تأمين الخليج','CO26AA05','reg','واثق ✓',6,'آجل · فاتورة شهرية','joined','إدارة المطالبات',[['صني 2022 · B-07','تقدير أضرار']],'']
+    ];
+    const TY = { reg:['شركة مسجّلة','ok'], ext:['شركة غير مسجّلة','warn'], ind:['فرد (يدوي)','pur'], ind_reg:['فرد · التطبيق','info'] };
+    const J = { joined:['مسجّل','ok'], invited:['دعوة مُرسلة','info'], none:['لم يُدعَ','neu'] };
+    const F = [['all','الكل'],['reg','الشركات المسجّلة'],['ext','غير المسجّلة'],['ind','الأفراد']];
+    const vis = R.map((r, i) => ({ r, i })).filter(x => S.f === 'all' || x.r[2] === S.f || (S.f === 'ind' && x.r[2] === 'ind_reg'));
+    const c = R[S.sel]; const inv = S.invited[S.sel];
+    const join = k => inv && k === 'none' ? 'invited' : k;
+    return {
+      kpis: [ { t:'عملاء نشطون', v:'48', s:'منهم 14 غير مسجّلين' }, { t:'مركبات لعملاء يدويين', v:'23', s:'من 212 في المستودع' }, { t:'مستحقات غير مسجّلين', v:'8,940 ر.س', s:'3 فواتير متأخرة' }, { t:'انضموا بعد الدعوة', v:'6', s:'آخر 90 يوماً' } ],
+      filters: F.map(([k,t]) => ({ t, pick: () => this.setState({ f: k }), st: 'height:34px;padding:0 12px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;' + (S.f === k ? 'background:#0E1B24;color:#FFFFFF;border:1px solid #0E1B24' : 'background:#FFFFFF;color:#34424C;border:1px solid #CFCBC0') })),
+      rows: vis.map(({ r, i }) => { const jk = i === S.sel ? join(r[6]) : (S.invited[i] && r[6] === 'none' ? 'invited' : r[6]); return { t: r[0], id: r[1], type: TY[r[2]][0], typeSt: pill(TY[r[2]][1]), ver: r[3], cars: r[4], due: r[5], join: J[jk][0], joinSt: pill(J[jk][1]), pick: () => this.setState({ sel: i }), rowSt: 'cursor:pointer;' + (i === S.sel ? 'background:#F1F7F4' : '') }; }),
+      sel: { t: c[0], contact: c[7], cars: c[4], due: c[5], list: c[8].map(([t,d]) => ({ t, d })), note: c[9], canInvite: c[6] === 'none' },
+      invite: () => this.setState({ invited: { ...S.invited, [S.sel]: true } }), inviteTxt: inv ? '✓ أُرسلت الدعوة' : 'إرسال دعوة للانضمام إلى مدار'
+    };
+  }
+}
+</script>
+</body>
+</html>

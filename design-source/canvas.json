@@ -1,0 +1,1498 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "AdminBilling.dc.html": {
+   "expand": "fill",
+   "h": 1300,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "السوبر أدمن: رسوم المزوّدين وترقيم المعرّفات",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  },
+  "AdminBundles.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "السوبر أدمن: الباقات المجمّعة",
+   "w": 1440,
+   "x": 6080,
+   "y": 0
+  },
+  "AdminCatalog.dc.html": {
+   "expand": "fill",
+   "h": 1200,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "السوبر أدمن: كتالوج المركبات والعلاقات",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "AdminClaims.dc.html": {
+   "expand": "fill",
+   "h": 1200,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "المطالبات والنزاعات: مقارنة الصور",
+   "w": 1440,
+   "x": 6080,
+   "y": 1600
+  },
+  "AdminFinance.dc.html": {
+   "expand": "fill",
+   "h": 1200,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "المالية: التسويات والفواتير والاسترداد",
+   "w": 1440,
+   "x": 4560,
+   "y": 1600
+  },
+  "AdminLocations.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "دليل المواقع المعتمدة",
+   "w": 1440,
+   "x": 3040,
+   "y": 1600
+  },
+  "AdminOrders.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "السوبر أدمن: كل الطلبات والتدخّل",
+   "w": 1440,
+   "x": 4560,
+   "y": 0
+  },
+  "AdminOverview.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "السوبر أدمن: نظرة عامة والمستأجرون",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "AdminPolicies.dc.html": {
+   "expand": "fill",
+   "h": 1200,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "سياسة الإلغاء وقوالب الإشعارات والأدوار",
+   "w": 1440,
+   "x": 7600,
+   "y": 1600
+  },
+  "AdminProviderReview.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "التحقق من مستندات المزوّد والتفعيل",
+   "w": 1440,
+   "x": 1520,
+   "y": 1600
+  },
+  "AdminTenants.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "المستأجرون: الشركات والمزوّدون والأفراد",
+   "w": 1440,
+   "x": 0,
+   "y": 1600
+  },
+  "AppAssistant.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق الأفراد: مساعد مدار الذكي",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "AppAuctionCar.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "المزايدة: العربون والمزايدة والفوز",
+   "w": 390,
+   "x": 6580,
+   "y": 0
+  },
+  "AppAuctions.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق الأفراد: المزادات",
+   "w": 390,
+   "x": 3760,
+   "y": 0
+  },
+  "AppCarFile.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق الأفراد: ملف السيارة وسجلها",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "AppCheckout.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "الدفع والمحفظة",
+   "w": 390,
+   "x": 6110,
+   "y": 0
+  },
+  "AppClaim.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "فتح مطالبة ضرر",
+   "w": 390,
+   "x": 7050,
+   "y": 0
+  },
+  "AppGarage.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق الأفراد: سياراتي وإضافة سيارة",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "AppHome.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق الأفراد: الرئيسية",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "AppNav.dc.html": {
+   "h": 68,
+   "page": "comp",
+   "title": "شريط تنقّل التطبيق",
+   "w": 358,
+   "x": 2780,
+   "y": 0
+  },
+  "AppSell.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق الأفراد: بيع في مزاد",
+   "w": 390,
+   "x": 3290,
+   "y": 0
+  },
+  "AppServices.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق الأفراد: الخدمات",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "AppStorage.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق الأفراد: حجز تخزين بالباقات",
+   "w": 390,
+   "x": 2820,
+   "y": 0
+  },
+  "AppTrack.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق الأفراد: طلباتي والتتبّع",
+   "w": 390,
+   "x": 4230,
+   "y": 0
+  },
+  "AppTransport.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق الأفراد: طلب نقل",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  },
+  "AssessmentPortal.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "بوابة مركز التقدير",
+   "w": 1440,
+   "x": 1520,
+   "y": 8650
+  },
+  "AuctionEvents.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "المزادات: إنشاء الفعاليات ونتائجها",
+   "w": 1440,
+   "x": 0,
+   "y": 8650
+  },
+  "AuctionRequests.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "المزادات: طلبات الأفراد",
+   "w": 1440,
+   "x": 1520,
+   "y": 5350
+  },
+  "Auctions.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "مزوّد المزادات",
+   "w": 1440,
+   "x": 1520,
+   "y": 1900
+  },
+  "ClientAccount.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "is_interactive": true,
+   "page": "client",
+   "title": "الحساب الائتماني والكشف ومراكز التكلفة",
+   "w": 1440,
+   "x": 0,
+   "y": 1700
+  },
+  "ClientBulk.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "is_interactive": true,
+   "page": "client",
+   "title": "الرفع الجماعي من Excel وسلسلة الاعتماد",
+   "w": 1440,
+   "x": 1520,
+   "y": 1700
+  },
+  "ClientHome.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "client",
+   "title": "العميل: الرئيسية",
+   "w": 1440,
+   "x": 6080,
+   "y": 0
+  },
+  "ClientInvoices.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "client",
+   "title": "العميل: الفواتير",
+   "w": 1440,
+   "x": 4560,
+   "y": 0
+  },
+  "ClientOrders.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "client",
+   "title": "العميل: الطلبات",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  },
+  "ClientRequest.dc.html": {
+   "expand": "fill",
+   "h": 1350,
+   "is_interactive": true,
+   "page": "client",
+   "title": "العميل: طلب نقل متعدد الوجهات",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "ClientVehicles.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "is_interactive": true,
+   "page": "client",
+   "title": "العميل: مركباتي",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "DriverApp.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "تطبيق السائق: رحلة التقدير",
+   "w": 390,
+   "x": 4700,
+   "y": 0
+  },
+  "DriverHandover.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "السائق: التسليم برمز OTP والتوقيع",
+   "w": 390,
+   "x": 5640,
+   "y": 0
+  },
+  "DriverTasks.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "app",
+   "title": "السائق: مهام اليوم",
+   "w": 390,
+   "x": 5170,
+   "y": 0
+  },
+  "HandoverCertificate.dc.html": {
+   "h": 1123,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "محضر تسليم المركبة (PDF)",
+   "w": 794,
+   "x": 3040,
+   "y": 8650
+  },
+  "Login.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "mkt",
+   "title": "تسجيل الدخول · بداية النموذج",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 4800,
+   "is_interactive": true,
+   "page": "mkt",
+   "title": "الصفحة التسويقية",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Ownership.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "مزوّد نقل الملكية",
+   "w": 1440,
+   "x": 3040,
+   "y": 1900
+  },
+  "Plate.dc.html": {
+   "h": 80,
+   "page": "comp",
+   "title": "مكوّن اللوحة السعودية",
+   "w": 160,
+   "x": 0,
+   "y": 0
+  },
+  "PlateShowcase.dc.html": {
+   "h": 660,
+   "page": "comp",
+   "title": "اللوحة: الأنواع والأحجام",
+   "w": 1100,
+   "x": 0,
+   "y": 200
+  },
+  "ProviderFinance.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "المزوّد: الكشف والتسويات الأسبوعية",
+   "w": 1440,
+   "x": 4560,
+   "y": 6800
+  },
+  "ProviderFleet.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "الناقل: السائقون والشاحنات",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "ProviderHome.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "المزوّد: الرئيسية والطلبات الواردة",
+   "w": 1440,
+   "x": 0,
+   "y": 3600
+  },
+  "ProviderPricing.dc.html": {
+   "expand": "fill",
+   "h": 1250,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "المزوّد: إعدادات التسعير (نقل + تخزين)",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "ProviderTracking.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "الناقل: التتبّع المباشر",
+   "w": 1440,
+   "x": 1520,
+   "y": 3600
+  },
+  "Register.dc.html": {
+   "expand": "fill",
+   "h": 2000,
+   "is_interactive": true,
+   "page": "mkt",
+   "title": "تسجيل مزوّد: الوحدات والمستندات والعقد",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Sidebar.dc.html": {
+   "h": 900,
+   "page": "comp",
+   "title": "القائمة الجانبية",
+   "w": 264,
+   "x": 1180,
+   "y": 0
+  },
+  "StoragePackages.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "المستودع: باقات التخزين",
+   "w": 1440,
+   "x": 0,
+   "y": 5350
+  },
+  "Team.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "الفريق والصلاحيات",
+   "w": 1440,
+   "x": 0,
+   "y": 1900
+  },
+  "Topbar.dc.html": {
+   "h": 68,
+   "page": "comp",
+   "title": "الشريط العلوي",
+   "w": 1176,
+   "x": 1524,
+   "y": 0
+  },
+  "TransportOrders.dc.html": {
+   "expand": "fill",
+   "h": 1150,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "الناقل: قائمة طلبات النقل والتفاصيل",
+   "w": 1440,
+   "x": 0,
+   "y": 6800
+  },
+  "WarehouseBays.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "المستودع: خريطة المواقع",
+   "w": 1440,
+   "x": 3040,
+   "y": 3600
+  },
+  "WarehouseExits.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "المستودع: الخروج والفوترة الشهرية",
+   "w": 1440,
+   "x": 3040,
+   "y": 6800
+  },
+  "WarehouseIntake.dc.html": {
+   "expand": "fill",
+   "h": 1200,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "المستودع: نموذج الاستلام والفحص",
+   "w": 1440,
+   "x": 1520,
+   "y": 6800
+  },
+  "WarehouseVehicle.dc.html": {
+   "expand": "fill",
+   "h": 1450,
+   "is_interactive": true,
+   "page": "prov",
+   "title": "المستودع: ملف المركبة والسجل الزمني",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  },
+  "Workflow.dc.html": {
+   "h": 1048,
+   "page": "flow",
+   "title": "رحلة المركبة عبر المنصة",
+   "w": 2872,
+   "x": 0,
+   "y": 0
+  },
+  "AdminEntitlements.dc.html": {
+   "x": 0,
+   "y": 3300,
+   "w": 1440,
+   "h": 1250,
+   "title": "محرك الصلاحيات: الميزات والخطط والإضافات",
+   "page": "admin",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AdminIntegrations.dc.html": {
+   "x": 1520,
+   "y": 3300,
+   "w": 1440,
+   "h": 1250,
+   "title": "بوابة التكاملات: Authentica وResend والمزوّدون",
+   "page": "admin",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ProviderServices.dc.html": {
+   "x": 0,
+   "y": 10400,
+   "w": 1440,
+   "h": 1250,
+   "title": "الخدمات المفعّلة: الوحدات تتحكم في القائمة الجانبية",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AuctionBidders.dc.html": {
+   "x": 1520,
+   "y": 10400,
+   "w": 1440,
+   "h": 1100,
+   "title": "المزادات: المزايدون",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AuctionPricing.dc.html": {
+   "x": 3040,
+   "y": 10400,
+   "w": 1440,
+   "h": 1200,
+   "title": "المزادات: إعدادات التسعير",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "OwnershipDocs.dc.html": {
+   "x": 4560,
+   "y": 10400,
+   "w": 1440,
+   "h": 1000,
+   "title": "نقل الملكية: المستندات والأتعاب لكل نوع",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NotificationsCenter.dc.html": {
+   "x": 6080,
+   "y": 10400,
+   "w": 1440,
+   "h": 1100,
+   "title": "مركز الإشعارات (كل البوابات)",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AccountSettings.dc.html": {
+   "x": 7600,
+   "y": 10400,
+   "w": 1440,
+   "h": 1050,
+   "title": "إعدادات الحساب والأمان",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AuthRecovery.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "الدخول بكلمة المرور والاستعادة ورمز OTP",
+   "page": "mkt",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AppSignup.dc.html": {
+   "x": 7520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "التسجيل: الترحيب ورقم الجوال ورمز OTP",
+   "page": "app",
+   "is_interactive": true
+  },
+  "AppNotifications.dc.html": {
+   "x": 7990,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "إشعارات التطبيق",
+   "page": "app",
+   "is_interactive": true
+  },
+  "AppProfile.dc.html": {
+   "x": 8460,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "حسابي والإعدادات",
+   "page": "app",
+   "is_interactive": true
+  },
+  "StatesShowcase.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 1440,
+   "h": 1720,
+   "title": "الحالات الموحّدة: فارغ، تحميل، خطأ، صلاحيات، حدود",
+   "page": "comp",
+   "is_interactive": true
+  },
+  "AdminAuctions.dc.html": {
+   "x": 3040,
+   "y": 3300,
+   "w": 1440,
+   "h": 1150,
+   "title": "رقابة المزادات: الفعاليات والتفعيل والتعثرات والقواعد",
+   "page": "admin",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ClientOrderDetail.dc.html": {
+   "x": 0,
+   "y": 3300,
+   "w": 1440,
+   "h": 1100,
+   "title": "تفاصيل الطلب: السجل والصور والمستندات",
+   "page": "client",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ClientServiceRequest.dc.html": {
+   "x": 1520,
+   "y": 3300,
+   "w": 1440,
+   "h": 1050,
+   "title": "طلب تخزين أو نقل ملكية",
+   "page": "client",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ClientAuctions.dc.html": {
+   "x": 3040,
+   "y": 3300,
+   "w": 1440,
+   "h": 1150,
+   "title": "المزادات: نبيع ونشتري",
+   "page": "client",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ClientClaims.dc.html": {
+   "x": 4560,
+   "y": 3300,
+   "w": 1440,
+   "h": 1050,
+   "title": "المطالبات",
+   "page": "client",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ClientReports.dc.html": {
+   "x": 6080,
+   "y": 3300,
+   "w": 1440,
+   "h": 1150,
+   "title": "التقارير",
+   "page": "client",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AuctionActivation.dc.html": {
+   "x": 0,
+   "y": 12250,
+   "w": 1440,
+   "h": 1150,
+   "title": "تفعيل الوحدات المرخّصة: المزادات ونقل الملكية",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AuctionLots.dc.html": {
+   "x": 1520,
+   "y": 12250,
+   "w": 1440,
+   "h": 1050,
+   "title": "اللوتات من كل المصادر",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AuctionLot.dc.html": {
+   "x": 3040,
+   "y": 12250,
+   "w": 1440,
+   "h": 1150,
+   "title": "ملف اللوت: الفحص والتسعير والمعاينة",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AuctionLive.dc.html": {
+   "x": 4560,
+   "y": 12250,
+   "w": 1440,
+   "h": 1150,
+   "title": "التشغيل المباشر للمزاد",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AuctionSales.dc.html": {
+   "x": 6080,
+   "y": 12250,
+   "w": 1440,
+   "h": 1100,
+   "title": "ما بعد البيع: السداد والملكية والتسليم والتسوية",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ProviderClaims.dc.html": {
+   "x": 7600,
+   "y": 12250,
+   "w": 1440,
+   "h": 1050,
+   "title": "المطالبات: رد المزوّد بالأدلة",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "RegisterStatus.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "متابعة طلب تسجيل المزوّد",
+   "page": "mkt",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AppOrders.dc.html": {
+   "x": 8930,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "طلباتي: كل الخدمات",
+   "page": "app",
+   "is_interactive": true
+  },
+  "AppMyAuctions.dc.html": {
+   "x": 9400,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "مزاداتي: مزايدات، فوز، متابعة، بيع",
+   "page": "app",
+   "is_interactive": true
+  },
+  "AppStorageOrder.dc.html": {
+   "x": 9870,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "إدارة التخزين: تمديد أو استلام أو توصيل",
+   "page": "app",
+   "is_interactive": true
+  },
+  "ProviderNewOrder.dc.html": {
+   "x": 0,
+   "y": 14000,
+   "w": 1440,
+   "h": 1550,
+   "title": "طلب يدوي: تخزين أو نقل أو نقل ملكية",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ProviderCustomers.dc.html": {
+   "x": 1520,
+   "y": 14000,
+   "w": 1440,
+   "h": 1100,
+   "title": "العملاء: المسجّلون واليدويون والدعوات",
+   "page": "prov",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ClientVehicleNew.dc.html": {
+   "x": 7600,
+   "y": 3300,
+   "w": 1440,
+   "h": 1150,
+   "title": "إضافة مركبة",
+   "page": "client",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AppOrderDetail.dc.html": {
+   "x": 10340,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "تفاصيل طلب: تغيير الموعد أو الإلغاء",
+   "page": "app",
+   "is_interactive": true
+  },
+  "AdminSupport.dc.html": {
+   "page": "admin",
+   "x": 0,
+   "y": 4950,
+   "w": 1440,
+   "h": 1150,
+   "title": "السوبر أدمن: تذاكر الدعم والدخول النيابي المقيّد",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AdminAuditLog.dc.html": {
+   "page": "admin",
+   "x": 1520,
+   "y": 4950,
+   "w": 1440,
+   "h": 1100,
+   "title": "السوبر أدمن: سجل التدقيق (للإضافة فقط)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SupportCenter.dc.html": {
+   "page": "client",
+   "x": 0,
+   "y": 5000,
+   "w": 1440,
+   "h": 1100,
+   "title": "العميل: مركز المساعدة والتذاكر",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "TaxInvoice.dc.html": {
+   "page": "client",
+   "x": 1520,
+   "y": 5000,
+   "w": 794,
+   "h": 1123,
+   "title": "الفاتورة الضريبية (ZATCA): عميل شركة، فرد، رسوم المنصة",
+   "is_interactive": true
+  },
+  "AccountStatement.dc.html": {
+   "page": "client",
+   "x": 2394,
+   "y": 5000,
+   "w": 794,
+   "h": 1123,
+   "title": "كشف الحساب الشهري للشركة",
+   "is_interactive": true
+  },
+  "LegalPages.dc.html": {
+   "page": "mkt",
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 1250,
+   "title": "الشروط والخصوصية والإلغاء وشروط المزادات",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MarketingPricing.dc.html": {
+   "page": "mkt",
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 1350,
+   "title": "اطلب عرض سعر: المزوّدون، الشركات، الأفراد (بلا أسعار معلنة)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MarketingHelp.dc.html": {
+   "page": "mkt",
+   "x": 10640,
+   "y": 0,
+   "w": 1440,
+   "h": 1150,
+   "title": "المساعدة والأسئلة الشائعة وتواصل معنا",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AppWallet.dc.html": {
+   "page": "app",
+   "x": 0,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "الأفراد: رصيد مدار",
+   "is_interactive": true
+  },
+  "AppPaymentMethods.dc.html": {
+   "page": "app",
+   "x": 470,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "الأفراد: طرق الدفع والعناوين",
+   "is_interactive": true
+  },
+  "AppClaimDecision.dc.html": {
+   "page": "app",
+   "x": 940,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "الأفراد: قرار المطالبة والاعتراض",
+   "is_interactive": true
+  },
+  "AppStorageRenewal.dc.html": {
+   "page": "app",
+   "x": 1410,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "الأفراد: فشل تجديد التخزين",
+   "is_interactive": true
+  },
+  "AppSupport.dc.html": {
+   "page": "app",
+   "x": 1880,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "الأفراد: المساعدة والمحادثة",
+   "is_interactive": true
+  },
+  "DriverOnboarding.dc.html": {
+   "page": "app",
+   "x": 2350,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "السائق: الدعوة والتسجيل",
+   "is_interactive": true
+  },
+  "EmailTemplates.dc.html": {
+   "page": "comp",
+   "x": 0,
+   "y": 3000,
+   "w": 1440,
+   "h": 1560,
+   "title": "قوالب البريد (Resend): الاستعادة، الطلب، الفاتورة، التسوية",
+   "is_interactive": false,
+   "expand": "fill"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-11-19T05:24:31Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "mkt",
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "tMkt",
+  "tAdmin",
+  "tClient",
+  "tProv1",
+  "tProv2",
+  "tApp",
+  "tProv3",
+  "tProv4",
+  "tAdmin2",
+  "tClient2",
+  "tProv5",
+  "tProv6",
+  "tRoad",
+  "road1",
+  "road2",
+  "road3",
+  "road4",
+  "road5",
+  "road6",
+  "road7",
+  "note-ztk0q4",
+  "tAdmin3",
+  "tProv7",
+  "tClient3",
+  "tProv8",
+  "tProv9",
+  "tAdmin4",
+  "tClient4",
+  "tApp2"
+ ],
+ "notes": {
+  "note-ztk0q4": {
+   "page": "prov",
+   "text": "لكي تصبح مسار رحلة السياره مرن و قابل للتعديل اقترح ان لا يحدد المسار بشكل موحد و انما في حال كانت السياره رحلته من المستودع الى مركز التقدير ثم العوده للمستودع - فإن الرحله تتم عن طريق نموذج الطلب كمسار وجهات متعدده و من ضمن الخيارات الوجهه خيارات ان كان مركز تقدير او ورشه صيانه او موقع اخر ",
+   "w": 240,
+   "x": 3157,
+   "y": 396
+  },
+  "road1": {
+   "fill": "orange",
+   "page": "roadmap",
+   "size": 24,
+   "text": "1. الرحلة العائدة\nخصم تلقائي على الطلبات التي تطابق اتجاه عودة ناقل فارغ.",
+   "w": 360,
+   "x": 0,
+   "y": 0
+  },
+  "road2": {
+   "fill": "green",
+   "page": "roadmap",
+   "size": 24,
+   "text": "2. كشف الأضرار بالذكاء الاصطناعي\nمقارنة آلية لصور الاستلام والتسليم واقتراح نتيجة المطالبة.",
+   "w": 360,
+   "x": 400,
+   "y": 0
+  },
+  "road3": {
+   "fill": "blue",
+   "page": "roadmap",
+   "size": 24,
+   "text": "3. رابط تتبّع للمستلم\nصفحة ويب بلا تطبيق للمستلم تعرض موقع الناقل ورمز التسليم.",
+   "w": 360,
+   "x": 800,
+   "y": 0
+  },
+  "road4": {
+   "fill": "green",
+   "page": "roadmap",
+   "size": 24,
+   "text": "4. الطلب عبر واتساب\nبوت يستقبل طلب النقل أو التخزين ويرسل رابط الدفع.",
+   "w": 360,
+   "x": 1200,
+   "y": 0
+  },
+  "road5": {
+   "fill": "orange",
+   "page": "roadmap",
+   "size": 24,
+   "text": "5. تقييم المزوّدين والشارات\nتقييم بعد كل طلب، وشارات جودة، وترتيب العروض حسب الجودة.",
+   "w": 360,
+   "x": 0,
+   "y": 560
+  },
+  "road6": {
+   "fill": "blue",
+   "page": "roadmap",
+   "size": 24,
+   "text": "6. خريطة الطلب الحرارية\nللناقلين: أين يتركّز الطلب حسب المدينة والوقت.",
+   "w": 360,
+   "x": 400,
+   "y": 560
+  },
+  "road7": {
+   "fill": "purple",
+   "page": "roadmap",
+   "size": 24,
+   "text": "7. جواز المركبة\nسجل رقمي قابل للمشاركة يجمع كل خدمات المركبة وتقاريرها، يرفع قيمتها عند البيع.",
+   "w": 360,
+   "x": 800,
+   "y": 560
+  },
+  "tAdmin": {
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "admin",
+   "text": "لوحة السوبر أدمن المركزية",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "tAdmin2": {
+   "kind": "title1",
+   "maxW": 8000,
+   "page": "admin",
+   "text": "التشغيل المالي والتحقق والاستثناءات",
+   "w": 240,
+   "x": 0,
+   "y": 1300
+  },
+  "tApp": {
+   "kind": "title1",
+   "maxW": 10730,
+   "page": "app",
+   "text": "تطبيق الأفراد وتطبيق السائق",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "tClient": {
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "client",
+   "text": "بوابة العميل (الشركات)",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "tClient2": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "client",
+   "text": "الحساب والفوترة والطلبات الجماعية",
+   "w": 240,
+   "x": 0,
+   "y": 1400
+  },
+  "tMkt": {
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "mkt",
+   "text": "الموقع التسويقي وتسجيل المزوّدين",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "tProv1": {
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "prov",
+   "text": "وحدات المزوّد — تُفعَّل حسب الخدمات المختارة",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "tProv2": {
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "prov",
+   "text": "الفريق، المزادات، نقل الملكية",
+   "w": 240,
+   "x": 0,
+   "y": 1600
+  },
+  "tProv3": {
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "prov",
+   "text": "التشغيل اليومي: الرئيسية، التتبّع، المواقع",
+   "w": 240,
+   "x": 0,
+   "y": 3300
+  },
+  "tProv4": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "prov",
+   "text": "خدمات الأفراد لدى المزوّدين",
+   "w": 240,
+   "x": 0,
+   "y": 5050
+  },
+  "tProv5": {
+   "kind": "title1",
+   "maxW": 5600,
+   "page": "prov",
+   "text": "طلبات النقل، الاستلام والخروج، التسويات",
+   "w": 240,
+   "x": 0,
+   "y": 6500
+  },
+  "tProv6": {
+   "kind": "title1",
+   "maxW": 3834,
+   "page": "prov",
+   "text": "المزادات، مراكز التقدير، محضر التسليم",
+   "w": 240,
+   "x": 0,
+   "y": 8350
+  },
+  "tRoad": {
+   "kind": "title1",
+   "maxW": 1600,
+   "page": "roadmap",
+   "text": "مهام مؤجلة لما بعد الإطلاق",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "tAdmin3": {
+   "x": 0,
+   "y": 3000,
+   "text": "محرك الصلاحيات، بوابة التكاملات، رقابة المزادات",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "admin",
+   "w": 240
+  },
+  "tProv7": {
+   "x": 0,
+   "y": 10100,
+   "text": "الإضافات، المزايدون، المستندات، الإشعارات والحساب",
+   "kind": "title1",
+   "maxW": 9040,
+   "page": "prov",
+   "w": 240
+  },
+  "tClient3": {
+   "x": 0,
+   "y": 3000,
+   "text": "تفاصيل الطلب، التخزين والملكية، المزادات، المطالبات، التقارير",
+   "kind": "title1",
+   "maxW": 9040,
+   "page": "client",
+   "w": 240
+  },
+  "tProv8": {
+   "x": 0,
+   "y": 11950,
+   "text": "دورة المزاد الكاملة لدى المزوّد، والمطالبات",
+   "kind": "title1",
+   "maxW": 9040,
+   "page": "prov",
+   "w": 240
+  },
+  "tProv9": {
+   "x": 0,
+   "y": 13700,
+   "text": "الطلبات اليدوية والعملاء",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "prov",
+   "w": 240
+  },
+  "tAdmin4": {
+   "x": 0,
+   "y": 4650,
+   "text": "الدعم والدخول النيابي، سجل التدقيق",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "admin",
+   "w": 240
+  },
+  "tClient4": {
+   "x": 0,
+   "y": 4700,
+   "text": "المساعدة، الفاتورة الضريبية وكشف الحساب",
+   "kind": "title1",
+   "maxW": 3268,
+   "page": "client",
+   "w": 240
+  },
+  "tApp2": {
+   "x": 0,
+   "y": 1000,
+   "text": "الرصيد والدفع، قرار المطالبة، فشل التجديد، الدعم، تسجيل السائق",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "app",
+   "w": 240
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Workflow.dc.html",
+  "Register.dc.html",
+  "Login.dc.html",
+  "AdminOverview.dc.html",
+  "AdminCatalog.dc.html",
+  "AdminBilling.dc.html",
+  "AdminOrders.dc.html",
+  "AdminBundles.dc.html",
+  "ClientHome.dc.html",
+  "ClientRequest.dc.html",
+  "ClientVehicles.dc.html",
+  "ClientOrders.dc.html",
+  "ClientInvoices.dc.html",
+  "AppHome.dc.html",
+  "AppAssistant.dc.html",
+  "AppGarage.dc.html",
+  "AppCarFile.dc.html",
+  "AppServices.dc.html",
+  "AppTransport.dc.html",
+  "AppStorage.dc.html",
+  "AppSell.dc.html",
+  "AppAuctions.dc.html",
+  "AppTrack.dc.html",
+  "DriverApp.dc.html",
+  "Plate.dc.html",
+  "PlateShowcase.dc.html",
+  "Sidebar.dc.html",
+  "Topbar.dc.html",
+  "AppNav.dc.html",
+  "AdminTenants.dc.html",
+  "AdminProviderReview.dc.html",
+  "AdminLocations.dc.html",
+  "AdminFinance.dc.html",
+  "AdminClaims.dc.html",
+  "AdminPolicies.dc.html",
+  "ClientAccount.dc.html",
+  "ClientBulk.dc.html",
+  "DriverTasks.dc.html",
+  "DriverHandover.dc.html",
+  "AppCheckout.dc.html",
+  "AppAuctionCar.dc.html",
+  "AppClaim.dc.html",
+  "ProviderPricing.dc.html",
+  "ProviderFleet.dc.html",
+  "WarehouseVehicle.dc.html",
+  "Team.dc.html",
+  "Auctions.dc.html",
+  "Ownership.dc.html",
+  "ProviderHome.dc.html",
+  "ProviderTracking.dc.html",
+  "WarehouseBays.dc.html",
+  "StoragePackages.dc.html",
+  "AuctionRequests.dc.html",
+  "TransportOrders.dc.html",
+  "WarehouseIntake.dc.html",
+  "WarehouseExits.dc.html",
+  "ProviderFinance.dc.html",
+  "AuctionEvents.dc.html",
+  "AssessmentPortal.dc.html",
+  "HandoverCertificate.dc.html",
+  "AdminEntitlements.dc.html",
+  "AdminIntegrations.dc.html",
+  "ProviderServices.dc.html",
+  "AuctionBidders.dc.html",
+  "AuctionPricing.dc.html",
+  "OwnershipDocs.dc.html",
+  "NotificationsCenter.dc.html",
+  "AccountSettings.dc.html",
+  "AuthRecovery.dc.html",
+  "AppSignup.dc.html",
+  "AppNotifications.dc.html",
+  "AppProfile.dc.html",
+  "StatesShowcase.dc.html",
+  "AdminAuctions.dc.html",
+  "ClientOrderDetail.dc.html",
+  "ClientServiceRequest.dc.html",
+  "ClientAuctions.dc.html",
+  "ClientClaims.dc.html",
+  "ClientReports.dc.html",
+  "AuctionActivation.dc.html",
+  "AuctionLots.dc.html",
+  "AuctionLot.dc.html",
+  "AuctionLive.dc.html",
+  "AuctionSales.dc.html",
+  "ProviderClaims.dc.html",
+  "RegisterStatus.dc.html",
+  "AppOrders.dc.html",
+  "AppMyAuctions.dc.html",
+  "AppStorageOrder.dc.html",
+  "ProviderNewOrder.dc.html",
+  "ProviderCustomers.dc.html",
+  "ClientVehicleNew.dc.html",
+  "AppOrderDetail.dc.html",
+  "AdminSupport.dc.html",
+  "AdminAuditLog.dc.html",
+  "SupportCenter.dc.html",
+  "TaxInvoice.dc.html",
+  "AccountStatement.dc.html",
+  "LegalPages.dc.html",
+  "MarketingPricing.dc.html",
+  "MarketingHelp.dc.html",
+  "AppWallet.dc.html",
+  "AppPaymentMethods.dc.html",
+  "AppClaimDecision.dc.html",
+  "AppStorageRenewal.dc.html",
+  "AppSupport.dc.html",
+  "DriverOnboarding.dc.html",
+  "EmailTemplates.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "mkt",
+   "name": "الموقع والتسجيل"
+  },
+  {
+   "id": "flow",
+   "name": "رحلة العمل"
+  },
+  {
+   "id": "admin",
+   "name": "السوبر أدمن"
+  },
+  {
+   "id": "client",
+   "name": "بوابة العميل"
+  },
+  {
+   "id": "prov",
+   "name": "لوحات المزوّدين"
+  },
+  {
+   "id": "app",
+   "name": "تطبيقات الجوال"
+  },
+  {
+   "id": "comp",
+   "name": "المكوّنات"
+  },
+  {
+   "id": "roadmap",
+   "name": "بعد الإطلاق"
+  }
+ ],
+ "title": "منصة مدار — خدمات المركبات"
+}

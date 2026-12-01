@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق الأفراد — سياراتي</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{font-family:'Readex Pro',sans-serif}
+.chip{flex-shrink:0;height:38px;padding:0 13px;border-radius:12px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.fi{height:46px;border:1px solid #E6E2D8;border-radius:14px;padding:0 12px;font-family:'Readex Pro',sans-serif;font-size:16px;letter-spacing:2px;background:#FFFFFF;color:#0B1620;width:100%;box-sizing:border-box;text-align:center}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#F6F4EF;font-family:'IBM Plex Sans Arabic',sans-serif;color:#0B1620;position:relative;overflow:hidden">
+<div style="padding:22px 20px 0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><span style="font-size:13px;color:#6A747C">{{count}} سيارات في مرآبك</span><h1 class="t" style="margin:2px 0 0;font-size:30px;font-weight:600">سياراتي</h1></div>
+<button onClick="{{open}}" style="height:46px;padding:0 16px;border-radius:16px;border:0;background:#0B1620;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>إضافة سيارة</button></div>
+
+<sc-for list="{{cars}}" as="c" hint-placeholder-count="2">
+<a href="AppCarFile.dc.html" style="display:block;text-decoration:none;color:#0B1620;background:#FFFFFF;border-radius:26px;overflow:hidden;box-shadow:0 12px 28px -20px rgba(11,22,32,0.45)">
+<div style="position:relative;height:150px;background:#E9E4D8">
+<sc-if value="{{c.hasImg}}" hint-placeholder-val="{{true}}"><img src="{{c.img}}" alt="{{c.name}}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<span style="position:absolute;top:12px;right:12px;font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;{{c.badge}}">{{c.status}}</span>
+<span style="position:absolute;bottom:10px;left:10px;background:#FFFFFF;border-radius:10px;padding:4px;box-shadow:0 6px 16px -8px rgba(0,0,0,0.4)"><dc-import name="Plate" letters="{{c.l}}" digits="{{c.d}}" format="standard" width="92" hint-size="92px,46px"></dc-import></span>
+</div>
+<div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+<div style="display:flex;flex-direction:column;gap:2px"><b class="t" style="font-size:17px;font-weight:600">{{c.name}}</b><span style="font-size:12.5px;color:#6A747C">{{c.spec}}</span></div>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#6A747C"><b style="font-size:15px;color:#0B1620">{{c.orders}}</b>طلبات</span>
+</div>
+<sc-if value="{{c.hasTip}}" hint-placeholder-val="{{true}}"><div style="margin:0 12px 12px;border-radius:14px;background:#FDF6E7;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4A3A12"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A87B22" stroke-width="2" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>{{c.tip}}</div></sc-if>
+</a>
+</sc-for>
+</div>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;background:rgba(11,22,32,0.55)"></div>
+<div role="dialog" aria-label="إضافة سيارة" style="position:absolute;left:0;right:0;bottom:0;background:#F6F4EF;border-radius:30px 30px 0 0;padding:14px 20px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="width:44px;height:5px;border-radius:3px;background:#D5D0C4;align-self:center"></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><b class="t" style="font-size:21px;font-weight:600">إضافة سيارة</b><button onClick="{{close}}" aria-label="إغلاق" style="width:40px;height:40px;border-radius:12px;border:0;background:#E9E6DE;cursor:pointer;font-size:18px">×</button></div>
+<button onClick="{{scan}}" style="{{scanSt}}"><span style="width:44px;height:44px;border-radius:14px;background:#F2B33D;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1620" stroke-width="2" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"></path></svg></span><span style="display:flex;flex-direction:column;text-align:right;gap:2px"><b style="font-size:14.5px">{{scanTitle}}</b><span style="font-size:12px;opacity:0.8">{{scanSub}}</span></span></button>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700">البراند</span><div style="display:flex;gap:6px;overflow:hidden"><sc-for list="{{brands}}" as="b" hint-placeholder-count="5"><button class="chip" onClick="{{b.pick}}" style="{{b.st}}">{{b.t}}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700">الطراز <span style="font-weight:500;color:#6A747C">· الشكل يُحدَّد تلقائياً: {{body}}</span></span><div style="display:flex;gap:6px;overflow:hidden"><sc-for list="{{models}}" as="m" hint-placeholder-count="3"><button class="chip" onClick="{{m.pick}}" style="{{m.st}}">{{m.t}}</button></sc-for></div></div>
+<div style="display:flex;gap:10px;align-items:flex-end">
+<label style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">حروف اللوحة<input class="fi" dir="ltr" maxlength="3" value="{{pl}}" onChange="{{setL}}" placeholder="ABJ"></label>
+<label style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">الأرقام<input class="fi" dir="ltr" inputmode="numeric" maxlength="4" value="{{pd}}" onChange="{{setD}}" placeholder="1234"></label>
+<span style="background:#FFFFFF;border-radius:12px;padding:5px"><dc-import name="Plate" letters="{{pl}}" digits="{{pd}}" format="standard" width="100" hint-size="100px,50px"></dc-import></span>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">رقم الهيكل (VIN)<input class="fi" dir="ltr" value="{{vin}}" style="font-size:14px;letter-spacing:1px" readonly></label>
+<button onClick="{{save}}" style="height:54px;border-radius:18px;border:0;background:#0B1620;color:#FFFFFF;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer">حفظ السيارة في مرآبي</button>
+</div>
+</sc-if>
+<sc-if value="{{noSheet}}" hint-placeholder-val="{{true}}">
+<div style="position:absolute;bottom:16px;left:16px"><dc-import name="AppNav" active="garage" hint-size="358px,68px"></dc-import></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sheet: false, scanned: false, b: 0, m: 0, pl: 'KTE', pd: '4040', added: [] }; }
+  renderVals() {
+    const S = this.state;
+    const IMG = { camry:'/_blob/6d485106e211762173ac5fb3b6aa5a2b', elantra:'/_blob/87dde0eb6cf935068264fc2181d57d42', tahoe:'/_blob/1b433e0a25fbb6803d3da0e8d0d9fe43', tucson:'/_blob/e34437368822e8a6b94c734485efe088', patrol:'/_blob/e707456bcb8a495925d826341bb0492d', hilux:'/_blob/da36afb06c9937311bd591e342fe68ea', sunny:'/_blob/933e76f73803321549c1c644d62843e7' };
+    const B = [
+      { t:'تويوتا', models:[['كامري','سيدان','camry'],['هايلكس','بيك أب','hilux'],['لاندكروزر','دفع رباعي','']] },
+      { t:'هيونداي', models:[['إلنترا','سيدان','elantra'],['توسان','دفع رباعي','tucson'],['سوناتا','سيدان','']] },
+      { t:'نيسان', models:[['باترول','دفع رباعي','patrol'],['صني','سيدان','sunny'],['نافارا','بيك أب','']] },
+      { t:'شيفروليه', models:[['تاهو','دفع رباعي','tahoe'],['ماليبو','سيدان','']] },
+      { t:'لكزس', models:[['ES','سيدان',''],['LX','دفع رباعي','']] }
+    ];
+    const base = [
+      { name:'هيونداي إلنترا 2022', spec:'سيدان · بنزين · أسود', l:'DRS', d:'8812', img:IMG.elantra, status:'في المنزل', badge:'background:#FFFFFF;color:#0B1620', orders:6, tip:'الاستمارة تنتهي بعد 34 يوماً · جدّدها من أبشر' },
+      { name:'شيفروليه تاهو 2022', spec:'دفع رباعي · بنزين · أبيض', l:'SAD', d:'4410', img:IMG.tahoe, status:'في الطريق للدمام', badge:'background:#F2B33D;color:#0B1620', orders:2, tip:'' }, { name:'هيونداي توسان 2023', spec:'دفع رباعي · بنزين · رمادي', l:'BKR', d:'2207', img:IMG.tucson, status:'في المستودع · C-03', badge:'background:#FFFFFF;color:#0B1620', orders:3, tip:'باقة التخزين تنتهي بعد 3 أيام · مدّدها' }
+    ];
+    const cars = base.concat(S.added);
+    const br = B[S.b], md = br.models[Math.min(S.m, br.models.length - 1)];
+    const on = 'background:#0B1620;color:#FFFFFF;border:0', off = 'background:#FFFFFF;color:#0B1620;border:1px solid #E6E2D8';
+    return {
+      count: cars.length,
+      cars: cars.map(c => ({ ...c, hasImg: !!c.img, hasTip: !!c.tip })),
+      sheet: S.sheet, noSheet: !S.sheet,
+      open: () => this.setState({ sheet: true, scanned: false }), close: () => this.setState({ sheet: false }),
+      scan: () => this.setState({ scanned: true, b: 0, m: 0, pl: 'KTE', pd: '4040' }),
+      scanTitle: S.scanned ? 'قُرئت الاستمارة · تحقّق من البيانات' : 'امسح الاستمارة بالكاميرا',
+      scanSub: S.scanned ? 'تويوتا كامري 2024 · أبيض · تنتهي 3/2027' : 'نملأ البراند والطراز واللوحة ورقم الهيكل عنك',
+      scanSt: 'display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;font-family:inherit;cursor:pointer;width:100%;' + (S.scanned ? 'background:#0F5C4D;color:#FFFFFF;border:0' : 'background:#FFFFFF;color:#0B1620;border:1.5px dashed #A7A399'),
+      brands: B.map((x, i) => ({ t: x.t, pick: () => this.setState({ b: i, m: 0 }), st: i === S.b ? on : off })),
+      models: br.models.map((x, i) => ({ t: x[0], pick: () => this.setState({ m: i }), st: i === S.m ? on : off })),
+      body: md[1],
+      pl: S.pl, pd: S.pd,
+      setL: e => this.setState({ pl: e.target.value.toUpperCase() }),
+      setD: e => this.setState({ pd: e.target.value.replace(/\D/g, '') }),
+      vin: S.scanned ? '4T1B11HK5RU123456' : '— يُقرأ من الاستمارة —',
+      save: () => this.setState({ sheet: false, added: S.added.concat([{ name: br.t + ' ' + md[0] + (S.scanned ? ' 2024' : ''), spec: md[1] + ' · أُضيفت الآن', l: S.pl, d: S.pd, img: IMG[md[2]] || '', status:'جديدة', badge:'background:#3FB68B;color:#0B1620', orders:0, tip:'' }]) })
+    };
+  }
+}
+</script>
+</body>
+</html>
