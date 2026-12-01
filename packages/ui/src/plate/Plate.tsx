@@ -294,7 +294,6 @@ export function Plate(props: PlateProps) {
         <rect x={m.strip.x} y={m.strip.y} width={m.strip.w} height={m.strip.h} rx={m.strip.rx} fill={m.stripFill} />
       </svg>
       {m.marks.map((mk, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
         <img key={i} src={PALM_SWORDS_PNG} alt="" style={markStyle(mk, m.sc, m.gold)} />
       ))}
       {m.glyphs.map((gl, i) => (

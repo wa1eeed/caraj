@@ -4,3 +4,4 @@ export * from './plate/Plate';
 export * from './plate/letter-map';
 export * from './states';
 export * from './layout';
+export * from './primitives';
