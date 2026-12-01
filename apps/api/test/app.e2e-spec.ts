@@ -133,4 +133,65 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(ok.status).toBe(200);
     expect(Array.isArray(ok.body)).toBe(true);
   });
+
+  // ---- Phase 2 (transport, wf-04/wf-20) ----
+  const codeOf = (q: ReturnType<typeof sql>) =>
+    app.get(DatabaseService).admin(async (tx) => String(((await tx.execute(q)) as Record<string, unknown>[])[0]!.code));
+
+  async function companyCtx() {
+    const tenantId = await idOf(sql`select id from tenants where code = 'CO26AB02'`);
+    const userId = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'CO26AB02') limit 1`);
+    const vehicleCode = await codeOf(sql`select code from vehicles where owner_tenant_id = (select id from tenants where code = 'CO26AB02') limit 1`);
+    const warehouse = await idOf(sql`select id from locations where type = 'warehouse' and status = 'active' limit 1`);
+    const assess = await idOf(sql`select id from locations where type = 'assessment_centre' and status = 'active' limit 1`);
+    const providerTenantId = await idOf(sql`select id from tenants where code = 'PV26AA03'`);
+    return { tenantId, userId, vehicleCode, warehouse, assess, providerTenantId };
+  }
+
+  // wf-04 — multi-stop quote across providers (Σ leg rates + VAT per line)
+  it('wf-04: transport quote returns a provider offer with per-line VAT', async () => {
+    const c = await companyCtx();
+    const r = await request(server)
+      .post('/api/v1/orders/quote')
+      .set('x-user-id', c.userId)
+      .set('x-tenant-id', c.tenantId)
+      .send({ vehicleCode: c.vehicleCode, stops: [{ kind: 'warehouse', locationId: c.warehouse }, { kind: 'assessment_centre', locationId: c.assess }] });
+    expect(r.status).toBe(201);
+    const pv = r.body.find((q: { providerCode: string }) => q.providerCode === 'PV26AA03');
+    expect(pv).toBeTruthy();
+    expect(pv.vatMinor).toBe(Math.round(pv.priceMinor * 0.15));
+    expect(pv.totalMinor).toBe(pv.priceMinor + pv.vatMinor);
+  });
+
+  // wf-04 — booking → provider accept (state machine pending_provider → accepted)
+  it('wf-04: create order → provider accepts the 15-min offer', async () => {
+    const c = await companyCtx();
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
+    const created = await request(server)
+      .post('/api/v1/orders')
+      .set('x-user-id', c.userId)
+      .set('x-tenant-id', c.tenantId)
+      .send({ vehicleCode: c.vehicleCode, providerTenantId: c.providerTenantId, stops: [{ kind: 'warehouse', locationId: c.warehouse }, { kind: 'assessment_centre', locationId: c.assess }] });
+    expect(created.status).toBe(201);
+    expect(created.body.status).toBe('pending_provider');
+    const code = created.body.code;
+    const accepted = await request(server).post(`/api/v1/orders/${code}/accept`).set('x-user-id', providerUser).set('x-tenant-id', c.providerTenantId).send({});
+    expect(accepted.status).toBe(201);
+    expect(accepted.body.status).toBe('accepted');
+  });
+
+  // wf-20 — cancel policy: free while pending_provider
+  it('wf-20: cancel is free before the provider accepts', async () => {
+    const c = await companyCtx();
+    const created = await request(server)
+      .post('/api/v1/orders')
+      .set('x-user-id', c.userId)
+      .set('x-tenant-id', c.tenantId)
+      .send({ vehicleCode: c.vehicleCode, providerTenantId: c.providerTenantId, stops: [{ kind: 'warehouse', locationId: c.warehouse }, { kind: 'assessment_centre', locationId: c.assess }] });
+    const code = created.body.code;
+    const quote = await request(server).get(`/api/v1/orders/${code}/cancel-quote`).set('x-user-id', c.userId).set('x-tenant-id', c.tenantId);
+    expect(quote.body.feeMinor).toBe(0);
+    const cancelled = await request(server).post(`/api/v1/orders/${code}/cancel`).set('x-user-id', c.userId).set('x-tenant-id', c.tenantId).send({ reason: 'test' });
+    expect(cancelled.body.status).toBe('cancelled');
+  });
 });

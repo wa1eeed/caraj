@@ -112,3 +112,37 @@ Claude Code: keep this file updated at the end of every phase.
 2. **Fleet (company):** `DEV_ADMIN_USER_ID=<company user> DEV_TENANT_ID=<CO id>` → `/c/vehicles`, `/c/vehicles/new` (catalog cascade + live Plate).
 3. **Pricing (provider):** `DEV_ADMIN_USER_ID=<PV26AA03 user> DEV_TENANT_ID=<PV26AA03 id>` → `/p/pricing` (النقل/التخزين tabs, VAT toggle). Quote: `POST /api/v1/pricing/quote {fromCityId,toCityId,bodyType}`.
 4. **Admin:** `DEV_ADMIN_USER_ID=<US26AA01 id>` → `/admin/providers` (register a provider first to populate the inbox), `/admin/catalog`, `/admin/locations`, `/admin/billing`.
+
+## Phase 2 — transport (wf-04, wf-20) (Dec 2026)
+**Order lifecycle backbone.** `packages/domain/order-state` is the canonical state machine (the `order_status` enum + allowed transitions, CANCELLABLE/TERMINAL); every state change goes through `assertTransition`. The workflow doc's granular tracking sub-states (en_route/at_pickup/picked_up/at_final) live inside `in_progress`, tracked on `transport_stops` (arrived_at/departed_at) and `handovers`.
+
+**Built & verified (API via curl + screens live):**
+- **Read + lists:** OrdersService (RLS-scoped list/detail; admin bypass). Screens: ClientOrders, AppOrders, TransportOrders (`/p/transport`, عميل-فرد tag + net + driver), AdminOrders, + detail views (App/Client/Provider/Admin).
+- **Booking (OrderBookingService):** multi-stop quote across eligible providers (Σ leg city-pair rates, assessment round-trip rate), order creation (order+transport_order+stops+15-min offer+status history+vehicle_event). Quote runs as the system (worker) because provider rates cross tenants and are surfaced to the customer at quote time (docs/16, ProviderPricing). Screens: ClientRequest (`/c/orders/new`, route builder), AppTransport (`/transport`).
+- **Provider workflow (OrderWorkflowService):** accept (offer-expiry check) / decline / assign (driver+truck, overlap guard — no two active single-car tasks unless multi-car carrier). ProviderOrderActions: live 15-min countdown + accept + driver picker.
+- **Driver (DriverService):** tasks, start (→in_progress), pickup (6 geo/time-stamped photos → files+photos, pickup.done, stop departed), track (tracking_points). Screens: DriverTasks (`/driver`), DriverApp pickup grid (`/driver/:code`).
+- **Handover (HandoverService):** recipient OTP (gateway mock) → confirm (verify + signature → handover + handover_certificate HC.. + verify_token, delivery.done, in_progress→delivered→completed, assignment released). Public certificate verify (QR token; wrong token 404). Screens: driver handover step, HandoverCertificate (`/certificates/:code`, كراج brand).
+- **Cancel/reschedule (CustomerOrderService, wf-20):** cancel policy fee by status (free pending, 10% accepted, 25% assigned, +VAT; refund = total − fee), reschedule window (free before assignment). Screens: cancel + reschedule (`/orders/:code/cancel|reschedule`).
+
+**Deferred (noted, not invented):**
+- **Escrow → provider-payable ledger** on handover, and **refund ledger** on cancel: the ledger (`ledger_*`) is Phase 4 money; Phase 2 completes the order + records the fee/amounts on the order, leaving the postings to wf-14/17.
+- **Live map (MapLibre + self-hosted PMTiles / OSRM path):** AppTrack/ProviderTracking show stop-progress + a map placeholder; tiles + the map styles land in the maps pass. tracking_points ingest is live.
+- **Certificate QR image + server-side PDF (Playwright/Chromium):** HandoverCertificate is a faithful HTML view (doubles as the PDF template) with the verify URL + a QR placeholder; the rendered QR + `certificate_pdf` file land in the PDF pass.
+- **ProviderHome incoming-orders widget, wf-19 manual orders, wf-05 assessment-derived exits, wf-24 renewal failures:** later slices/phases.
+
+**Design vs workflow note:** DriverApp draws 6 pickup photos as أمامية/خلفية/يمين/يسار/العداد/الخدش(damage); wf-04 lists front/back/left/right/odometer/**fuel**. The business rule (wf-04) wins — the API requires those 6 angles (fuel, not damage); existing-damage marking uses `damage_marks` separately. The UI labels the 6 per wf-04.
+
+**Client-write session limitation (unchanged):** all customer/provider/driver *write* actions are client `fetch` with `credentials:'include'`; the Next `/api` proxy forwards only cookies, so without a real login session they 401. Every write path is proven via curl with `x-user-id`/`x-tenant-id`; SSR reads use the `DEV_*` fallback.
+
+## Phase 2 — acceptance (Dec 2026)
+- **DB:** `rebuild.sh caraj` green (43 invariants), **no Drizzle drift** (Phase 2 used existing tables — no new migration). DB left pristine (e2e/curl test orders cleared by the rebuild).
+- **Tests:** `@caraj/domain` **28/28** (+6 order-state). API e2e **12/12** (+3 Phase-2: quote per-line VAT, create→accept via the state machine, wf-20 free-cancel). Suite stays repeatable (new codes per run).
+- **Typecheck + lint:** green across api + web.
+- **Visual:** verified live against the design (brand كراج): ClientOrders, AppOrders, TransportOrders, AppOrderDetail (tracking banner), ClientOrderDetail, ClientRequest (quote computed), AppTransport (SUV priced), provider order detail (live countdown + accept), DriverTasks, DriverApp pickup grid (capture toggle), HandoverCertificate, cancel policy screen. Automated visual-diff runs in CI.
+
+**Phase 2 demo:** `rebuild.sh caraj`, API `PORT=4100 … dev`, web `… dev` with the right `DEV_ADMIN_USER_ID`/`DEV_TENANT_ID`.
+1. Company `/c/orders/new` → build route → quote → (API) place order.
+2. Provider `/p/transport/:code` → 15-min countdown → accept → assign driver.
+3. Driver `/driver` → task → `/driver/:code` → start → 6-photo pickup → send OTP → confirm → certificate.
+4. Certificate `/certificates/:code?t=token` (public QR verify).
+5. Customer `/orders/:code` → cancel (policy fee) or reschedule.
