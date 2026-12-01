@@ -146,3 +146,33 @@ Claude Code: keep this file updated at the end of every phase.
 3. Driver `/driver` → task → `/driver/:code` → start → 6-photo pickup → send OTP → confirm → certificate.
 4. Certificate `/certificates/:code?t=token` (public QR verify).
 5. Customer `/orders/:code` → cancel (policy fee) or reschedule.
+
+## Phase 3 — storage (wf-06, wf-07) (Dec 2026)
+**Built & verified (API via curl + screens live):**
+- **Packages + booking (StorageService, wf-06):** packages (visible, system-scoped) + my-packages (RLS), quote (unit price × qty + VAT per line), book (orders service=storage + storage_orders, booked→awaiting arrival, vehicle_event), 12-feature library constant. Screens: AppStorage (`/storage`, package picker + unit/qty + VAT total), StoragePackages (`/p/packages`, provider packages + 12-feature library).
+- **Intake (IntakeService, wf-06 5 steps):** pending queue, bays, intake (VIN/plate match, 10-point checklist, damage marks, 8 photos → files+photos, bay assign → occupied, accepted→in_progress clock start); missing-photo + bay-not-free guards. Screens: WarehouseBays (`/p/bays`, bay map by zone), WarehouseIntake queue (`/p/intake`) + 5-step wizard (`/p/intake/:code`).
+- **Exits + billing (ExitService, wf-07):** requestExit (arrears block permanent exit per wf-24), prepare, exit OTP, confirmExit (OTP → exited; permanent frees bay + completes order; temporary → bay out_temporarily; exit.temporary/final events), exits queue, monthlyBilling (per-client aggregate run as system so company names resolve across tenants; individuals → «أفراد»). Screen: WarehouseExits (`/p/exits`, exit queue + monthly billing tab).
+- **Manage (AppStorageOrder):** storageDetail + extend (adds qty/end_date/total). Screen: `/storage/:code` — تمديد الباقة / أستلمها بنفسي (→ permanent exit) / سلّمها لي (→ transport booking) + timeline. AppOrders routes storage cards here.
+
+**Storage states mapping:** the workflow doc's storage lifecycle (booked → awaiting_arrival → in_storage → out_temporarily ↔ in_storage → exit_requested → exited → closed) maps onto `orders.status` (accepted = booked/awaiting arrival, in_progress = in storage, completed = exited) plus `bays.status` (occupied/out_temporarily/free), `exit_requests.status` and `storage_renewals`.
+
+**RLS note (customer vs provider views):** quote/packages/billing cross tenants (provider rates/packages shown to customers; provider bills client companies), so those run as the system (worker) with explicit scoping — RLS would hide the other tenant's rows. A customer's storage detail may not show the provider's bay code (bays are provider-scoped); informational only.
+
+**Deferred (noted, not invented):**
+- **wf-24 auto-renewal failure** (storage_renewals scheduler: 3-day grace → daily rate → collections, exit blocked while arrears): the arrears-block on permanent exit is enforced; the renewal *scheduler* is a BullMQ job (Phase 7/8 jobs). 
+- **WarehouseVehicle** (warehouse stored-vehicle file): the data is covered by the order/storage detail; the dedicated warehouse file view is a follow-up.
+- **Invoice issuance (IN) + ZATCA** from the billing tab «إصدار الفواتير»: Phase 4 money/e-invoicing; the button is present, aggregation is live.
+- **Escrow/refund ledger** on storage completion: Phase 4, as in Phase 2.
+- Client-write session limitation unchanged (writes proven via curl with `x-user-id`).
+
+## Phase 3 — acceptance (Dec 2026)
+- **DB:** `rebuild.sh caraj` green (43 invariants), **no Drizzle drift** (Phase 3 used existing tables — no new migration). DB left pristine.
+- **Tests:** `@caraj/domain` 28/28. API e2e **14/14** (+2 Phase-3: storage quote unit×qty+VAT, book→intake assigns bay + starts clock).
+- **Typecheck + lint:** green across api + web.
+- **Visual:** verified live (brand كراج): AppStorage, StoragePackages, WarehouseBays, WarehouseIntake queue + 5-step wizard, WarehouseExits (queue + billing tab), AppStorageOrder.
+
+**Phase 3 demo:** `rebuild.sh caraj`, API + web with context.
+1. Individual `/storage` → pick package → book.
+2. Warehouse `/p/intake` → wizard (match → checklist → damage → 8 photos → bay) → in storage.
+3. `/p/bays` bay map; `/p/exits` exit queue + monthly billing.
+4. Individual `/storage/:code` → extend / pickup (OTP exit).

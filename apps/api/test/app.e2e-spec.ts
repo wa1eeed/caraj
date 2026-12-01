@@ -180,6 +180,38 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(accepted.body.status).toBe('accepted');
   });
 
+  // ---- Phase 3 (storage, wf-06) ----
+  it('wf-06: storage quote = unit price × qty + per-line VAT', async () => {
+    const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const packageId = await idOf(sql`select id from storage_packages where name = 'مميّز' limit 1`);
+    const r = await request(server).post('/api/v1/storage/quote').set('x-user-id', userId).send({ packageId, unit: 'month', qty: 2 });
+    expect(r.status).toBe(201);
+    expect(r.body.netMinor).toBe(170000); // 850 × 2
+    expect(r.body.vatMinor).toBe(25500);
+    expect(r.body.totalMinor).toBe(195500);
+  });
+
+  it('wf-06: book storage → warehouse intake assigns a bay and starts the clock', async () => {
+    const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const vehicleCode = await codeOf(sql`select code from vehicles where owner_user_id = (select id from users where code = 'US26AB12') limit 1`);
+    const packageId = await idOf(sql`select id from storage_packages where name = 'أساسي' limit 1`);
+    const booked = await request(server).post('/api/v1/storage/book').set('x-user-id', userId).send({ vehicleCode, packageId, unit: 'month', qty: 1, startDate: '2026-12-10' });
+    expect(booked.status).toBe(201);
+    expect(booked.body.status).toBe('accepted');
+    const code = booked.body.code;
+
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA07') limit 1`);
+    const providerTenant = await idOf(sql`select id from tenants where code = 'PV26AA07'`);
+    const bayId = await idOf(sql`select id from bays where tenant_id = (select id from tenants where code = 'PV26AA07') and status = 'free' limit 1`);
+    const intake = await request(server)
+      .post(`/api/v1/storage/intake/${code}`)
+      .set('x-user-id', providerUser)
+      .set('x-tenant-id', providerTenant)
+      .send({ vinMatched: true, plateMatched: true, checklist: { keys: true }, bayId, photos: ['front', 'back', 'left', 'right', 'front_left', 'rear_right', 'odometer', 'interior'].map((angle) => ({ angle })) });
+    expect(intake.status).toBe(201);
+    expect(intake.body.status).toBe('in_progress');
+  });
+
   // wf-20 — cancel policy: free while pending_provider
   it('wf-20: cancel is free before the provider accepts', async () => {
     const c = await companyCtx();
