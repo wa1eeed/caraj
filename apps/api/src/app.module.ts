@@ -8,10 +8,11 @@ import { EntitlementsModule } from './entitlements/entitlements.module';
 import { OnboardingModule } from './onboarding/onboarding.module';
 import { CatalogModule } from './catalog/catalog.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
+import { PricingModule } from './pricing/pricing.module';
 import { HealthController } from './health/health.controller';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, GatewayModule, IdentityModule, TenancyModule, EntitlementsModule, OnboardingModule, CatalogModule, VehiclesModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, GatewayModule, IdentityModule, TenancyModule, EntitlementsModule, OnboardingModule, CatalogModule, VehiclesModule, PricingModule],
   controllers: [HealthController],
 })
 export class AppModule {}
