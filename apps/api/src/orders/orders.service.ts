@@ -10,7 +10,7 @@ const ORDER_SELECT = sql`
          o.price_minor, o.vat_minor, o.total_minor, o.platform_fee_minor, o.platform_fee_vat_minor,
          o.scheduled_at, o.created_at, o.completed_at, o.cancel_reason,
          o.customer_name_snapshot, o.customer_phone_masked,
-         v.code as vehicle_code, v.plate_letters, v.plate_digits, v.plate_type,
+         v.code as vehicle_code, v.plate_letters, v.plate_digits, v.plate_type, v.vin,
          coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year,
          p.name as provider_name, p.code as provider_code,
          (select u.name from transport_assignments a join users u on u.id = a.driver_user_id
