@@ -66,7 +66,7 @@ export class VehiclesService {
       if (!v) throw new NotFoundException({ error: 'vehicle_not_found' });
       const events = rows(
         await tx.execute(sql`
-          select e.type, e.at, e.data from vehicle_events e
+          select e.type, e.at, e.data, e.ref_code, e.actor_label from vehicle_events e
           join vehicles vv on vv.id = e.vehicle_id where vv.code = ${code} order by e.at desc limit 100`),
       );
       return { ...v, timeline: events };

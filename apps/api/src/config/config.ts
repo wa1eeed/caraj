@@ -11,7 +11,7 @@ export interface AppConfig {
 
 export function loadConfig(): AppConfig {
   return {
-    port: Number(process.env.PORT ?? 4000),
+    port: Number(process.env.PORT ?? 4100),
     // Login connection; the API assumes caraj_app/admin/worker per request via SET LOCAL ROLE.
     databaseUrl: process.env.DATABASE_URL ?? 'postgres://localhost:5432/caraj',
     gatewayMode: (process.env.GATEWAY_MODE as GatewayMode) ?? 'mock',
