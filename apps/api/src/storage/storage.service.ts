@@ -89,6 +89,58 @@ export class StorageService {
     });
   }
 
+  /** Active storage detail for AppStorageOrder (order + storage info + timeline). */
+  async storageDetail(code: string): Promise<Row> {
+    return this.db.app(async (tx) => {
+      const o = rows(
+        await tx.execute(sql`
+          select o.id, o.code, o.status, o.total_minor,
+                 coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year, v.plate_letters, v.plate_digits, v.plate_type,
+                 so.unit, so.qty, so.start_date, so.end_date, so.auto_renew,
+                 sp.name as package, l.name as warehouse, (select code from bays bb where bb.id = so.bay_id) as bay,
+                 p.name as provider_name
+          from orders o
+          join storage_orders so on so.order_id = o.id
+          join vehicles v on v.id = o.vehicle_id
+          left join trims t on t.id = v.trim_id
+          left join models m on m.id = t.model_id
+          left join brands b on b.id = m.brand_id
+          left join storage_packages sp on sp.id = so.package_id
+          left join locations l on l.id = so.warehouse_location_id
+          join tenants p on p.id = o.provider_tenant_id
+          where o.code = ${code} and o.service = 'storage' limit 1`),
+      )[0];
+      if (!o) throw new NotFoundException({ error: 'storage_order_not_found' });
+      const timeline = rows(await tx.execute(sql`select type, at, data from vehicle_events where ref_code = ${code} order by at desc limit 20`));
+      return { ...o, timeline };
+    });
+  }
+
+  /** Extend the storage by more units (adds to qty, end_date and total). */
+  async extend(code: string, addQty: number): Promise<Row> {
+    const ctx = currentCtx();
+    if (!ctx.userId) throw new ForbiddenException({ error: 'no_session' });
+    if (addQty <= 0) throw new BadRequestException({ error: 'qty_positive' });
+    const result = await this.db.worker(async (tx) => {
+      const so = rows(
+        await tx.execute(sql`
+          select o.id, o.code, o.price_minor, o.vat_minor, o.total_minor, so.unit, so.qty, so.package_id, o.provider_tenant_id
+          from orders o join storage_orders so on so.order_id = o.id where o.code = ${code} and o.service = 'storage' limit 1`),
+      )[0];
+      if (!so) throw new NotFoundException({ error: 'storage_order_not_found' });
+      const { net } = await this.priceFor(tx, { packageId: so.package_id ? String(so.package_id) : undefined, providerTenantId: String(so.provider_tenant_id), unit: so.unit as 'day' | 'month', qty: addQty });
+      const addVat = vatMinor(net);
+      await tx.execute(sql`
+        update storage_orders set qty = qty + ${addQty},
+          end_date = (coalesce(end_date, start_date) + (${addQty} * (case unit when 'month' then interval '1 month' else interval '1 day' end)))::date
+        where order_id = ${String(so.id)}`);
+      await tx.execute(sql`update orders set price_minor = price_minor + ${net}, vat_minor = vat_minor + ${addVat}, total_minor = total_minor + ${net + addVat} where id = ${String(so.id)}`);
+      return { code: String(so.code), addedMinor: net + addVat };
+    });
+    await this.audit.record({ category: 'orders', action: 'storage.extend', objectType: 'order', objectRef: result.code, result: 'ok', tenantId: ctx.tenantId ?? undefined });
+    return { code: result.code, addedMinor: result.addedMinor, status: 'extended' };
+  }
+
   /** Create the storage order (booked → awaiting arrival/intake). */
   async book(input: StorageBookInput): Promise<Row> {
     const ctx = currentCtx();

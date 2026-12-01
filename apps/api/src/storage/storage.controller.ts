@@ -88,4 +88,14 @@ export class StorageController {
   book(@Body() body: StorageBookInput) {
     return this.storage.book(body);
   }
+
+  @Get('orders/:code')
+  storageDetail(@Param('code') code: string) {
+    return this.storage.storageDetail(code);
+  }
+
+  @Post('orders/:code/extend')
+  extend(@Param('code') code: string, @Body() body: { addQty: number }) {
+    return this.storage.extend(code, body.addQty);
+  }
 }

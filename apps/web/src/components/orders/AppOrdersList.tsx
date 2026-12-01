@@ -30,7 +30,7 @@ export function AppOrdersList({ rows }: { rows: Order[] }) {
           const st = ORDER_STATUS[o.status] ?? ORDER_STATUS.draft;
           const tone = { success: ['#E3EFEA', '#0B4539'], warning: ['#FDF1D6', '#6B4700'], danger: ['#FBE4DD', '#912018'], info: ['#E7EEFA', '#1D4A8C'], purple: ['#F3E8F7', '#6B2C85'], neutral: ['#F0EEE8', '#34424C'] }[st.tone] ?? ['#F0EEE8', '#34424C'];
           return (
-            <a key={o.code} href={`/orders/${o.code}`} style={{ textDecoration: 'none', color: '#0E1B24' }}>
+            <a key={o.code} href={o.service === 'storage' ? `/storage/${o.code}` : `/orders/${o.code}`} style={{ textDecoration: 'none', color: '#0E1B24' }}>
               <div style={{ background: '#FFFFFF', borderRadius: 20, border: '1px solid #E6E4DE', boxShadow: '0 10px 24px -18px rgba(11,22,32,0.35)', padding: 16, display: 'flex', gap: 14, alignItems: 'center' }}>
                 <span style={{ width: 44, height: 44, flex: '0 0 44px', borderRadius: 14, background: ic.bg, color: ic.fg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} aria-hidden="true"><path d={ic.path} /></svg>
