@@ -2,15 +2,47 @@ import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { StorageService, FEATURE_LIBRARY, type StorageQuoteInput, type StorageBookInput } from './storage.service';
 import { IntakeService, CHECKLIST, INTAKE_ANGLES, type IntakeInput } from './intake.service';
+import { ExitService, type ExitRequestInput } from './exit.service';
 
-/** Storage booking + intake (wf-06). */
+/** Storage booking + intake + exits (wf-06/07). */
 @ApiTags('storage')
 @Controller('storage')
 export class StorageController {
   constructor(
     private readonly storage: StorageService,
     private readonly intake: IntakeService,
+    private readonly exit: ExitService,
   ) {}
+
+  @Get('exits')
+  exits() {
+    return this.exit.exits();
+  }
+
+  @Get('billing')
+  billing() {
+    return this.exit.monthlyBilling();
+  }
+
+  @Post('orders/:code/exit')
+  requestExit(@Param('code') code: string, @Body() body: ExitRequestInput) {
+    return this.exit.requestExit(code, body);
+  }
+
+  @Post('exits/:id/prepare')
+  prepare(@Param('id') id: string) {
+    return this.exit.prepare(id);
+  }
+
+  @Post('exits/:id/otp')
+  exitOtp(@Param('id') id: string) {
+    return this.exit.exitOtp(id);
+  }
+
+  @Post('exits/:id/confirm')
+  confirmExit(@Param('id') id: string, @Body() body: { challengeId: string; otp: string; recipientName: string }) {
+    return this.exit.confirmExit(id, body.challengeId, body.otp, body.recipientName);
+  }
 
   @Get('intake/pending')
   pending() {
