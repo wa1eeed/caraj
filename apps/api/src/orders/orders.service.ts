@@ -90,8 +90,11 @@ export class OrdersService {
       const certificate = rows(
         await tx.execute(sql`select hc.code, hc.verify_token, hc.issued_at from handover_certificates hc where hc.order_id = ${oid} order by hc.issued_at desc limit 1`),
       )[0];
+      const offer = rows(
+        await tx.execute(sql`select expires_at, eta_minutes from order_offers where order_id = ${oid} and status = 'offered' order by created_at desc limit 1`),
+      )[0];
 
-      return { ...order, transport: transport ?? null, stops, history, photos, assignment: assignment ?? null, certificate: certificate ?? null };
+      return { ...order, transport: transport ?? null, stops, history, photos, assignment: assignment ?? null, certificate: certificate ?? null, offer: offer ?? null };
     });
   }
 }
