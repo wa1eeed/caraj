@@ -10,6 +10,7 @@ out/
 .turbo/
 *.tsbuildinfo
 coverage/
+storybook-static/
 .expo/
 expo-env.d.ts
 
