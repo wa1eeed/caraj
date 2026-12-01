@@ -91,4 +91,46 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(r.body.appended).toBe(1);
     expect(r.body.chainBrokenAtSeq).toBeNull();
   });
+
+  // helper: resolve a seeded id by code
+  const idOf = (tableSql: ReturnType<typeof sql>) =>
+    app.get(DatabaseService).admin(async (tx) => String(((await tx.execute(tableSql)) as Record<string, unknown>[])[0]!.id));
+
+  // wf-03 — the garage/fleet is RLS-scoped to the owner (individual sees only their own)
+  it('wf-03: vehicles list is scoped to the owner', async () => {
+    const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const r = await request(server).get('/api/v1/vehicles').set('x-user-id', userId);
+    expect(r.status).toBe(200);
+    expect(Array.isArray(r.body)).toBe(true);
+    expect(r.body.length).toBe(3); // the individual's three cars
+    expect(r.body.every((v: { code: string }) => v.code.startsWith('VH'))).toBe(true);
+  });
+
+  // wf-04 — transport quote: provider rate + 15% VAT per line (integer halalas, half-up)
+  it('wf-04: transport quote computes VAT per line', async () => {
+    const userId = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id join tenants t on t.id = m.tenant_id where t.code = 'PV26AA03' limit 1`);
+    const tenantId = await idOf(sql`select id from tenants where code = 'PV26AA03'`);
+    const fromCityId = await idOf(sql`select id from cities where name_ar = 'الرياض'`);
+    const toCityId = await idOf(sql`select id from cities where name_ar = 'الدمام'`);
+    const r = await request(server)
+      .post('/api/v1/pricing/quote')
+      .set('x-user-id', userId)
+      .set('x-tenant-id', tenantId)
+      .send({ fromCityId, toCityId, bodyType: 'suv' });
+    expect(r.status).toBe(201);
+    expect(r.body.netMinor).toBe(99000);
+    expect(r.body.vatMinor).toBe(14850); // 99000 * 0.15
+    expect(r.body.totalMinor).toBe(113850);
+    expect(r.body.platformFee.chargedTo).toBe('provider');
+  });
+
+  // wf-01 — the admin provider-review API is platform-guarded
+  it('wf-01: provider-review admin API requires platform staff', async () => {
+    const anon = await request(server).get('/api/v1/admin/providers');
+    expect(anon.status).toBe(401);
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const ok = await request(server).get('/api/v1/admin/providers').set('x-user-id', adminId);
+    expect(ok.status).toBe(200);
+    expect(Array.isArray(ok.body)).toBe(true);
+  });
 });
