@@ -31,4 +31,9 @@ export class CatalogController {
   locations(@Query('city') city?: string) {
     return this.catalog.locations(city);
   }
+
+  @Get('locations-admin')
+  allLocations() {
+    return this.catalog.allLocations();
+  }
 }

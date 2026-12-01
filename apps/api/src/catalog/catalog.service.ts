@@ -41,4 +41,19 @@ export class CatalogService {
       );
     });
   }
+
+  /** All approved destinations for AdminLocations (incl. owner + hours + status). */
+  allLocations(): Promise<Row[]> {
+    return this.db.app((tx) =>
+      tx
+        .execute(sql`
+          select l.id, l.type, l.name, l.district, c.name_ar as city, t.name as owner,
+                 l.hours, l.capacity, l.status, l.visible_in_order_form
+          from locations l
+          left join cities c on c.id = l.city_id
+          left join tenants t on t.id = l.owner_tenant_id
+          order by c.name_ar, l.name`)
+        .then(rows),
+    );
+  }
 }
