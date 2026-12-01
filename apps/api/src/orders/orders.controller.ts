@@ -3,6 +3,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { OrdersService } from './orders.service';
 import { OrderBookingService, type QuoteInput, type CreateOrderInput } from './booking.service';
 import { OrderWorkflowService } from './workflow.service';
+import { CustomerOrderService } from './customer.service';
 import { PlatformGuard } from '../tenancy/guards';
 
 /** Orders read + booking (wf-04). Powers ClientOrders, AppOrders, TransportOrders,
@@ -14,6 +15,7 @@ export class OrdersController {
     private readonly orders: OrdersService,
     private readonly booking: OrderBookingService,
     private readonly workflow: OrderWorkflowService,
+    private readonly customer: CustomerOrderService,
   ) {}
 
   @Get()
@@ -54,6 +56,21 @@ export class OrdersController {
   @Post(':code/assign')
   assign(@Param('code') code: string, @Body() body: { driverUserId: string; truckId?: string }) {
     return this.workflow.assign(code, body.driverUserId, body.truckId);
+  }
+
+  @Get(':code/cancel-quote')
+  cancelQuote(@Param('code') code: string) {
+    return this.customer.cancelQuote(code);
+  }
+
+  @Post(':code/cancel')
+  cancel(@Param('code') code: string, @Body() body: { reason?: string }) {
+    return this.customer.cancel(code, body?.reason);
+  }
+
+  @Post(':code/reschedule')
+  reschedule(@Param('code') code: string, @Body() body: { windowStart?: string; windowEnd?: string }) {
+    return this.customer.reschedule(code, body?.windowStart, body?.windowEnd);
   }
 
   @Get(':code')
