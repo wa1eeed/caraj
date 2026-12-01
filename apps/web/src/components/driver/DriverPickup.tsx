@@ -41,6 +41,26 @@ export function DriverPickup({ code, status: initial, stops, vehicle }: Props) {
   }
 
   const pickupDeparted = stops.find((s) => s.role === 'pickup')?.departed_at;
+  const [hoStage, setHoStage] = useState<'idle' | 'otp'>('idle');
+  const [challengeId, setChallengeId] = useState('');
+  const [devCode, setDevCode] = useState('');
+  const [otp, setOtp] = useState('');
+  const [recipient, setRecipient] = useState('');
+
+  async function requestOtp() {
+    try {
+      const r = await post('handover/otp');
+      setChallengeId(r.challengeId);
+      setDevCode(r.devCode ?? '');
+      setHoStage('otp');
+    } catch { /* shown */ }
+  }
+  async function confirmHandover() {
+    try {
+      const r = await post('handover', { challengeId, otp, recipientName: recipient });
+      window.location.href = `/certificates/${r.certificate}`;
+    } catch { /* shown */ }
+  }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -58,7 +78,20 @@ export function DriverPickup({ code, status: initial, stops, vehicle }: Props) {
       {status === 'assigned' ? (
         <button onClick={start} disabled={busy} style={{ height: 56, borderRadius: 14, border: 0, background: '#0F5C4D', color: '#FFFFFF', fontFamily: 'inherit', fontWeight: 700, fontSize: 16, cursor: 'pointer' }}>بدء الرحلة والتوجه للاستلام</button>
       ) : pickupDeparted ? (
-        <div style={{ background: '#173B33', borderRadius: 14, padding: 18, textAlign: 'center', color: '#BFE3D5', fontWeight: 600 }}>تم توثيق الاستلام ✓ — تابع إلى محطة التسليم</div>
+        <div style={{ background: '#13222B', border: '1px solid #223742', borderRadius: 18, padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ background: '#173B33', borderRadius: 12, padding: 12, textAlign: 'center', color: '#BFE3D5', fontWeight: 600, fontSize: 13.5 }}>تم توثيق الاستلام ✓</div>
+          <b style={{ fontSize: 15 }}>تسليم المركبة للمستلم</b>
+          {hoStage === 'idle' ? (
+            <button onClick={requestOtp} disabled={busy} style={{ height: 52, borderRadius: 14, border: 0, background: '#0F5C4D', color: '#FFFFFF', fontFamily: 'inherit', fontWeight: 700, fontSize: 15, cursor: 'pointer' }}>إرسال رمز التحقق للمستلم</button>
+          ) : (
+            <>
+              {devCode ? <div style={{ fontSize: 12, color: '#F2B33D', textAlign: 'center' }}>رمز تجريبي: {devCode}</div> : null}
+              <input value={recipient} onChange={(e) => setRecipient(e.target.value)} placeholder="اسم المستلم" style={{ height: 50, borderRadius: 12, border: '1px solid #3A5260', background: '#0E1C24', color: '#FFFFFF', padding: '0 14px', fontFamily: 'inherit', fontSize: 15 }} />
+              <input value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 4))} dir="ltr" inputMode="numeric" placeholder="____" style={{ height: 56, borderRadius: 12, border: '1px solid #3A5260', background: '#0E1C24', color: '#FFFFFF', padding: '0 14px', fontFamily: "'Readex Pro', sans-serif", fontSize: 24, letterSpacing: 10, textAlign: 'center' }} />
+              <button onClick={confirmHandover} disabled={busy || otp.length < 4 || !recipient.trim()} style={{ height: 56, borderRadius: 14, border: 0, background: otp.length === 4 && recipient.trim() ? '#0F5C4D' : '#2A3B47', color: otp.length === 4 && recipient.trim() ? '#FFFFFF' : '#8FA1AD', fontFamily: 'inherit', fontWeight: 700, fontSize: 16, cursor: 'pointer' }}>تأكيد التسليم وإصدار المحضر</button>
+            </>
+          )}
+        </div>
       ) : (
         <>
           <div style={{ background: '#13222B', border: '1px solid #223742', borderRadius: 18, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
