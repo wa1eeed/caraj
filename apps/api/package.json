@@ -9,7 +9,7 @@
     "build": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "test": "jest --passWithNoTests",
-    "test:e2e": "jest --config test/jest-e2e.json --passWithNoTests --runInBand"
+    "test:e2e": "jest --config test/jest-e2e.json --passWithNoTests --runInBand --forceExit"
   },
   "dependencies": {
     "@caraj/db": "workspace:*",

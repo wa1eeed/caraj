@@ -1,0 +1,14 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": "..",
+  "testEnvironment": "node",
+  "testRegex": "\\.e2e-spec\\.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": ["ts-jest", { "isolatedModules": true, "tsconfig": "<rootDir>/tsconfig.json" }]
+  },
+  "moduleNameMapper": {
+    "^@caraj/db$": "<rootDir>/../../packages/db/src/index.ts",
+    "^@caraj/domain$": "<rootDir>/../../packages/domain/src/index.ts"
+  },
+  "testTimeout": 30000
+}
