@@ -44,6 +44,14 @@ Claude Code: keep this file updated at the end of every phase.
 
 **Phase 0 progress:** 0A monorepo (pnpm+turbo+config+CI) ✓ · 0B db rename + Drizzle ✓ (43 tests green, drift check green) · 0C packages/domain (ids/money/vat, 22 tests green) ✓ · 0D packages/ui ✓ — tokens+fonts, Plate (verified vs PlateShowcase), unified state components (verified vs StatesShowcase), layout Sidebar/Topbar/AppNav (verified; provider menu built from active modules), core primitives, and Storybook (build-storybook green). Next: 0E apps/api, 0F apps/web, 0G packages/emails, 0H acceptance.
 
+**0E — API (NestJS 11) complete & verified live against `caraj`:**
+- Scaffold + DB/RLS: ts-node + tsconfig-paths; `runScoped` (SET LOCAL ROLE + set_config per tx); AsyncLocalStorage context from session cookie (dev headers fallback). RLS proven at API level (provider sees 4/12 orders, company 5/12).
+- Gateway: offline mock adapters (Authentica/Resend/R2/Nominatim/OSRM/Payment + stubs); `gw_` call log (redacted), route policies, in-memory idempotency, webhook exactly-once; AdminIntegrations.
+- Identity (wf-02): OTP login→session, password login/recovery (single-use 30-min token, ≥12 policy, revoke sessions), 5-fail→15-min lockout. scrypt; failure recorded in its own tx so it commits before throwing.
+- Tenancy + audit (wf-27): append-only audit (DB hash chain; UPDATE/DELETE denied even to superuser); RBAC PermissionsService + PlatformGuard; AdminTenants/AdminAuditLog/me.permissions.
+- Entitlements (docs/06): resolve plan→add-ons→override→module, cached in-memory; can/limit/consume (atomic, over-limit rollback); @RequiresFeature; AdminEntitlements/ProviderServices (wf-08 licensed→review). Verified: fleet.drivers 20+10add-on=30; auction.events locked module_inactive.
+- **Decisions/notes:** entitlement cache is in-memory in Phase 0 → **Redis in prod** (invalidate on change). API `build` script is `tsc --noEmit` for now; production bundling (SWC/webpack, since esbuild drops decorator metadata) is Phase 8. `@typescript-eslint/consistent-type-imports` is OFF for apps/api — its autofix turns DI constructor imports into `import type` and breaks Nest DI. Tenant `role_permissions` are not seeded (only platform roles), so tenant users resolve empty permissions until seeded/managed.
+
 **0D deferrals (documented, not skipped):**
 - `PhotoGrid` and `DamageDiagram` are ported from their exact source screens in Phase 2–3 (WarehouseIntake, DriverApp, AppClaim) rather than invented now (CLAUDE.md §0.4).
 - Automated `tools/visual-diff.py` pixel report runs in CI and the 0H acceptance pass (pip install pillow numpy is clean on CI; local macOS Python is PEP-668 externally-managed → use a venv). Key 0D components were already verified manually by SSR-rendering them in the browser and comparing to `screens/07-components/`.
