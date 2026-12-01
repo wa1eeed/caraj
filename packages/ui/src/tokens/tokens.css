@@ -1,0 +1,36 @@
+/* CARAJ design tokens as CSS custom properties (docs/09-design-system.md).
+   Import once at the app root. The UI is light-surface first; dark areas
+   (sidebar, app-dark, plate) are explicit, not a prefers-color-scheme theme. */
+:root {
+  --caraj-ink: #0e1b24;
+  --caraj-ink-deep: #0b1620;
+  --caraj-ink-2: #132330;
+  --caraj-ink-2-border: #1e3341;
+  --caraj-text-2: #34424c;
+  --caraj-muted: #5a6670;
+  --caraj-muted-app: #6a747c;
+  --caraj-sidebar-text: #c9d3da;
+  --caraj-sidebar-caption: #8fa1ad;
+  --caraj-sidebar-group: #6f8492;
+  --caraj-brand: #0f5c4d;
+  --caraj-brand-hover: #0b4539;
+  --caraj-brand-active-bg: #173b33;
+  --caraj-brand-active-inset: #3fb68b;
+  --caraj-accent: #f2b33d;
+  --caraj-ground: #f4f3ef;
+  --caraj-ground-app: #f6f4ef;
+  --caraj-surface: #ffffff;
+  --caraj-surface-2: #fafaf8;
+  --caraj-line: #e6e4de;
+  --caraj-line-2: #f0eee8;
+  --caraj-line-input: #cfcbc0;
+  --caraj-disabled: #dad7ce;
+  --caraj-row-hover: #f1f7f4;
+
+  --caraj-font-ui: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --caraj-font-display: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
+  --caraj-font-plate: Arial, 'Arial Unicode MS', 'Helvetica Neue', sans-serif;
+
+  --caraj-shadow-card: 0 1px 2px rgba(14, 27, 36, 0.04);
+  --caraj-shadow-app: 0 10px 24px -18px rgba(11, 22, 32, 0.35);
+}
