@@ -1,0 +1,29 @@
+{
+  "name": "caraj",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CARAJ (كراج) — multi-tenant vehicle services platform for Saudi Arabia",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.11.0",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
+    "db:rebuild": "PGHOST=${PGHOST:-localhost} PGUSER=${PGUSER:-$USER} db/tools/rebuild.sh caraj",
+    "db:pull": "pnpm --filter @caraj/db drizzle:pull"
+  },
+  "devDependencies": {
+    "@caraj/config": "workspace:*",
+    "prettier": "3.4.2",
+    "turbo": "2.3.3",
+    "typescript": "5.7.2"
+  }
+}
