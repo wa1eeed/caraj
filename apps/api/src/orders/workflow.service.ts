@@ -4,6 +4,7 @@ import { assertTransition, type OrderStatus } from '@caraj/domain';
 import { DatabaseService } from '../database/database.service';
 import { currentCtx } from '../database/context';
 import { AuditService } from '../tenancy/audit.service';
+import { NotificationService } from '../notifications/notification.service';
 
 type Row = Record<string, unknown>;
 const rows = (r: unknown): Row[] => r as Row[];
@@ -15,6 +16,7 @@ export class OrderWorkflowService {
   constructor(
     private readonly db: DatabaseService,
     private readonly audit: AuditService,
+    private readonly notifications: NotificationService,
   ) {}
 
   /** Load the order for a provider action, enforcing provider ownership. */
@@ -46,6 +48,8 @@ export class OrderWorkflowService {
       }
       await tx.execute(sql`update order_offers set status = 'accepted', responded_at = now(), responded_by = ${currentCtx().userId ?? null} where id = ${String(offer.id)}`);
       await this.transition(tx, order, 'accepted', 'provider accepted');
+      const cust = rows(await tx.execute(sql`select customer_user_id from orders where id = ${String(order.id)}`))[0];
+      if (cust?.customer_user_id) await this.notifications.emit(tx, String(cust.customer_user_id), 'order.accepted', 'قُبل طلبك', `قبل المزوّد طلبك ${String(order.code)} — سيُسنَد سائق قريباً.`, `/orders/${String(order.code)}`, String(order.code));
       return { code: order.code };
     });
     await this.audit.record({ category: 'orders', action: 'order.accept', objectType: 'order', objectRef: code, result: 'ok', tenantId: currentCtx().tenantId ?? undefined });

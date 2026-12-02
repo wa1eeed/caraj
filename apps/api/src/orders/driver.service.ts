@@ -4,6 +4,7 @@ import { assertTransition } from '@caraj/domain';
 import { DatabaseService } from '../database/database.service';
 import { currentCtx } from '../database/context';
 import { AuditService } from '../tenancy/audit.service';
+import { NotificationService } from '../notifications/notification.service';
 
 type Row = Record<string, unknown>;
 const rows = (r: unknown): Row[] => r as Row[];
@@ -23,6 +24,7 @@ export class DriverService {
   constructor(
     private readonly db: DatabaseService,
     private readonly audit: AuditService,
+    private readonly notifications: NotificationService,
   ) {}
 
   /** Tasks assigned to the signed-in driver (active assignment, assigned/in_progress). */
@@ -70,6 +72,8 @@ export class DriverService {
       assertTransition(order.status as 'assigned', 'in_progress');
       await tx.execute(sql`update orders set status = 'in_progress' where id = ${String(order.id)}`);
       await tx.execute(sql`insert into order_status_history (order_id, from_status, to_status, actor_user_id, note) values (${String(order.id)}, ${order.status as string}::order_status, 'in_progress', ${currentCtx().userId ?? null}, 'driver started')`);
+      const cust0 = rows(await tx.execute(sql`select customer_user_id from orders where id = ${String(order.id)}`))[0];
+      if (cust0?.customer_user_id) await this.notifications.emit(tx, String(cust0.customer_user_id), 'order.en_route', 'سيارتك في الطريق', `بدأ السائق رحلة طلبك ${String(order.code)} — تابعها مباشرةً.`, `/track/${String(order.code)}`, String(order.code));
       await tx.execute(sql`update transport_stops set arrived_at = now() where order_id = ${String(order.id)} and role = 'pickup' and arrived_at is null`);
       return { code: order.code };
     });

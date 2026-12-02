@@ -4,6 +4,7 @@ import { vatMinor } from '@caraj/domain';
 import { DatabaseService } from '../database/database.service';
 import { currentCtx } from '../database/context';
 import { AuditService } from '../tenancy/audit.service';
+import { NotificationService } from '../notifications/notification.service';
 
 type Row = Record<string, unknown>;
 const rows = (r: unknown): Row[] => r as Row[];
@@ -48,6 +49,7 @@ export class OrderBookingService {
   constructor(
     private readonly db: DatabaseService,
     private readonly audit: AuditService,
+    private readonly notifications: NotificationService,
   ) {}
 
   /** Resolve each stop to a city + coordinates (locations carry city/lat/lng). */
@@ -187,6 +189,7 @@ export class OrderBookingService {
       await tx.execute(sql`
         insert into vehicle_events (vehicle_id, type, ref_type, ref_id, ref_code, actor_user_id, data)
         values (${String(vehicle.id)}, 'order.created', 'order', ${oid}, ${String(order.code)}, ${ctx.userId}, '{}'::jsonb)`);
+      await this.notifications.emit(tx, ctx.userId!, 'order.placed', 'استلمنا طلبك', `طلبك ${String(order.code)} في انتظار قبول المزوّد.`, `/orders/${String(order.code)}`, String(order.code));
 
       return { id: oid, code: String(order.code), total: net + vat };
     });

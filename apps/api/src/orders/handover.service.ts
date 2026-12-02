@@ -6,6 +6,7 @@ import { currentCtx } from '../database/context';
 import { GatewayService } from '../gateway/gateway.service';
 import { GatewayRoute } from '../gateway/routes';
 import { AuditService } from '../tenancy/audit.service';
+import { NotificationService } from '../notifications/notification.service';
 import { PaymentService } from '../money/payment.service';
 import { InvoiceService } from '../money/invoice.service';
 import { loadConfig } from '../config/config';
@@ -26,6 +27,7 @@ export class HandoverService {
     private readonly audit: AuditService,
     private readonly payments: PaymentService,
     private readonly invoices: InvoiceService,
+    private readonly notifications: NotificationService,
   ) {}
 
   private async loadDriverOrder(tx: Parameters<Parameters<DatabaseService['worker']>[0]>[0], code: string): Promise<Row> {
@@ -101,6 +103,8 @@ export class HandoverService {
       await tx.execute(sql`insert into order_status_history (order_id, from_status, to_status, actor_user_id, note) values (${String(order.id)}, 'in_progress', 'delivered', ${currentCtx().userId ?? null}, 'recipient OTP + signature')`);
       assertTransition('delivered', 'completed');
       await tx.execute(sql`update orders set status = 'completed', completed_at = now() where id = ${String(order.id)}`);
+      const custH = rows(await tx.execute(sql`select customer_user_id from orders where id = ${String(order.id)}`))[0];
+      if (custH?.customer_user_id) await this.notifications.emit(tx, String(custH.customer_user_id), 'handover.done', 'تم تسليم سيارتك', `صدرت شهادة التسليم ${String(cert.code)} لطلبك ${String(order.code)}.`, `/orders/${String(order.code)}`, String(order.code));
       await tx.execute(sql`insert into order_status_history (order_id, from_status, to_status, actor_user_id, note) values (${String(order.id)}, 'delivered', 'completed', ${currentCtx().userId ?? null}, 'handover certificate issued')`);
       // release transport assignment
       await tx.execute(sql`update transport_assignments set released_at = now() where order_id = ${String(order.id)} and released_at is null`);

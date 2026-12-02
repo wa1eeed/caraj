@@ -3,6 +3,7 @@ import { sql, type Transaction } from '@caraj/db';
 import { DatabaseService } from '../database/database.service';
 import { currentCtx } from '../database/context';
 import { AuditService } from '../tenancy/audit.service';
+import { NotificationService } from '../notifications/notification.service';
 
 type Row = Record<string, unknown>;
 const rows = (r: unknown): Row[] => r as Row[];
@@ -27,6 +28,7 @@ export class AuctionService {
   constructor(
     private readonly db: DatabaseService,
     private readonly audit: AuditService,
+    private readonly notifications: NotificationService,
   ) {}
 
   /** Live/scheduled events with lot counts (Auctions / AppAuctions). */
@@ -95,6 +97,12 @@ export class AuctionService {
         insert into bids (listing_id, bidder_id, placed_by, amount_minor, needs_approval, counted)
         values (${String(lot.id)}, ${bidderId}, ${ctx.userId}, ${amountMinor}, ${needsApproval}, ${!needsApproval})`);
       if (!needsApproval) {
+        // notify the prior leader they were outbid, before overwriting the current bid
+        const prior = rows(await tx.execute(sql`
+          select bp.user_id from bids bd join bidder_profiles bp on bp.id = bd.bidder_id
+          where bd.listing_id = ${String(lot.id)} and bd.counted and bd.retracted_at is null and bp.id <> ${bidderId}
+          order by bd.amount_minor desc limit 1`))[0];
+        if (prior?.user_id) await this.notifications.emit(tx, String(prior.user_id), 'auction.outbid', 'تمّت المزايدة عليك', `ارتفعت أعلى مزايدة على اللوت ${String(lot.code)}.`, `/auctions/${String(lot.code)}`, String(lot.code));
         await tx.execute(sql`update listings set current_bid_minor = ${amountMinor}, bid_count = bid_count + 1 where id = ${String(lot.id)}`);
       }
       return { code: String(lot.code), amountMinor, needsApproval };
