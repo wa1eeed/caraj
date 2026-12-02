@@ -13,12 +13,13 @@ import { OrdersModule } from './orders/orders.module';
 import { AuctionsModule } from './auctions/auctions.module';
 import { CompanyModule } from './company/company.module';
 import { NotificationsModule } from './notifications/notifications.module';
+import { LeadsModule } from './leads/leads.module';
 import { StorageModule } from './storage/storage.module';
 import { MoneyModule } from './money/money.module';
 import { HealthController } from './health/health.controller';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, GatewayModule, IdentityModule, TenancyModule, EntitlementsModule, OnboardingModule, CatalogModule, VehiclesModule, PricingModule, OrdersModule, StorageModule, MoneyModule, AuctionsModule, CompanyModule, NotificationsModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, GatewayModule, IdentityModule, TenancyModule, EntitlementsModule, OnboardingModule, CatalogModule, VehiclesModule, PricingModule, OrdersModule, StorageModule, MoneyModule, AuctionsModule, CompanyModule, NotificationsModule, LeadsModule],
   controllers: [HealthController],
 })
 export class AppModule {}

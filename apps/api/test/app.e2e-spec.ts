@@ -429,4 +429,26 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const confirmed = await request(server).post(`/api/v1/provider/manual-orders/${regMade.body.code}/respond`).set('x-user-id', coUser).set('x-tenant-id', coTenant).send({ accept: true });
     expect(confirmed.body.status).toBe('accepted');
   });
+
+  it('wf-29: public quote request creates a QT lead that admin can read', async () => {
+    const made = await request(server).post('/api/v1/quote-requests').send({
+      audience: 'prov', contactName: 'محمد العمري', orgName: 'سطحات العمري', phone: '+966552104418',
+      services: ['t', 's'], planInterest: 'احترافية', cities: 'جدة، مكة', notes: 'نريد التتبّع المباشر.',
+    });
+    expect(made.status).toBe(201);
+    expect(made.body.code).toMatch(/^QT/);
+    expect(made.body.status).toBe('new');
+
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const leads = await request(server).get('/api/v1/admin/quote-requests').set('x-user-id', adminId);
+    expect(leads.status).toBe(200);
+    const found = leads.body.find((l: { code: string }) => l.code === made.body.code);
+    expect(found).toBeTruthy();
+    expect(found.audience).toBe('provider');
+    expect(found.services).toEqual(expect.arrayContaining(['transport', 'storage']));
+
+    // non-staff cannot read the sales pipeline
+    const notStaff = await request(server).get('/api/v1/admin/quote-requests').set('x-user-id', (await idOf(sql`select id from users where code = 'US26AB12'`)));
+    expect(notStaff.status).toBe(403);
+  });
 });

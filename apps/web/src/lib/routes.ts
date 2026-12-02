@@ -1,6 +1,7 @@
 /** Screen-key → route map (docs/11). Used by @caraj/ui layout `resolveHref`. */
 export const ROUTES: Record<string, string> = {
   Main: '/',
+  MarketingPricing: '/pricing',
   Login: '/login',
   AuthRecovery: '/auth/recovery',
   AppSignup: '/signup',
