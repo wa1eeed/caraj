@@ -451,4 +451,37 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const notStaff = await request(server).get('/api/v1/admin/quote-requests').set('x-user-id', (await idOf(sql`select id from users where code = 'US26AB12'`)));
     expect(notStaff.status).toBe(403);
   });
+
+  it('wf-05: assessment centre estimates, submits, and hands the vehicle back (OTP)', async () => {
+    const centreUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA15') limit 1`);
+    const centreTenant = await idOf(sql`select id from tenants where code = 'PV26AA15'`);
+    const hdr = (r: request.Test) => r.set('x-user-id', centreUser).set('x-tenant-id', centreTenant);
+
+    const jobs = await hdr(request(server).get('/api/v1/assessment/jobs'));
+    expect(jobs.status).toBe(200);
+    expect(jobs.body.length).toBeGreaterThanOrEqual(1);
+    const jobId = jobs.body[0].id;
+
+    const saved = await hdr(request(server).post(`/api/v1/assessment/jobs/${jobId}/report`)).send({
+      lines: [
+        { zone: 'خلفي', part: 'الصدام الخلفي', action: 'paint', partsMinor: 0, labourMinor: 45000 },
+        { part: 'حساس الركن', action: 'replace', partsMinor: 38000, labourMinor: 12000 },
+        { part: 'الباب الأيمن', action: 'repair', partsMinor: 0, labourMinor: 25000 },
+      ],
+    });
+    expect(saved.body.status).toBe('estimating');
+    expect(saved.body.totalMinor).toBe(120000);
+
+    const submitted = await hdr(request(server).post(`/api/v1/assessment/jobs/${jobId}/submit`));
+    expect(submitted.body.status).toBe('submitted');
+
+    const ho = await hdr(request(server).post(`/api/v1/assessment/jobs/${jobId}/handover/request`));
+    expect(ho.body.challengeId).toBeTruthy();
+    const done = await hdr(request(server).post(`/api/v1/assessment/jobs/${jobId}/handover/confirm`)).send({ challengeId: ho.body.challengeId, code: ho.body.devCode });
+    expect(done.body.status).toBe('handed_back');
+
+    // a non-centre tenant cannot see the job
+    const outsider = await request(server).get(`/api/v1/assessment/jobs/${jobId}`).set('x-user-id', (await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA07') limit 1`))).set('x-tenant-id', (await idOf(sql`select id from tenants where code = 'PV26AA07'`)));
+    expect(outsider.status).toBe(404);
+  });
 });
