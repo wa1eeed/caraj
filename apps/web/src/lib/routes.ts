@@ -58,6 +58,7 @@ export const ROUTES: Record<string, string> = {
   AppMyAuctions: '/my-auctions',
   AppOrders: '/orders',
   AppGarage: '/garage',
+  AppServices: '/services',
   AppTrack: '/track',
   ClientRequest: '/c/new',
   ClientVehicles: '/c/vehicles',
