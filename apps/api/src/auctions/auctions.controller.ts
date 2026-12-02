@@ -3,6 +3,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { AuctionService } from './auction.service';
 import { ListingRequestService, type CreateRequestInput, type PublishInput } from './listing-request.service';
 import { AuctionEventService, type CreateEventInput } from './event.service';
+import { LiveConsoleService } from './live-console.service';
 
 /** Auctions (wf-09/10/11/12): events, lots, bidding. */
 @ApiTags('auctions')
@@ -129,5 +130,37 @@ export class AuctionEventsController {
   @Get(':id/results')
   results(@Param('id') id: string) {
     return this.ev.results(id);
+  }
+}
+
+/** Live auction console (AuctionLive, wf-10 operation). */
+@ApiTags('auction-live')
+@Controller('provider/auctions/live')
+export class AuctionLiveController {
+  constructor(private readonly live: LiveConsoleService) {}
+
+  @Get()
+  board() {
+    return this.live.board();
+  }
+
+  @Get('lots/:code/bids')
+  bids(@Param('code') code: string) {
+    return this.live.lotBids(code);
+  }
+
+  @Post('lots/:code/close')
+  close(@Param('code') code: string) {
+    return this.live.closeLot(code);
+  }
+
+  @Post('lots/:code/extend')
+  extend(@Param('code') code: string, @Body() body: { seconds?: number }) {
+    return this.live.extend(code, body?.seconds);
+  }
+
+  @Post('bids/:bidId/retract')
+  retract(@Param('bidId') bidId: string, @Body() body: { reason: string }) {
+    return this.live.retractBid(bidId, body.reason);
   }
 }

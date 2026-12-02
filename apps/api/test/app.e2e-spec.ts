@@ -714,4 +714,28 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const lead = await idOf(sql`select current_bid_minor as id from listings where code = ${lotCode}`);
     expect(Number(lead)).toBe(bidAmount);
   });
+
+  it('wf-10: live console lists live lots, extends and closes a lot', async () => {
+    const houseUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id join roles r on r.id = m.role_id where m.tenant_id = (select id from tenants where code = 'PV26AA12') and r.key <> 'driver' limit 1`);
+    const houseTenant = await idOf(sql`select id from tenants where code = 'PV26AA12'`);
+    const house = (r: request.Test) => r.set('x-user-id', houseUser).set('x-tenant-id', houseTenant);
+    const db = app.get(DatabaseService);
+    // ensure a live lot exists for the console at this point in the suite
+    await db.worker((tx) => tx.execute(sql`update listings set status = 'live', closes_at = now() + interval '5 minutes' where code = 'AU26AB14'`));
+
+    const board = await house(request(server).get('/api/v1/provider/auctions/live'));
+    expect(board.status).toBe(200);
+    expect(board.body.lots.find((l: { code: string }) => l.code === 'AU26AB14')).toBeTruthy();
+    expect(board.body.kpis.live).toBeGreaterThanOrEqual(1);
+
+    const extended = await house(request(server).post('/api/v1/provider/auctions/live/lots/AU26AB14/extend')).send({ seconds: 120 });
+    expect(extended.body.extendedBySec).toBe(120);
+
+    // retract needs a reason
+    const noReason = await house(request(server).post('/api/v1/provider/auctions/live/bids/1/retract')).send({});
+    expect(noReason.body.error).toBe('reason_required');
+
+    const closed = await house(request(server).post('/api/v1/provider/auctions/live/lots/AU26AB14/close'));
+    expect(['sold', 'below_reserve', 'no_bids']).toContain(closed.body.outcome);
+  });
 });
