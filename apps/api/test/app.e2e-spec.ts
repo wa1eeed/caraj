@@ -521,4 +521,32 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const notStaff2 = await request(server).get('/api/v1/admin/activation/requests').set('x-user-id', provUser).set('x-tenant-id', provTenant);
     expect(notStaff2.status).toBe(403);
   });
+
+  it('wf-25: provider invites a driver; accept → pending_review; approve → active & visible', async () => {
+    const provUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id join roles r on r.id = m.role_id where m.tenant_id = (select id from tenants where code = 'PV26AA03') and r.key <> 'driver' limit 1`);
+    const provTenant = await idOf(sql`select id from tenants where code = 'PV26AA03'`);
+    const prov = (r: request.Test) => r.set('x-user-id', provUser).set('x-tenant-id', provTenant);
+
+    const invited = await prov(request(server).post('/api/v1/provider/fleet/invites')).send({ name: 'سعيد التجريبي', phone: '+966507771234', nationalIdLast4: '1234' });
+    expect(invited.body.status).toBe('sent');
+    expect(invited.body.token).toBeTruthy();
+
+    // accept is token-authenticated (no provider context)
+    const accepted = await request(server).post('/api/v1/driver/onboarding/accept').send({ token: invited.body.token, licenceExpiresOn: '2029-06-01' });
+    expect(accepted.body.status).toBe('pending_review');
+    const userCode = accepted.body.userCode;
+    expect(userCode).toMatch(/^US/);
+
+    // an expired/used token cannot be reused
+    const reuse = await request(server).post('/api/v1/driver/onboarding/accept').send({ token: invited.body.token });
+    expect(reuse.body.error).toBe('invite_not_open');
+
+    const approved = await prov(request(server).post(`/api/v1/provider/fleet/drivers/${userCode}/approve`));
+    expect(approved.body.status).toBe('active');
+
+    const drivers = await prov(request(server).get('/api/v1/provider/fleet/drivers'));
+    const d = drivers.body.find((x: { user_code: string }) => x.user_code === userCode);
+    expect(d).toBeTruthy();
+    expect(d.status).toBe('active');
+  });
 });

@@ -7,15 +7,16 @@ import { HandoverService } from './handover.service';
 import { CustomerOrderService } from './customer.service';
 import { ProviderCustomerService } from './provider-customer.service';
 import { ManualOrderService } from './manual-order.service';
-import { OrdersController, AdminOrdersController, ProviderCustomersController, ManualOrdersController } from './orders.controller';
+import { FleetService } from './fleet.service';
+import { OrdersController, AdminOrdersController, ProviderCustomersController, ManualOrdersController, FleetController, DriverOnboardingController } from './orders.controller';
 import { DriverController, CertificatesController } from './driver.controller';
 import { MoneyModule } from '../money/money.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
   imports: [MoneyModule, NotificationsModule],
-  providers: [OrdersService, OrderBookingService, OrderWorkflowService, DriverService, HandoverService, CustomerOrderService, ProviderCustomerService, ManualOrderService],
-  controllers: [OrdersController, AdminOrdersController, ProviderCustomersController, ManualOrdersController, DriverController, CertificatesController],
-  exports: [OrdersService, OrderBookingService, OrderWorkflowService, DriverService, HandoverService, CustomerOrderService, ProviderCustomerService, ManualOrderService],
+  providers: [OrdersService, OrderBookingService, OrderWorkflowService, DriverService, HandoverService, CustomerOrderService, ProviderCustomerService, ManualOrderService, FleetService],
+  controllers: [OrdersController, AdminOrdersController, ProviderCustomersController, ManualOrdersController, FleetController, DriverOnboardingController, DriverController, CertificatesController],
+  exports: [OrdersService, OrderBookingService, OrderWorkflowService, DriverService, HandoverService, CustomerOrderService, ProviderCustomerService, ManualOrderService, FleetService],
 })
 export class OrdersModule {}

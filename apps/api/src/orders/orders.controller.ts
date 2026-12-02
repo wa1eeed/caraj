@@ -6,6 +6,7 @@ import { OrderWorkflowService } from './workflow.service';
 import { CustomerOrderService } from './customer.service';
 import { ProviderCustomerService } from './provider-customer.service';
 import { ManualOrderService, type ManualOrderInput } from './manual-order.service';
+import { FleetService, type InviteDriverInput, type AcceptInviteInput } from './fleet.service';
 import { PlatformGuard } from '../tenancy/guards';
 
 /** Orders read + booking (wf-04). Powers ClientOrders, AppOrders, TransportOrders,
@@ -158,5 +159,49 @@ export class ManualOrdersController {
   @Post(':code/respond')
   respond(@Param('code') code: string, @Body() body: { accept: boolean }) {
     return this.manual.respond(code, body.accept);
+  }
+}
+
+/** Provider fleet + driver onboarding (ProviderFleet, wf-25). */
+@ApiTags('fleet')
+@Controller('provider/fleet')
+export class FleetController {
+  constructor(private readonly fleet: FleetService) {}
+
+  @Get('drivers')
+  drivers() {
+    return this.fleet.drivers();
+  }
+
+  @Get('invites')
+  invites() {
+    return this.fleet.invites();
+  }
+
+  @Post('invites')
+  invite(@Body() body: InviteDriverInput) {
+    return this.fleet.invite(body);
+  }
+
+  @Post('invites/:id/revoke')
+  revoke(@Param('id') id: string) {
+    return this.fleet.revokeInvite(id);
+  }
+
+  @Post('drivers/:userCode/approve')
+  approve(@Param('userCode') userCode: string) {
+    return this.fleet.approve(userCode);
+  }
+}
+
+/** Driver-side invite acceptance (DriverOnboarding, token-authenticated, no provider context). */
+@ApiTags('driver-onboarding')
+@Controller('driver/onboarding')
+export class DriverOnboardingController {
+  constructor(private readonly fleet: FleetService) {}
+
+  @Post('accept')
+  accept(@Body() body: AcceptInviteInput) {
+    return this.fleet.acceptInvite(body);
   }
 }
