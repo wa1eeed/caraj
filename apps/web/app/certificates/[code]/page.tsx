@@ -1,5 +1,6 @@
 import { Plate, type PlateType } from '@caraj/ui';
 import { apiGet } from '@/lib/api';
+import { qrSvg } from '@/lib/qr';
 
 interface Cert {
   code: string;
@@ -52,6 +53,7 @@ export default async function CertificatePage({ params, searchParams }: { params
     );
   }
   const verifyUrl = `caraj.sa/v/${c.code}`;
+  const qr = await qrSvg(`https://${verifyUrl}?t=${encodeURIComponent(t ?? '')}`, 108);
   return (
     <div dir="rtl" style={{ fontFamily: "'IBM Plex Sans Arabic', sans-serif", background: '#F4F3EF', minHeight: '100vh', color: '#0E1B24' }}>
       <div style={{ maxWidth: 680, margin: '0 auto', padding: '32px 20px 60px', display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -95,9 +97,7 @@ export default async function CertificatePage({ params, searchParams }: { params
         </section>
 
         <section style={{ ...SEC, display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
-          <div style={{ width: 108, height: 108, borderRadius: 12, background: '#FFFFFF', border: '2px solid #0E1B24', display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gridTemplateRows: 'repeat(5,1fr)', padding: 8, gap: 2 }} aria-label="رمز QR">
-            {Array.from({ length: 25 }).map((_, i) => <span key={i} style={{ background: (i * 7 + 3) % 3 === 0 ? '#0E1B24' : 'transparent', borderRadius: 1 }} />)}
-          </div>
+          <div style={{ width: 108, height: 108, borderRadius: 12, background: '#FFFFFF', border: '1px solid #E6E4DE', padding: 6 }} aria-label="رمز QR للتحقق" dangerouslySetInnerHTML={{ __html: qr }} />
           <div style={{ flex: 1, minWidth: 180 }}>
             <h2 style={H}>التحقق من صحة المحضر</h2>
             <div dir="ltr" style={{ fontFamily: "'Readex Pro', sans-serif", fontSize: 14, fontWeight: 600 }}>{verifyUrl}</div>
