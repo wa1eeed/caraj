@@ -316,6 +316,20 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(d2.body.status).toBe('approved');
   });
 
+  // ---- Phase 7 (experience, wf-21) ----
+  it('wf-21: notifications inbox fills, marks read, and prefs toggle', async () => {
+    const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    await request(server).post('/api/v1/notifications/seed-samples').set('x-user-id', userId).send({});
+    const inbox = await request(server).get('/api/v1/notifications').set('x-user-id', userId);
+    expect(inbox.body.unread).toBeGreaterThan(0);
+    expect(inbox.body.items.length).toBeGreaterThan(0);
+    await request(server).post('/api/v1/notifications/read-all').set('x-user-id', userId).send({});
+    const after = await request(server).get('/api/v1/notifications').set('x-user-id', userId);
+    expect(after.body.unread).toBe(0);
+    const pref = await request(server).post('/api/v1/notifications/prefs').set('x-user-id', userId).send({ event: 'auction.outbid', channel: 'sms', enabled: false });
+    expect(pref.body.enabled).toBe(false);
+  });
+
   // wf-20 — cancel policy: free while pending_provider
   it('wf-20: cancel is free before the provider accepts', async () => {
     const c = await companyCtx();

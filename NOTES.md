@@ -239,3 +239,13 @@ Claude Code: keep this file updated at the end of every phase.
 - **Tests:** `@caraj/domain` 28/28. API e2e **23/23** (+2 Phase-6: cost centres + reports, bulk → 2-step approval chain → approved).
 - **Typecheck + lint:** green across api + web.
 - **Visual:** verified live — ClientReports (spend/budget/monthly charts).
+
+## Phase 7 — experience (wf-21) (Dec 2026)
+- **Notifications centre (NotificationService):** in-app inbox (items + unread count), markRead / markAllRead, per-event channel **preferences** (sms/email/push, default on, override per channel) + setPref. `emit(tx,…)` is composable so services write a notification inside their own transaction; `seedSamples` populates the demo. Screens: AppNotifications (`/notifications`, icon-coded inbox, unread highlight, mark-all-read, deep links to the referenced order/lot/storage) + NotificationPrefs (`/notifications/prefs`, per-event channel toggles).
+- **Deferred (noted):** wiring `emit` into every domain event (order placed/accepted/en-route, handover, outbid, won, claim update, settlement, invoice) — a handful are emittable now; the full matrix hangs off the Phase-8 jobs/outbox (`outbound_messages` + Expo Push + Resend/Authentica adapters). NotificationsCenter (dashboard inbox), AccountSettings profile/security polish, and the in-app push toasts are follow-ups; AccountSettings (`/account`) exists from Phase 0.
+
+## Phase 7 — acceptance (Dec 2026)
+- **DB:** `rebuild.sh caraj` green (43 invariants), **no Drizzle drift** (existing tables). DB left pristine.
+- **Tests:** `@caraj/domain` 28/28. API e2e **24/24** (+1 Phase-7: inbox fills, mark-all-read → unread 0, prefs toggle).
+- **Typecheck + lint:** green across api + web.
+- **Visual:** verified live — AppNotifications (icon-coded inbox, 8 unread, mark-all-read).
