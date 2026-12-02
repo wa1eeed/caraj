@@ -821,4 +821,30 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const unpublished = await house(request(server).post(`/api/v1/provider/auctions/lots/${lotCode}/unpublish`)).send({});
     expect(unpublished.body.status).toBe('ready');
   });
+
+  it('wf-11: house bidder roster — list, activity, block/unblock (with reason)', async () => {
+    const houseUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id join roles r on r.id = m.role_id where m.tenant_id = (select id from tenants where code = 'PV26AA12') and r.key <> 'driver' limit 1`);
+    const houseTenant = await idOf(sql`select id from tenants where code = 'PV26AA12'`);
+    const house = (r: request.Test) => r.set('x-user-id', houseUser).set('x-tenant-id', houseTenant);
+
+    const list = await house(request(server).get('/api/v1/provider/auctions/bidders'));
+    expect(list.status).toBe(200);
+    expect(list.body.bidders.length).toBeGreaterThan(0);
+    expect(typeof list.body.kpis.verified).toBe('number');
+
+    const bidderId = list.body.bidders[0].id as string;
+    const activity = await house(request(server).get(`/api/v1/provider/auctions/bidders/${bidderId}/activity`));
+    expect(activity.status).toBe(200);
+    expect(Array.isArray(activity.body)).toBe(true);
+
+    const noReason = await house(request(server).post(`/api/v1/provider/auctions/bidders/${bidderId}/block`)).send({});
+    expect(noReason.status).toBe(400);
+    expect(noReason.body.error).toBe('reason_required');
+
+    const blocked = await house(request(server).post(`/api/v1/provider/auctions/bidders/${bidderId}/block`)).send({ reason: 'مزايدات مشبوهة' });
+    expect(blocked.body.status).toBe('blocked');
+
+    const unblocked = await house(request(server).post(`/api/v1/provider/auctions/bidders/${bidderId}/unblock`)).send({});
+    expect(unblocked.body.status).toBe('active');
+  });
 });
