@@ -1,5 +1,7 @@
 import type { INestApplication } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { execSync } from 'node:child_process';
+import { join } from 'node:path';
 import request from 'supertest';
 import { sql } from '@caraj/db';
 import { AppModule } from '../src/app.module';
@@ -12,6 +14,21 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
   let server: ReturnType<INestApplication['getHttpServer']>;
 
   beforeAll(async () => {
+    // Start every run from the canonical seed so the suite is re-runnable (its tests
+    // mutate shared seed rows). Reseed truncates + re-applies seed.sql without a drop,
+    // so it works while a dev server holds connections. Opt out with CARAJ_E2E_NO_RESEED=1.
+    if (process.env.CARAJ_E2E_NO_RESEED !== '1') {
+      try {
+        execSync('db/tools/reseed.sh caraj', {
+          cwd: join(__dirname, '..', '..', '..'),
+          env: { ...process.env, PGHOST: process.env.PGHOST ?? 'localhost', PGUSER: process.env.PGUSER ?? 'postgres' },
+          stdio: 'ignore',
+        });
+      } catch {
+        // psql/superuser unavailable: fall back to whatever the DB already holds (e.g. a prior rebuild)
+        console.warn('[e2e] reseed skipped (db/tools/reseed.sh failed); assuming a pre-seeded DB');
+      }
+    }
     process.env.DATABASE_URL = process.env.DATABASE_URL ?? 'postgres://aa@localhost:5432/caraj';
     process.env.GATEWAY_MODE = 'mock';
     app = await NestFactory.create(AppModule, { logger: false });
