@@ -370,4 +370,24 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const cancelled = await request(server).post(`/api/v1/orders/${code}/cancel`).set('x-user-id', c.userId).set('x-tenant-id', c.tenantId).send({ reason: 'test' });
     expect(cancelled.body.status).toBe('cancelled');
   });
+
+  it('wf-19: provider customer directory lists and invites are idempotent', async () => {
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA07') limit 1`);
+    const providerTenant = await idOf(sql`select id from tenants where code = 'PV26AA07'`);
+    const hdr = (r: request.Test) => r.set('x-user-id', providerUser).set('x-tenant-id', providerTenant);
+
+    const list = await hdr(request(server).get('/api/v1/provider/customers'));
+    expect(list.status).toBe(200);
+    expect(list.body.length).toBeGreaterThanOrEqual(1);
+    expect(list.body.every((c: { ref: string }) => c.ref.startsWith('EX-'))).toBe(true);
+
+    const kpis = await hdr(request(server).get('/api/v1/provider/customers/kpis'));
+    expect(kpis.body.active).toBeGreaterThanOrEqual(1);
+
+    const inv1 = await hdr(request(server).post('/api/v1/provider/customers/EX-0012/invite'));
+    expect(inv1.body.inviteStatus).toBe('sent');
+    const inv2 = await hdr(request(server).post('/api/v1/provider/customers/EX-0012/invite'));
+    expect(inv2.body.inviteStatus).toBe('sent');
+    await app.get(DatabaseService).worker((tx) => tx.execute(sql`update provider_customers set invite_status = 'none', invited_at = null where ref = 'EX-0012'`));
+  });
 });

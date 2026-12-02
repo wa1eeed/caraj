@@ -5,15 +5,16 @@ import { OrderWorkflowService } from './workflow.service';
 import { DriverService } from './driver.service';
 import { HandoverService } from './handover.service';
 import { CustomerOrderService } from './customer.service';
-import { OrdersController, AdminOrdersController } from './orders.controller';
+import { ProviderCustomerService } from './provider-customer.service';
+import { OrdersController, AdminOrdersController, ProviderCustomersController } from './orders.controller';
 import { DriverController, CertificatesController } from './driver.controller';
 import { MoneyModule } from '../money/money.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
   imports: [MoneyModule, NotificationsModule],
-  providers: [OrdersService, OrderBookingService, OrderWorkflowService, DriverService, HandoverService, CustomerOrderService],
-  controllers: [OrdersController, AdminOrdersController, DriverController, CertificatesController],
-  exports: [OrdersService, OrderBookingService, OrderWorkflowService, DriverService, HandoverService, CustomerOrderService],
+  providers: [OrdersService, OrderBookingService, OrderWorkflowService, DriverService, HandoverService, CustomerOrderService, ProviderCustomerService],
+  controllers: [OrdersController, AdminOrdersController, ProviderCustomersController, DriverController, CertificatesController],
+  exports: [OrdersService, OrderBookingService, OrderWorkflowService, DriverService, HandoverService, CustomerOrderService, ProviderCustomerService],
 })
 export class OrdersModule {}

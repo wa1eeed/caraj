@@ -4,6 +4,7 @@ import { OrdersService } from './orders.service';
 import { OrderBookingService, type QuoteInput, type CreateOrderInput } from './booking.service';
 import { OrderWorkflowService } from './workflow.service';
 import { CustomerOrderService } from './customer.service';
+import { ProviderCustomerService } from './provider-customer.service';
 import { PlatformGuard } from '../tenancy/guards';
 
 /** Orders read + booking (wf-04). Powers ClientOrders, AppOrders, TransportOrders,
@@ -102,5 +103,27 @@ export class AdminOrdersController {
   @Get(':code')
   detail(@Param('code') code: string) {
     return this.orders.adminDetail(code);
+  }
+}
+
+/** Provider customer directory (wf-19): list, KPIs and join invitations. */
+@ApiTags('provider-customers')
+@Controller('provider/customers')
+export class ProviderCustomersController {
+  constructor(private readonly customers: ProviderCustomerService) {}
+
+  @Get()
+  list() {
+    return this.customers.list();
+  }
+
+  @Get('kpis')
+  kpis() {
+    return this.customers.kpis();
+  }
+
+  @Post(':ref/invite')
+  invite(@Param('ref') ref: string) {
+    return this.customers.invite(ref);
   }
 }
