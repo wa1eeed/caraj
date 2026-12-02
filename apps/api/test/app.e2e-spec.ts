@@ -790,4 +790,35 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(disputes.status).toBe(200);
     expect(Array.isArray(disputes.body)).toBe(true);
   });
+
+  it('wf-09: house lot management — list, inspection score, publish/unpublish', async () => {
+    const houseUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id join roles r on r.id = m.role_id where m.tenant_id = (select id from tenants where code = 'PV26AA12') and r.key <> 'driver' limit 1`);
+    const houseTenant = await idOf(sql`select id from tenants where code = 'PV26AA12'`);
+    const house = (r: request.Test) => r.set('x-user-id', houseUser).set('x-tenant-id', houseTenant);
+
+    const list = await house(request(server).get('/api/v1/provider/auctions/lots'));
+    expect(list.status).toBe(200);
+    expect(Array.isArray(list.body.lots)).toBe(true);
+    expect(list.body.lots.length).toBeGreaterThan(0);
+
+    // a ready/inspected lot is publishable; grab one and a scheduled event for it
+    const lotCode = await idOf(sql`select code as id from listings where tenant_id = (select id from tenants where code = 'PV26AA12') and status in ('ready','inspected') limit 1`);
+    const eventId = await idOf(sql`select id from auction_events where tenant_id = (select id from tenants where code = 'PV26AA12') and status in ('scheduled','draft') limit 1`);
+
+    const detail = await house(request(server).get(`/api/v1/provider/auctions/lots/${lotCode}`));
+    expect(detail.body.code).toBe(lotCode);
+    expect(Array.isArray(detail.body.log)).toBe(true);
+
+    // a note (−0.45) + a defect (−1.5) → 10 − 1.95 = 8.05, rounded to one decimal → 8.1
+    const insp = await house(request(server).post(`/api/v1/provider/auctions/lots/${lotCode}/inspection`)).send({
+      sections: { eng: { status: 'ok' }, gear: { status: 'ok' }, body: { status: 'note' }, int: { status: 'ok' }, tyres: { status: 'ok' }, elec: { status: 'defect' } },
+    });
+    expect(insp.body.score).toBe(8.1);
+
+    const published = await house(request(server).post(`/api/v1/provider/auctions/lots/${lotCode}/publish`)).send({ eventId });
+    expect(published.body.status).toBe('published');
+
+    const unpublished = await house(request(server).post(`/api/v1/provider/auctions/lots/${lotCode}/unpublish`)).send({});
+    expect(unpublished.body.status).toBe('ready');
+  });
 });
