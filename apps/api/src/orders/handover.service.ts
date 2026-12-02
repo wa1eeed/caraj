@@ -7,6 +7,7 @@ import { GatewayService } from '../gateway/gateway.service';
 import { GatewayRoute } from '../gateway/routes';
 import { AuditService } from '../tenancy/audit.service';
 import { PaymentService } from '../money/payment.service';
+import { InvoiceService } from '../money/invoice.service';
 import { loadConfig } from '../config/config';
 
 type Row = Record<string, unknown>;
@@ -24,6 +25,7 @@ export class HandoverService {
     private readonly gateway: GatewayService,
     private readonly audit: AuditService,
     private readonly payments: PaymentService,
+    private readonly invoices: InvoiceService,
   ) {}
 
   private async loadDriverOrder(tx: Parameters<Parameters<DatabaseService['worker']>[0]>[0], code: string): Promise<Row> {
@@ -118,7 +120,9 @@ export class HandoverService {
       return { code: String(order.code), certificateCode: String(cert.code), verifyToken: String(cert.verify_token) };
     });
 
-    // notify customer (Resend mock). Escrow→provider-payable ledger move: Phase 4.
+    // issue the customer tax invoice (IN + ZATCA) now the order is completed + paid
+    await this.invoices.issueForOrder(result.code).catch(() => undefined);
+    // notify customer (Resend mock).
     await this.gateway.emailSend('customer', 'handover_certificate', { orderCode: result.code, certificate: result.certificateCode });
     await this.audit.record({ category: 'orders', action: 'order.handover', objectType: 'order', objectRef: result.code, result: 'ok', tenantId: currentCtx().tenantId ?? undefined });
     return { code: result.code, status: 'completed', certificate: result.certificateCode };
