@@ -852,6 +852,14 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const buyer = await idOf(sql`select id from users where code = 'US26AB12'`);
     const as = (r: request.Test) => r.set('x-user-id', buyer);
 
+    // the buyer lot view exposes the inspection report but never the secret reserve
+    const lot = await as(request(server).get('/api/v1/auctions/lots/AU26AB14'));
+    expect(lot.status).toBe(200);
+    expect(lot.body.inspection?.score).toBe(9.1);
+    expect('reserve_minor' in lot.body).toBe(false);
+    // watch state reflects the seeded watchlist row
+    expect((await as(request(server).get('/api/v1/auctions/mine/watching/AU26AB14'))).body.watching).toBe(true);
+
     const mine = await as(request(server).get('/api/v1/auctions/mine'));
     expect(mine.status).toBe(200);
     expect(mine.body.bids.length).toBeGreaterThan(0);

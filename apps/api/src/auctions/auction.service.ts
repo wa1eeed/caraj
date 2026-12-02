@@ -13,8 +13,8 @@ const INCREMENT_MINOR = 50_000; // 500 SAR
 
 const LISTING_SELECT = sql`
   select l.code, l.lot_no, l.source, l.start_minor, l.increment_minor, l.current_bid_minor, l.bid_count, l.status, l.closes_at, l.viewing_hours,
-         coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year, v.plate_letters, v.plate_digits, v.plate_type, v.odometer_km,
-         ae.title as event_title, ae.id as event_id, ae.status as event_status, ae.ends_at
+         coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year, v.plate_letters, v.plate_digits, v.plate_type, v.odometer_km, v.color,
+         l.inspection, ae.title as event_title, ae.id as event_id, ae.status as event_status, ae.ends_at
   from listings l
   join vehicles v on v.id = l.vehicle_id
   left join trims t on t.id = v.trim_id left join models m on m.id = t.model_id left join brands b on b.id = m.brand_id
