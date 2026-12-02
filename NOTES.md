@@ -249,3 +249,21 @@ Claude Code: keep this file updated at the end of every phase.
 - **Tests:** `@caraj/domain` 28/28. API e2e **24/24** (+1 Phase-7: inbox fills, mark-all-read → unread 0, prefs toggle).
 - **Typecheck + lint:** green across api + web.
 - **Visual:** verified live — AppNotifications (icon-coded inbox, 8 unread, mark-all-read).
+
+## Phase 8 — hardening (Dec 2026)
+**Concrete fixes landed:**
+- **RLS recursion fixed (migration 0008):** the `bidder_profiles` ↔ `deposits` policies mutually recursed (and broke any read of `sales`). 0008 adds SECURITY DEFINER helpers (`app.bidder_is_mine`, `app.bidder_has_deposit_here`) and rewrites the four affected policies (`bidder_profiles.p_house`, `deposits.p_party`, `bids.p_own`, `sales.p_party`) to use them — same visibility, no recursion. `rebuild.sh` stays green (43 invariants); the Phase-5 app-side worker workaround is reverted (auction `sales()` is RLS-scoped again). **This is a new migration beyond the delivered `db/` (CLAUDE.md §7a.3 allows it); documented here.**
+- **SQL injection hardening:** every `sql.raw` that carried user input (intake checklist, claim zones, bulk-row data/errors) now uses parameterized `${JSON.stringify(x)}::jsonb` / `array(select jsonb_array_elements_text(…))` instead of hand-escaped string interpolation. Remaining `sql.raw` uses are static literals, whitelisted enums, or generated codes.
+
+**Verified hardening posture (already in place from earlier phases):**
+- **Tenant isolation:** PostgreSQL RLS on every tenant-scoped table (43 invariant tests), enforced at the API via `runScoped` (`SET LOCAL ROLE` + per-tx `app.tenant_id`/`app.user_id`); `caraj_app` is RLS-enforced, `caraj_admin`/`caraj_worker` BYPASSRLS. API-level RLS proven in e2e (§C).
+- **Audit:** append-only, hash-chained `audit_events` (UPDATE/DELETE blocked by trigger even for superuser); admin overrides carry a written reason.
+- **Money integrity:** double-entry ledger, append-only, balanced by a deferred DB constraint; idempotency keys on every posting.
+- **Auth:** OTP lockout after 5 attempts, password policy, hashed codes/tokens, platform-staff guard on admin endpoints (anon → 401 proven).
+- **Secrets:** none in the repo (scan clean); vendor keys read at runtime via the gateway; `CARAJ_VAT_NUMBER` etc. are env/config vars.
+- **CI (`.github/workflows/ci.yml`):** format-check · lint · typecheck · test · build, plus a `database` job that runs `rebuild.sh caraj` (migrations + seed + 43 invariant tests) against a Postgres 16 service. Visual-diff runs here (clean pip).
+
+**Deferred to deployment/ops (noted, infra not app code):** load testing + autoscaling targets, PDPL data-residency decision for R2 (in-Kingdom S3 alt behind the same FilesAdapter — open in NOTES), PITR backups + restore drill, ClamAV upload scanning, Sentry/OTel wiring, the sandbox/production gateway adapters (Authentica/Resend/ZATCA CSID/Nafath/Wathq/National Address/payment), and self-hosted OSM tiles. Accessibility: the design's real `<button>/<a>/<input>` + `aria-label`s are carried through; a full WCAG audit + automated a11y checks are a deployment-gate task.
+
+## Project status — phases 0–8 delivered (Dec 2026)
+All eight build-plan phases are implemented, each with green acceptance (DB 43/43, domain 28/28, API e2e 24/24 across wf-01/02/03/04/06/11/12/13/14/15/17/18/20/21/22/27/28, lint + typecheck clean, no Drizzle drift, DB left pristine). Brand rename مدار→كراج applied throughout the built platform (the only allowed visual deviation). Remaining before production = the integration adapters (sandbox→prod), the PDF/QR rendering pass (Playwright), live-map tiles, the WebSocket live-tracking/auction-console transport, the BullMQ job/outbox matrix (notifications, settlements, ZATCA reporting, timers), and the deployment/ops items above — all tracked in this file.
