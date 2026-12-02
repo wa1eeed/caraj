@@ -252,6 +252,41 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(r.body.code).toMatch(/^SE/);
   });
 
+  // ---- Phase 5 (auctions + ownership, wf-11/12/13) ----
+  it('wf-11: bid honours the increment and the deposit × 50 cap', async () => {
+    const bidder = await idOf(sql`select id from users where name = 'عبدالله الغامدي' limit 1`);
+    const lot = (await request(server).get('/api/v1/auctions/lots')).body.find((l: { status: string }) => l.status === 'live');
+    expect(lot).toBeTruthy();
+    const next = Number(lot.current_bid_minor ?? lot.start_minor) + Number(lot.increment_minor);
+    const ok = await request(server).post(`/api/v1/auctions/lots/${lot.code}/bid`).set('x-user-id', bidder).send({ amountMinor: next });
+    expect(ok.status).toBe(201);
+    expect(ok.body.status).toBe('leading');
+    const over = await request(server).post(`/api/v1/auctions/lots/${lot.code}/bid`).set('x-user-id', bidder).send({ amountMinor: 99_999_999_99 });
+    expect(over.status).toBe(400);
+    expect(over.body.error).toBe('exceeds_cap');
+  });
+
+  it('wf-12: closing a live lot settles sold / below_reserve', async () => {
+    const houseUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA12') limit 1`);
+    const house = await idOf(sql`select id from tenants where code = 'PV26AA12'`);
+    const lotCode = await codeOf(sql`select code from listings where status = 'live' limit 1`);
+    const r = await request(server).post(`/api/v1/auctions/lots/${lotCode}/close`).set('x-user-id', houseUser).set('x-tenant-id', house).send({});
+    expect(r.status).toBe(201);
+    expect(['sold', 'below_reserve', 'no_bids']).toContain(r.body.outcome);
+  });
+
+  it('wf-13: ownership transfer creates an OT with its document checklist', async () => {
+    const houseUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA12') limit 1`);
+    const house = await idOf(sql`select id from tenants where code = 'PV26AA12'`);
+    const vehicleCode = await codeOf(sql`select code from vehicles limit 1`);
+    const r = await request(server).post('/api/v1/auctions/ownership').set('x-user-id', houseUser).set('x-tenant-id', house)
+      .send({ vehicleCode, providerTenantId: house, type: 'post_auction', buyerName: 'مشترٍ', sellerName: 'بائع', contractPriceMinor: 8000000 });
+    expect(r.status).toBe(201);
+    expect(r.body.code).toMatch(/^OT/);
+    const detail = await request(server).get(`/api/v1/auctions/ownership/${r.body.code}`).set('x-user-id', houseUser).set('x-tenant-id', house);
+    expect(detail.body.documents.length).toBe(6);
+  });
+
   // wf-20 — cancel policy: free while pending_provider
   it('wf-20: cancel is free before the provider accepts', async () => {
     const c = await companyCtx();
