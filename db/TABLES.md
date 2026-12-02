@@ -1697,3 +1697,5 @@ Tables: **114** in `public` (+ `app.code_sequences`, `app.issued_codes`). RLS co
 
 ## 0007_rls_grants.sql
 
+## 0008_fix_bidder_rls_recursion.sql
+

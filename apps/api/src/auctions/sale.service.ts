@@ -1,8 +1,7 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { sql } from '@caraj/db';
 import { vatMinor } from '@caraj/domain';
 import { DatabaseService } from '../database/database.service';
-import { currentCtx } from '../database/context';
 import { AuditService } from '../tenancy/audit.service';
 
 type Row = Record<string, unknown>;
@@ -59,13 +58,10 @@ export class SaleService {
     return result;
   }
 
-  /** Sales for the auction house (AuctionSales). Runs as the system with an explicit
-   *  tenant filter — the `sales` RLS policy references `bidder_profiles`, whose seeded
-   *  policy recurses (NOTES: DB RLS fix pending). */
+  /** Sales for the auction house (AuctionSales). RLS-scoped (the bidder_profiles
+   *  policy recursion is fixed in migration 0008). */
   sales(): Promise<Row[]> {
-    const tenantId = currentCtx().tenantId;
-    if (!tenantId) throw new ForbiddenException({ error: 'no_provider_context' });
-    return this.db.worker((tx) =>
+    return this.db.app((tx) =>
       tx
         .execute(sql`
           select l.code as lot_code, s.hammer_minor, s.buyer_commission_minor, s.seller_commission_minor, s.platform_fee_minor, s.stage, s.due_at,
@@ -73,7 +69,7 @@ export class SaleService {
           from sales s join listings l on l.id = s.listing_id
           join vehicles v on v.id = l.vehicle_id
           left join trims t on t.id = v.trim_id left join models mo on mo.id = t.model_id left join brands b on b.id = mo.brand_id
-          where l.tenant_id = ${tenantId} order by s.created_at desc`)
+          where l.tenant_id = app.current_tenant() order by s.created_at desc`)
         .then(rows),
     );
   }

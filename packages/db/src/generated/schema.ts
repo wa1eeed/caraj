@@ -865,9 +865,7 @@ export const sales = pgTable("sales", {
 	unique("sales_listing_id_key").on(table.listingId),
 	pgPolicy("p_party", { as: "permissive", for: "all", to: ["caraj_app"], using: sql`((EXISTS ( SELECT 1
    FROM listings l
-  WHERE (l.id = sales.listing_id))) OR (EXISTS ( SELECT 1
-   FROM bidder_profiles b
-  WHERE ((b.id = sales.winner_bidder_id) AND ((b.user_id = app.current_user_id()) OR (b.bidder_tenant_id = app.current_tenant()))))))`, withCheck: sql`(EXISTS ( SELECT 1
+  WHERE (l.id = sales.listing_id))) OR app.bidder_is_mine(winner_bidder_id))`, withCheck: sql`(EXISTS ( SELECT 1
    FROM listings l
   WHERE ((l.id = sales.listing_id) AND (l.tenant_id = app.current_tenant()))))`  }),
 	check("sales_stage_check", sql`stage = ANY (ARRAY['seller_decision'::text, 'payment'::text, 'ownership'::text, 'delivery'::text, 'seller_payout'::text, 'done'::text, 'defaulted'::text, 'cancelled'::text])`),
@@ -906,11 +904,7 @@ export const deposits = pgTable("deposits", {
 			foreignColumns: [payments.id],
 			name: "deposits_payment_fk"
 		}),
-	pgPolicy("p_party", { as: "permissive", for: "all", to: ["caraj_app"], using: sql`((auction_tenant_id = app.current_tenant()) OR (EXISTS ( SELECT 1
-   FROM bidder_profiles b
-  WHERE ((b.id = deposits.bidder_id) AND ((b.user_id = app.current_user_id()) OR (b.bidder_tenant_id = app.current_tenant()))))))`, withCheck: sql`(EXISTS ( SELECT 1
-   FROM bidder_profiles b
-  WHERE ((b.id = deposits.bidder_id) AND ((b.user_id = app.current_user_id()) OR (b.bidder_tenant_id = app.current_tenant())))))`  }),
+	pgPolicy("p_party", { as: "permissive", for: "all", to: ["caraj_app"], using: sql`((auction_tenant_id = app.current_tenant()) OR app.bidder_is_mine(bidder_id))`, withCheck: sql`app.bidder_is_mine(bidder_id)`  }),
 	check("deposits_backing_check", sql`backing = ANY (ARRAY['payment'::text, 'credit_limit'::text])`),
 	check("deposits_status_check", sql`status = ANY (ARRAY['held'::text, 'applied'::text, 'refunded'::text, 'forfeited'::text])`),
 ]);
@@ -2160,8 +2154,8 @@ export const bidderProfiles = pgTable("bidder_profiles", {
 			foreignColumns: [users.id],
 			name: "bidder_profiles_user_id_fkey"
 		}),
-	pgPolicy("p_own", { as: "permissive", for: "all", to: ["caraj_app"], using: sql`((user_id = app.current_user_id()) OR (bidder_tenant_id = app.current_tenant()))`, withCheck: sql`((user_id = app.current_user_id()) OR (bidder_tenant_id = app.current_tenant()))`  }),
-	pgPolicy("p_house", { as: "permissive", for: "select", to: ["caraj_app"] }),
+	pgPolicy("p_house", { as: "permissive", for: "select", to: ["caraj_app"], using: sql`app.bidder_has_deposit_here(id)` }),
+	pgPolicy("p_own", { as: "permissive", for: "all", to: ["caraj_app"] }),
 	check("bidder_profiles_check", sql`num_nonnulls(user_id, bidder_tenant_id) = 1`),
 	check("bidder_profiles_kyc_check", sql`kyc = ANY (ARRAY['nafath'::text, 'wathq'::text])`),
 	check("bidder_profiles_status_check", sql`status = ANY (ARRAY['pending'::text, 'active'::text, 'unpaid'::text, 'blocked'::text])`),
@@ -3410,11 +3404,7 @@ export const bids = pgTable("bids", {
 			foreignColumns: [users.id],
 			name: "bids_placed_by_fkey"
 		}),
-	pgPolicy("p_own", { as: "permissive", for: "all", to: ["caraj_app"], using: sql`(EXISTS ( SELECT 1
-   FROM bidder_profiles b
-  WHERE ((b.id = bids.bidder_id) AND ((b.user_id = app.current_user_id()) OR (b.bidder_tenant_id = app.current_tenant())))))`, withCheck: sql`(EXISTS ( SELECT 1
-   FROM bidder_profiles b
-  WHERE ((b.id = bids.bidder_id) AND ((b.user_id = app.current_user_id()) OR (b.bidder_tenant_id = app.current_tenant())))))`  }),
+	pgPolicy("p_own", { as: "permissive", for: "all", to: ["caraj_app"], using: sql`app.bidder_is_mine(bidder_id)`, withCheck: sql`app.bidder_is_mine(bidder_id)`  }),
 	pgPolicy("p_house", { as: "permissive", for: "select", to: ["caraj_app"] }),
 ]);
 
