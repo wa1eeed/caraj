@@ -72,7 +72,7 @@ export const ROUTES: Record<string, string> = {
   // shared
   Team: '/team',
   SupportCenter: '/support',
-  NotificationsCenter: '/notifications',
+  NotificationsCenter: '/p/notifications',
 };
 
 export const hrefFor = (screen: string): string => ROUTES[screen] ?? `/${screen.toLowerCase()}`;

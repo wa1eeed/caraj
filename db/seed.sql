@@ -507,6 +507,16 @@ insert into legal_documents (kind, version, effective_from, body_md, published_a
  ('refunds','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01'),
  ('auction_terms','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01');
 
+-- ---------------- Provider notifications (NotificationsCenter dashboard) ----------------
+insert into notifications (user_id, tenant_id, event, title, body, link, ref_code, read_at, created_at) values
+ (pg_temp.u('US26AC02'), pg_temp.t('PV26AA03'), 'order.placed', 'طلب نقل جديد من عميل فرد', 'TR26AM11 · النرجس ← مستودعات الشرقية · 180 ر.س', '/p/transport', 'TR26AM11', null, now() - interval '3 minutes'),
+ (pg_temp.u('US26AC02'), pg_temp.t('PV26AA03'), 'claim.update', 'مطالبة ضرر على طلب مكتمل', 'CL26AA05 · خدش في الباب الخلفي الأيسر · الرد خلال 48 ساعة', '/admin/claims', 'CL26AA05', null, now() - interval '25 minutes'),
+ (pg_temp.u('US26AC02'), pg_temp.t('PV26AA03'), 'order.en_route', 'وصل السائق لنقطة الاستلام', 'TR26AM18 · سلمان القحطاني · النرجس', '/p/tracking', 'TR26AM18', null, now() - interval '40 minutes'),
+ (pg_temp.u('US26AC02'), pg_temp.t('PV26AA03'), 'settlement.paid', 'تمت تسوية الأسبوع', '95,475 ر.س إلى الآيبان المنتهي بـ 4410', '/p/transport', null, now() - interval '6 hours', now() - interval '6 hours'),
+ (pg_temp.u('US26AC02'), pg_temp.t('PV26AA03'), 'storage.exit', 'مركبة جاهزة للاستلام من المستودع', 'ST26AC12 · B-12 · خروج مؤقت', '/p/exits', 'ST26AC12', now() - interval '1 day', now() - interval '1 day'),
+ (pg_temp.u('US26AC02'), pg_temp.t('PV26AA03'), 'entitlement.sms_limit', 'اقتربت من حدّ الرسائل النصية', '2,310 من 3,000 هذا الشهر', '/p/services', null, null, now() - interval '1 day'),
+ (pg_temp.u('US26AC02'), pg_temp.t('PV26AA03'), 'invoice.issued', 'فاتورة رسوم المنصة لشهر نوفمبر', '1,725 ر.س · معتمدة لدى هيئة الزكاة', '/p/transport', 'IN26AA91', now() - interval '5 days', now() - interval '5 days');
+
 -- ---------------- Vehicle registration + insurance expiry (AppCarFile insight cards) ---
 update vehicles set registration_expires_on = (now() + interval '34 days')::date, insurance_expires_on = date '2027-03-31' where code = 'VH26AB31';
 
