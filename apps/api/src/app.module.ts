@@ -16,12 +16,13 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { LeadsModule } from './leads/leads.module';
 import { AssessmentModule } from './assessment/assessment.module';
 import { ActivationModule } from './activation/activation.module';
+import { OverviewModule } from './overview/overview.module';
 import { StorageModule } from './storage/storage.module';
 import { MoneyModule } from './money/money.module';
 import { HealthController } from './health/health.controller';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, GatewayModule, IdentityModule, TenancyModule, EntitlementsModule, OnboardingModule, CatalogModule, VehiclesModule, PricingModule, OrdersModule, StorageModule, MoneyModule, AuctionsModule, CompanyModule, NotificationsModule, LeadsModule, AssessmentModule, ActivationModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, GatewayModule, IdentityModule, TenancyModule, EntitlementsModule, OnboardingModule, CatalogModule, VehiclesModule, PricingModule, OrdersModule, StorageModule, MoneyModule, AuctionsModule, CompanyModule, NotificationsModule, LeadsModule, AssessmentModule, ActivationModule, OverviewModule],
   controllers: [HealthController],
 })
 export class AppModule {}

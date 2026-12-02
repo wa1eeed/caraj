@@ -507,6 +507,12 @@ insert into legal_documents (kind, version, effective_from, body_md, published_a
  ('refunds','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01'),
  ('auction_terms','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01');
 
+-- ---------------- Pending provider registration (AdminOverview → طلبات تسجيل بانتظارك) --
+insert into tenants (code, type, name, legal_name, status, fee_model) values
+ ('PV26AB09','provider','مسار لنقل الملكيات','مؤسسة مسار لنقل الملكيات','pending','per_order');
+insert into provider_applications (tenant_id, modules, fee_model, status, submitted_at) values
+ ((select id from tenants where code='PV26AB09'), array['ownership']::module_key[], 'per_order', 'submitted', now() - interval '2 days');
+
 -- ---------------- Provider notifications (NotificationsCenter dashboard) ----------------
 insert into notifications (user_id, tenant_id, event, title, body, link, ref_code, read_at, created_at) values
  (pg_temp.u('US26AC02'), pg_temp.t('PV26AA03'), 'order.placed', 'طلب نقل جديد من عميل فرد', 'TR26AM11 · النرجس ← مستودعات الشرقية · 180 ر.س', '/p/transport', 'TR26AM11', null, now() - interval '3 minutes'),

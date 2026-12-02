@@ -123,6 +123,20 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(r.body.every((v: { code: string }) => v.code.startsWith('VH'))).toBe(true);
   });
 
+  it('wf-18: admin overview — platform-guarded KPIs, providers table, pending registrations', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
+
+    expect((await request(server).get('/api/v1/admin/overview').set('x-user-id', providerUser)).status).toBe(403);
+
+    const r = await request(server).get('/api/v1/admin/overview').set('x-user-id', adminId);
+    expect(r.status).toBe(200);
+    expect(r.body.kpis.providersActive).toBeGreaterThanOrEqual(1);
+    expect(typeof r.body.kpis.revenueMonth).toBe('number');
+    expect(r.body.providers.find((p: { code: string }) => p.code === 'PV26AA03').modules).toContain('transport');
+    expect((r.body.pending as { tenant_code: string }[]).some((p) => p.tenant_code === 'PV26AB09')).toBe(true);
+  });
+
   it('wf-03: car file (AppCarFile) returns value, dates, and order step timelines', async () => {
     const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
     const f = await request(server).get('/api/v1/vehicles/VH26AB31').set('x-user-id', userId);
