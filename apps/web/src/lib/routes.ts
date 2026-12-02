@@ -51,6 +51,7 @@ export const ROUTES: Record<string, string> = {
   AssessmentPortal: '/a',
   // client company
   ClientHome: '/c',
+  AppHome: '/home',
   ClientRequest: '/c/new',
   ClientVehicles: '/c/vehicles',
   ClientOrders: '/c/orders',
