@@ -78,6 +78,11 @@ export class AdminMoneyController {
     private readonly claims: ClaimService,
   ) {}
 
+  @Get('claims')
+  claimList() {
+    return this.claims.adminClaims();
+  }
+
   @Post('settlements/build')
   build(@Body() body: { providerCode: string; periodStart: string; periodEnd: string }) {
     return this.settlements.build(body.providerCode, body.periodStart, body.periodEnd);

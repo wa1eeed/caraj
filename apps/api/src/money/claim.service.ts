@@ -77,6 +77,20 @@ export class ClaimService {
     );
   }
 
+  /** All claims across tenants (AdminClaims). */
+  adminClaims(): Promise<Row[]> {
+    return this.db.admin((tx) =>
+      tx
+        .execute(sql`
+          select c.code, c.type, c.description, c.requested_minor, c.status, c.provider_response, c.opened_at, c.deadline_at,
+                 o.code as order_code, coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year
+          from claims c join orders o on o.id = c.order_id join vehicles v on v.id = o.vehicle_id
+          left join trims t on t.id = v.trim_id left join models m on m.id = t.model_id left join brands b on b.id = m.brand_id
+          order by c.opened_at desc`)
+        .then(rows),
+    );
+  }
+
   /** Provider responds to a claim (accept_full / offer_split / reject). */
   async respond(claimCode: string, response: 'accept_full' | 'offer_split' | 'reject'): Promise<Row> {
     const ctx = currentCtx();
