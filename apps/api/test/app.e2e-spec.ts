@@ -650,4 +650,34 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(results.body.length).toBe(1);
     expect(['withdrawn', 'below_reserve', 'sold']).toContain(results.body[0].status);
   });
+
+  it('wf-12: after-sale chain — payment → ownership → delivery → seller payout', async () => {
+    const houseTenant = await idOf(sql`select l.tenant_id as id from sales s join listings l on l.id = s.listing_id where l.code = 'AU26AA95'`);
+    const houseUser = await idOf(sql`select m.user_id as id from memberships m join roles r on r.id = m.role_id where m.tenant_id = (select l.tenant_id from sales s join listings l on l.id = s.listing_id where l.code = 'AU26AA95') and r.key <> 'driver' limit 1`);
+    const house = (r: request.Test) => r.set('x-user-id', houseUser).set('x-tenant-id', houseTenant);
+    const db = app.get(DatabaseService);
+
+    const sales = await house(request(server).get('/api/v1/provider/auctions/sales'));
+    expect(sales.body.find((x: { lot_code: string }) => x.lot_code === 'AU26AA95')).toBeTruthy();
+
+    // buyer payment (reset the seed sale to the payment stage first)
+    await db.worker((tx) => tx.execute(sql`update sales set stage = 'payment' where listing_id = (select id from listings where code = 'AU26AA95')`));
+    const paid = await house(request(server).post('/api/v1/provider/auctions/sales/AU26AA95/pay'));
+    expect(paid.body.stage).toBe('ownership');
+    expect(paid.body.buyerPaidMinor).toBe(9464500); // hammer 9,200,000 + comm 230,000 + VAT 34,500
+
+    // operational stages, then seller payout
+    const toDelivery = await house(request(server).post('/api/v1/provider/auctions/sales/AU26AA95/advance'));
+    expect(toDelivery.body.stage).toBe('delivery');
+    const toPayout = await house(request(server).post('/api/v1/provider/auctions/sales/AU26AA95/advance'));
+    expect(toPayout.body.stage).toBe('seller_payout');
+    const done = await house(request(server).post('/api/v1/provider/auctions/sales/AU26AA95/payout'));
+    expect(done.body.stage).toBe('done');
+    expect(done.body.sellerNetMinor).toBe(8935500); // hammer − comm 230,000 − VAT 34,500
+
+    // default + no second bidder → relisted
+    await db.worker((tx) => tx.execute(sql`update sales set stage = 'payment' where listing_id = (select id from listings where code = 'AU26AA95')`));
+    const reoffer = await house(request(server).post('/api/v1/provider/auctions/sales/AU26AA95/reoffer'));
+    expect(reoffer.body.reoffered).toBe(false);
+  });
 });
