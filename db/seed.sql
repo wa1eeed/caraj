@@ -507,4 +507,9 @@ insert into legal_documents (kind, version, effective_from, body_md, published_a
  ('refunds','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01'),
  ('auction_terms','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01');
 
+-- ---------------- Auction watchlist (AppMyAuctions → أتابعها) --------------------------
+insert into auction_watchlist (user_id, listing_id) values
+ (pg_temp.u('US26AB12'), (select id from listings where code='AU26AB14')),
+ (pg_temp.u('US26AB12'), (select id from listings where code='AU26AB11'));
+
 commit;

@@ -17,7 +17,10 @@ export default async function AppAuctionsPage() {
   return (
     <div dir="rtl" style={{ fontFamily: "'IBM Plex Sans Arabic', sans-serif", background: '#F6F4EF', minHeight: '100vh', color: '#0E1B24' }}>
       <div style={{ maxWidth: 420, margin: '0 auto', padding: '24px 18px 110px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <h1 style={{ margin: 0, fontFamily: "'Readex Pro', sans-serif", fontSize: 26, fontWeight: 600 }}>المزادات</h1>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+          <h1 style={{ margin: 0, fontFamily: "'Readex Pro', sans-serif", fontSize: 26, fontWeight: 600 }}>المزادات</h1>
+          <a href="/my-auctions" style={{ height: 38, padding: '0 14px', borderRadius: 999, background: '#FFFFFF', border: '1px solid #E6E4DE', color: '#0B1620', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', textDecoration: 'none' }}>مزاداتي</a>
+        </div>
         {lots.length === 0 ? (
           <div style={{ background: '#FFFFFF', borderRadius: 20, border: '1px solid #E6E4DE', padding: 28, textAlign: 'center', color: '#6A747C' }}>لا لوتات مفتوحة حالياً.</div>
         ) : (

@@ -2,7 +2,7 @@
 
 Generated from the live schema by `db/tools/catalogue.py` after `db/migrations/*.sql`. Do not edit by hand.
 
-Tables: **114** in `public` (+ `app.code_sequences`, `app.issued_codes`). RLS column: ✓ = enabled (number of policies).
+Tables: **115** in `public` (+ `app.code_sequences`, `app.issued_codes`). RLS column: ✓ = enabled (number of policies).
 
 ## 0001_foundation.sql
 
@@ -1698,4 +1698,13 @@ Tables: **114** in `public` (+ `app.code_sequences`, `app.issued_codes`). RLS co
 ## 0007_rls_grants.sql
 
 ## 0008_fix_bidder_rls_recursion.sql
+
+## 0009_auction_watchlist.sql
+
+### `auction_watchlist`  ·  RLS ✓ (1)
+| Column | Type | Null | Default / FK |
+|---|---|---|---|
+| `user_id` | uuid |  | → `users` |
+| `listing_id` | uuid |  | → `listings` |
+| `created_at` | timestamp with time zone |  | `now()` |
 

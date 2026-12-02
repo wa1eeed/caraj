@@ -3585,6 +3585,26 @@ export const rolePermissions = pgTable("role_permissions", {
   WHERE (x.id = role_permissions.role_id)))`  }),
 ]);
 
+export const auctionWatchlist = pgTable("auction_watchlist", {
+	userId: uuid("user_id").notNull(),
+	listingId: uuid("listing_id").notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("auction_watchlist_listing").using("btree", table.listingId.asc().nullsLast().op("uuid_ops")),
+	foreignKey({
+			columns: [table.listingId],
+			foreignColumns: [listings.id],
+			name: "auction_watchlist_listing_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "auction_watchlist_user_id_fkey"
+		}).onDelete("cascade"),
+	primaryKey({ columns: [table.userId, table.listingId], name: "auction_watchlist_pkey"}),
+	pgPolicy("p_own", { as: "permissive", for: "all", to: ["caraj_app"], using: sql`(user_id = app.current_user_id())`, withCheck: sql`(user_id = app.current_user_id())`  }),
+]);
+
 export const notificationPrefs = pgTable("notification_prefs", {
 	userId: uuid("user_id").notNull(),
 	event: text().notNull(),

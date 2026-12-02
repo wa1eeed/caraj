@@ -1,7 +1,7 @@
 // @ts-nocheck
 /* eslint-disable */
 import { relations } from "drizzle-orm/relations";
-import { models, trims, users, tenantAddons, addons, tenants, files, devices, brands, legalDocuments, legalAcceptances, costCentres, vehicles, providerCustomers, providerApplications, applicationDocuments, tenantOverrides, features, vehicleEvents, platformFees, cities, transportRates, approvalSteps, approvalRequests, bulkBatches, bulkRows, orders, photos, transportStops, damageMarks, branches, driverInvites, trucks, locations, bays, assessmentJobs, auctionEvents, listingRequests, exitRequests, sales, listings, ownershipTransfers, bidderProfiles, deposits, payments, ledgerAccounts, invoices, orderStatusHistory, roles, platformStaff, plans, sessions, impersonationSessions, otpChallenges, passwordResets, memberships, apiKeys, storageRates, storagePackages, orderOffers, quotes, transportOrders, transportAssignments, assessmentLines, storageOrders, paymentMethods, auctionSettings, intakeInspections, handovers, bids, bidRetractions, bidFlags, ownershipDocTemplates, addresses, ownershipDocuments, claims, ledgerTransactions, statements, invoiceLines, settlementLines, settlements, refunds, creditAccounts, claimDecisions, tickets, ticketMessages, notifications, claimEvidence, notificationTemplates, outboundMessages, moduleActivationRequests, quoteRequests, approvalRules, trackingPoints, handoverCertificates, storageRenewals, auditEvents, ledgerEntries, gatewayConnectors, gatewayRoutePolicies, permissions, rolePermissions, notificationPrefs, planFeatures, addonFeatures, moduleActivations, usageCounters, driverProfiles } from "./schema";
+import { models, trims, users, tenantAddons, addons, tenants, files, devices, brands, legalDocuments, legalAcceptances, costCentres, vehicles, providerCustomers, providerApplications, applicationDocuments, tenantOverrides, features, vehicleEvents, platformFees, cities, transportRates, approvalSteps, approvalRequests, bulkBatches, bulkRows, orders, photos, transportStops, damageMarks, branches, driverInvites, trucks, locations, bays, assessmentJobs, auctionEvents, listingRequests, exitRequests, sales, listings, ownershipTransfers, bidderProfiles, deposits, payments, ledgerAccounts, invoices, orderStatusHistory, roles, platformStaff, plans, sessions, impersonationSessions, otpChallenges, passwordResets, memberships, apiKeys, storageRates, storagePackages, orderOffers, quotes, transportOrders, transportAssignments, assessmentLines, storageOrders, paymentMethods, auctionSettings, intakeInspections, handovers, bids, bidRetractions, bidFlags, ownershipDocTemplates, addresses, ownershipDocuments, claims, ledgerTransactions, statements, invoiceLines, settlementLines, settlements, refunds, creditAccounts, claimDecisions, tickets, ticketMessages, notifications, claimEvidence, notificationTemplates, outboundMessages, moduleActivationRequests, quoteRequests, approvalRules, trackingPoints, handoverCertificates, storageRenewals, auditEvents, ledgerEntries, gatewayConnectors, gatewayRoutePolicies, permissions, rolePermissions, auctionWatchlist, notificationPrefs, planFeatures, addonFeatures, moduleActivations, usageCounters, driverProfiles } from "./schema";
 
 export const trimsRelations = relations(trims, ({one, many}) => ({
 	model: one(models, {
@@ -150,6 +150,7 @@ export const usersRelations = relations(users, ({one, many}) => ({
 	bids: many(bids),
 	auditEvents: many(auditEvents),
 	ledgerTransactions: many(ledgerTransactions),
+	auctionWatchlists: many(auctionWatchlist),
 	notificationPrefs: many(notificationPrefs),
 	moduleActivations: many(moduleActivations),
 	driverProfiles_approvedBy: many(driverProfiles, {
@@ -976,6 +977,7 @@ export const listingsRelations = relations(listings, ({one, many}) => ({
 		references: [vehicles.id]
 	}),
 	bids: many(bids),
+	auctionWatchlists: many(auctionWatchlist),
 }));
 
 export const ownershipTransfersRelations = relations(ownershipTransfers, ({one, many}) => ({
@@ -1858,6 +1860,17 @@ export const rolePermissionsRelations = relations(rolePermissions, ({one}) => ({
 
 export const permissionsRelations = relations(permissions, ({many}) => ({
 	rolePermissions: many(rolePermissions),
+}));
+
+export const auctionWatchlistRelations = relations(auctionWatchlist, ({one}) => ({
+	listing: one(listings, {
+		fields: [auctionWatchlist.listingId],
+		references: [listings.id]
+	}),
+	user: one(users, {
+		fields: [auctionWatchlist.userId],
+		references: [users.id]
+	}),
 }));
 
 export const notificationPrefsRelations = relations(notificationPrefs, ({one}) => ({

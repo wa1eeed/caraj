@@ -847,4 +847,27 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const unblocked = await house(request(server).post(`/api/v1/provider/auctions/bidders/${bidderId}/unblock`)).send({});
     expect(unblocked.body.status).toBe('active');
   });
+
+  it('wf-14: buyer auction hub (AppMyAuctions) + watch toggle', async () => {
+    const buyer = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const as = (r: request.Test) => r.set('x-user-id', buyer);
+
+    const mine = await as(request(server).get('/api/v1/auctions/mine'));
+    expect(mine.status).toBe(200);
+    expect(mine.body.bids.length).toBeGreaterThan(0);
+    expect(mine.body.won.length).toBeGreaterThan(0);
+    expect(mine.body.watch.length).toBeGreaterThan(0); // seeded
+    expect(mine.body.sell.length).toBeGreaterThan(0);
+    expect(typeof mine.body.depositMinor).toBe('number'); // 'held' deposit may be applied by earlier sale tests
+    // the seeded AR26AA07 request has a 42,000 SAR reserve; net = 42,000 − 2.5% − 15% VAT on the commission = 40,792.50
+    const seededSell = (mine.body.sell as { code: string; net_at_reserve_minor: number }[]).find((s) => s.code === 'AR26AA07');
+    expect(seededSell?.net_at_reserve_minor).toBe(4079250);
+
+    // watch toggle round-trip
+    expect((await as(request(server).get('/api/v1/auctions/mine/watching/AU26AB14'))).body.watching).toBe(true);
+    await as(request(server).delete('/api/v1/auctions/mine/watch/AU26AB14'));
+    expect((await as(request(server).get('/api/v1/auctions/mine/watching/AU26AB14'))).body.watching).toBe(false);
+    expect((await as(request(server).post('/api/v1/auctions/mine/watch/AU26AB14'))).body.watching).toBe(true);
+    expect((await as(request(server).post('/api/v1/auctions/mine/watch/AU99ZZ99'))).status).toBe(404);
+  });
 });
