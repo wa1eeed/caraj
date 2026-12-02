@@ -390,4 +390,43 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(inv2.body.inviteStatus).toBe('sent');
     await app.get(DatabaseService).worker((tx) => tx.execute(sql`update provider_customers set invite_status = 'none', invited_at = null where ref = 'EX-0012'`));
   });
+
+  it('wf-19: manual order — consent OTP gates an individual; registered company must confirm', async () => {
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA07') limit 1`);
+    const providerTenant = await idOf(sql`select id from tenants where code = 'PV26AA07'`);
+    const hdr = (r: request.Test) => r.set('x-user-id', providerUser).set('x-tenant-id', providerTenant);
+
+    // individual without consent → rejected
+    const noConsent = await hdr(request(server).post('/api/v1/provider/manual-orders')).send({
+      service: 'storage', customerType: 'individual', customer: { name: 'عميل تجريبي', phone: '+966500000123' },
+      vehicle: { plateLetters: 'TST', plateDigits: '7777', year: 2020 }, priceMinor: 60000, unit: 'month', qty: 1,
+    });
+    expect(noConsent.body.error).toBe('consent_required');
+
+    // consent OTP → create individual storage order
+    const sent = await hdr(request(server).post('/api/v1/provider/manual-orders/consent/request')).send({ phone: '+966500000123' });
+    expect(sent.body.challengeId).toBeTruthy();
+    const verified = await hdr(request(server).post('/api/v1/provider/manual-orders/consent/verify')).send({ challengeId: sent.body.challengeId, code: sent.body.devCode });
+    expect(verified.body.verified).toBe(true);
+    const made = await hdr(request(server).post('/api/v1/provider/manual-orders')).send({
+      service: 'storage', customerType: 'individual', consentChallengeId: sent.body.challengeId,
+      customer: { name: 'عميل تجريبي', phone: '+966500000123', nationalId: '1011112222' },
+      vehicle: { plateLetters: 'TST', plateDigits: '7777', year: 2020, makeText: 'نيسان' }, priceMinor: 60000, unit: 'month', qty: 1,
+    });
+    expect(made.body.code).toMatch(/^ST/);
+    expect(made.body.status).toBe('accepted');
+
+    // registered company → awaiting the company's confirmation, then it confirms
+    const regMade = await hdr(request(server).post('/api/v1/provider/manual-orders')).send({
+      service: 'storage', customerType: 'registered_company', linkedTenantCode: 'CO26AB02',
+      vehicle: { plateLetters: 'CMP', plateDigits: '8888', year: 2023 }, priceMinor: 60000, unit: 'month', qty: 1,
+    });
+    expect(regMade.body.status).toBe('awaiting_customer');
+    expect(regMade.body.customerConfirmation).toBe('pending');
+
+    const coUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'CO26AB02') limit 1`);
+    const coTenant = await idOf(sql`select id from tenants where code = 'CO26AB02'`);
+    const confirmed = await request(server).post(`/api/v1/provider/manual-orders/${regMade.body.code}/respond`).set('x-user-id', coUser).set('x-tenant-id', coTenant).send({ accept: true });
+    expect(confirmed.body.status).toBe('accepted');
+  });
 });

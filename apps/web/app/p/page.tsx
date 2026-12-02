@@ -29,7 +29,7 @@ export default async function ProviderHomePage() {
 
   return (
     <>
-      <Topbar section="الرئيسية" page="لوحة المزوّد" action="طلب يدوي" actionHref="/p/transport/new" resolveHref={hrefFor} />
+      <Topbar section="الرئيسية" page="لوحة المزوّد" action="طلب يدوي" actionHref="/p/new" resolveHref={hrefFor} />
       <main style={{ padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 20 }}>
         <h1 style={{ margin: 0, fontFamily: "'Readex Pro', sans-serif", fontSize: 28, fontWeight: 600 }}>لوحة المزوّد</h1>
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>

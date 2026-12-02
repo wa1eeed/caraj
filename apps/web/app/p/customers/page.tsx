@@ -25,7 +25,7 @@ export default async function ProviderCustomersPage() {
 
   return (
     <>
-      <Topbar section="الطلبات" page="العملاء" action="+ طلب يدوي" actionHref="/p/transport/new" resolveHref={hrefFor} />
+      <Topbar section="الطلبات" page="العملاء" action="+ طلب يدوي" actionHref="/p/new" resolveHref={hrefFor} />
       <main style={{ padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div>
           <h1 style={{ margin: 0, fontFamily: "'Readex Pro', sans-serif", fontSize: 28, fontWeight: 600 }}>العملاء</h1>

@@ -5,6 +5,7 @@ import { OrderBookingService, type QuoteInput, type CreateOrderInput } from './b
 import { OrderWorkflowService } from './workflow.service';
 import { CustomerOrderService } from './customer.service';
 import { ProviderCustomerService } from './provider-customer.service';
+import { ManualOrderService, type ManualOrderInput } from './manual-order.service';
 import { PlatformGuard } from '../tenancy/guards';
 
 /** Orders read + booking (wf-04). Powers ClientOrders, AppOrders, TransportOrders,
@@ -125,5 +126,37 @@ export class ProviderCustomersController {
   @Post(':ref/invite')
   invite(@Param('ref') ref: string) {
     return this.customers.invite(ref);
+  }
+}
+
+/** Manual order creation (wf-19): consent OTP, CR verify, and create. */
+@ApiTags('manual-orders')
+@Controller('provider/manual-orders')
+export class ManualOrdersController {
+  constructor(private readonly manual: ManualOrderService) {}
+
+  @Post('consent/request')
+  requestConsent(@Body() body: { phone: string }) {
+    return this.manual.requestConsent(body.phone);
+  }
+
+  @Post('consent/verify')
+  verifyConsent(@Body() body: { challengeId: string; code: string }) {
+    return this.manual.verifyConsent(body.challengeId, body.code);
+  }
+
+  @Post('cr-verify/:ref')
+  verifyCr(@Param('ref') ref: string) {
+    return this.manual.verifyCr(ref);
+  }
+
+  @Post()
+  create(@Body() body: ManualOrderInput) {
+    return this.manual.create(body);
+  }
+
+  @Post(':code/respond')
+  respond(@Param('code') code: string, @Body() body: { accept: boolean }) {
+    return this.manual.respond(code, body.accept);
   }
 }

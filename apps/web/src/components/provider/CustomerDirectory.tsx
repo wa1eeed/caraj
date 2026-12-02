@@ -97,7 +97,7 @@ export function CustomerDirectory({ customers }: { customers: Customer[] }) {
             <div style={{ background: '#FAFAF8', borderRadius: 10, padding: 10 }}><span style={{ color: '#5A6670', fontSize: 13 }}>مستحق</span><br /><b>{sar(sel.due_minor)}</b></div>
           </div>
           {sel.notes ? <span style={{ color: '#5A6670', fontSize: 13, lineHeight: 1.7 }}>{sel.notes}</span> : null}
-          <a href={`/p/transport/new?customer=${sel.ref}`} style={{ height: 44, padding: '0 18px', borderRadius: 10, background: '#0F5C4D', color: '#FFFFFF', fontWeight: 700, fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>طلب جديد لهذا العميل</a>
+          <a href={`/p/new?customer=${sel.ref}`} style={{ height: 44, padding: '0 18px', borderRadius: 10, background: '#0F5C4D', color: '#FFFFFF', fontWeight: 700, fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>طلب جديد لهذا العميل</a>
           {canInvite || sentNow ? (
             <button onClick={invite} disabled={busy || sentNow} style={{ height: 44, padding: '0 16px', borderRadius: 10, border: '1px solid #CFCBC0', background: '#FFFFFF', color: '#0E1B24', fontFamily: 'inherit', fontWeight: 600, fontSize: 14, cursor: sentNow ? 'default' : 'pointer' }}>{sentNow ? '✓ أُرسلت الدعوة' : 'إرسال دعوة للانضمام إلى كراج'}</button>
           ) : null}
