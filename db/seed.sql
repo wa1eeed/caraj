@@ -507,6 +507,9 @@ insert into legal_documents (kind, version, effective_from, body_md, published_a
  ('refunds','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01'),
  ('auction_terms','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01');
 
+-- ---------------- Vehicle registration + insurance expiry (AppCarFile insight cards) ---
+update vehicles set registration_expires_on = (now() + interval '34 days')::date, insurance_expires_on = date '2027-03-31' where code = 'VH26AB31';
+
 -- ---------------- Incoming offers awaiting the provider (ProviderHome → طلبات واردة) ---
 -- Two live offers to النقل الآمن (PV26AA03); the offer window is relative to seed load so the
 -- countdown is live in a demo. The expire-offers sweep moves them to 'expired' after 15 min.
@@ -524,6 +527,17 @@ insert into transport_stops (order_id, seq, role, kind, location_id, address, la
 insert into order_offers (order_id, provider_tenant_id, price_minor, eta_minutes, status, expires_at, created_at) values
  (pg_temp.o('TR26AM11'),pg_temp.t('PV26AA03'),18000,120,'offered', now() + interval '12 minutes', now() - interval '3 minutes'),
  (pg_temp.o('TR26AM16'),pg_temp.t('PV26AA03'),65000,180,'offered', now() + interval '9 minutes', now() - interval '6 minutes');
+
+-- ---------------- Order step timelines (AppCarFile → سجل السيارة, expandable) ----------
+insert into order_status_history (order_id, from_status, to_status, actor_user_id, note, at) values
+ (pg_temp.o('TR26AM09'),'draft','pending_provider',pg_temp.u('US26AB12'),'أُنشئ الطلب من التطبيق ودُفع','2026-11-26 20:10'),
+ (pg_temp.o('TR26AM09'),'pending_provider','accepted',null,'قبله النقل الآمن · سطحة هيدروليك','2026-11-26 20:14'),
+ (pg_temp.o('TR26AM09'),'accepted','in_progress',null,'استلام بالصور · سلمان القحطاني','2026-11-28 14:02'),
+ (pg_temp.o('TR26AM09'),'in_progress','delivered',null,'تسليم برمز التحقق','2026-11-28 16:31'),
+ (pg_temp.o('TR26AM09'),'delivered','completed',null,'اكتمل الطلب','2026-11-28 16:33'),
+ (pg_temp.o('TR26AM18'),'draft','pending_provider',pg_temp.u('US26AB12'),'أُنشئ الطلب من التطبيق ودُفع','2026-11-19 09:41'),
+ (pg_temp.o('TR26AM18'),'pending_provider','accepted',null,'قبله النقل الآمن · الاستلام اليوم 2 – 4 م','2026-11-19 09:44'),
+ (pg_temp.o('TR26AM11'),'draft','pending_provider',pg_temp.u('US26AB12'),'أُنشئ الطلب وأُرسل العرض للمزوّد', now() - interval '3 minutes');
 
 -- ---------------- Auction watchlist (AppMyAuctions → أتابعها) --------------------------
 insert into auction_watchlist (user_id, listing_id) values

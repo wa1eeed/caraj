@@ -20,7 +20,8 @@ export interface VehicleInput {
 
 const VEHICLE_SELECT = sql`
   select v.code, coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, t.name as trim,
-         v.year, v.color, v.vin, v.plate_letters, v.plate_digits, v.plate_type, v.status, v.odometer_km
+         v.year, v.color, v.vin, v.plate_letters, v.plate_digits, v.plate_type, v.status, v.odometer_km,
+         v.estimated_value_minor, v.registration_expires_on, v.insurance_expires_on
   from vehicles v
   left join trims t on t.id = v.trim_id
   left join models m on m.id = t.model_id
@@ -69,7 +70,22 @@ export class VehiclesService {
           select e.type, e.at, e.data, e.ref_code, e.actor_label from vehicle_events e
           join vehicles vv on vv.id = e.vehicle_id where vv.code = ${code} order by e.at desc limit 100`),
       );
-      return { ...v, timeline: events };
+      // The car record (سجل السيارة): this vehicle's orders, each with its status-history steps.
+      const orders = rows(
+        await tx.execute(sql`
+          select o.code, o.service, o.status, o.total_minor, o.created_at,
+                 coalesce(
+                   (select coalesce(l.name, s.address) from transport_stops s left join locations l on l.id = s.location_id where s.order_id = o.id order by s.seq asc limit 1), '') as from_label,
+                 coalesce(
+                   (select coalesce(l.name, s.address) from transport_stops s left join locations l on l.id = s.location_id where s.order_id = o.id order by s.seq desc limit 1), '') as to_label
+          from orders o join vehicles vv on vv.id = o.vehicle_id where vv.code = ${code} order by o.created_at desc`),
+      );
+      for (const o of orders) {
+        o.steps = rows(await tx.execute(sql`
+          select coalesce(note, to_status::text) as label, to_status::text as to_status, at
+          from order_status_history where order_id = (select id from orders where code = ${String(o.code)}) order by at asc`));
+      }
+      return { ...v, timeline: events, orders };
     });
   }
 }

@@ -123,6 +123,18 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(r.body.every((v: { code: string }) => v.code.startsWith('VH'))).toBe(true);
   });
 
+  it('wf-03: car file (AppCarFile) returns value, dates, and order step timelines', async () => {
+    const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const f = await request(server).get('/api/v1/vehicles/VH26AB31').set('x-user-id', userId);
+    expect(f.status).toBe(200);
+    expect(Number(f.body.estimated_value_minor)).toBe(4950000);
+    expect(f.body.registration_expires_on).toBeTruthy();
+    expect(f.body.insurance_expires_on).toBeTruthy();
+    expect(f.body.orders.length).toBeGreaterThanOrEqual(3);
+    const completed = (f.body.orders as { code: string; steps: unknown[] }[]).find((o) => o.code === 'TR26AM09');
+    expect(completed?.steps.length).toBe(5); // seeded status-history steps
+  });
+
   // wf-04 — transport quote: provider rate + 15% VAT per line (integer halalas, half-up)
   it('wf-04: transport quote computes VAT per line', async () => {
     const userId = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id join tenants t on t.id = m.tenant_id where t.code = 'PV26AA03' limit 1`);
