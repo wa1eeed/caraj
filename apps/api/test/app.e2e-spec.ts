@@ -620,4 +620,34 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const allowed = await request(server).post('/api/v1/storage/orders/ST26AC31/exit').set('x-user-id', custId).send({ type: 'permanent', reason: 'owner_request' });
     expect(allowed.body.status).toBe('requested');
   });
+
+  it('wf-10: house creates an event, lists a lot, opens (live, staggered) and closes (settled)', async () => {
+    const houseUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id join roles r on r.id = m.role_id where m.tenant_id = (select id from tenants where code = 'PV26AA12') and r.key <> 'driver' limit 1`);
+    const houseTenant = await idOf(sql`select id from tenants where code = 'PV26AA12'`);
+    const house = (r: request.Test) => r.set('x-user-id', houseUser).set('x-tenant-id', houseTenant);
+    const sellerId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const vehicleCode = await codeOf(sql`select v.code from vehicles v where v.owner_user_id = (select id from users where code = 'US26AB12') and not exists (select 1 from listing_requests lr where lr.vehicle_id = v.id) limit 1`);
+
+    const ev = await house(request(server).post('/api/v1/provider/auctions/events')).send({ title: 'مزاد اختبار', startsAt: '2026-12-10T18:00:00+03:00', endsAt: '2026-12-17T22:00:00+03:00' });
+    expect(ev.body.status).toBe('scheduled');
+    const eventId = ev.body.id;
+
+    // source a lot into the event (wf-09 → ready, attached)
+    const ar = await request(server).post('/api/v1/auctions/requests').set('x-user-id', sellerId).send({ vehicleCode, providerCode: 'PV26AA12', reserveMinor: 5000000 });
+    await house(request(server).post(`/api/v1/provider/auctions/requests/${ar.body.code}/accept`));
+    const pub = await house(request(server).post(`/api/v1/provider/auctions/requests/${ar.body.code}/publish`)).send({ eventId, startMinor: 3000000 });
+    expect(pub.body.listingCode).toMatch(/^AU/);
+
+    const opened = await house(request(server).post(`/api/v1/provider/auctions/events/${eventId}/open`));
+    expect(opened.body.status).toBe('live');
+    expect(opened.body.liveLots).toBe(1);
+
+    const closed = await house(request(server).post(`/api/v1/provider/auctions/events/${eventId}/close`));
+    expect(closed.body.status).toBe('closed');
+    expect(closed.body.lots).toBe(1);
+
+    const results = await house(request(server).get(`/api/v1/provider/auctions/events/${eventId}/results`));
+    expect(results.body.length).toBe(1);
+    expect(['withdrawn', 'below_reserve', 'sold']).toContain(results.body[0].status);
+  });
 });

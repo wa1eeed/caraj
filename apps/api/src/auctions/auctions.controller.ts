@@ -2,6 +2,7 @@ import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { AuctionService } from './auction.service';
 import { ListingRequestService, type CreateRequestInput, type PublishInput } from './listing-request.service';
+import { AuctionEventService, type CreateEventInput } from './event.service';
 
 /** Auctions (wf-09/10/11/12): events, lots, bidding. */
 @ApiTags('auctions')
@@ -76,5 +77,47 @@ export class ListingRequestsController {
   @Post('provider/auctions/requests/:code/publish')
   publish(@Param('code') code: string, @Body() body: PublishInput) {
     return this.listings.publish(code, body);
+  }
+}
+
+/** Auction event management + live operation (AuctionEvents/AuctionLive, wf-10). */
+@ApiTags('auction-events')
+@Controller('provider/auctions/events')
+export class AuctionEventsController {
+  constructor(private readonly ev: AuctionEventService) {}
+
+  @Get()
+  list() {
+    return this.ev.events();
+  }
+
+  @Get('ready-lots')
+  readyLots() {
+    return this.ev.readyLots();
+  }
+
+  @Post()
+  create(@Body() body: CreateEventInput) {
+    return this.ev.create(body);
+  }
+
+  @Post(':id/attach')
+  attach(@Param('id') id: string, @Body() body: { listingCode: string }) {
+    return this.ev.attach(id, body.listingCode);
+  }
+
+  @Post(':id/open')
+  open(@Param('id') id: string) {
+    return this.ev.open(id);
+  }
+
+  @Post(':id/close')
+  close(@Param('id') id: string) {
+    return this.ev.close(id);
+  }
+
+  @Get(':id/results')
+  results(@Param('id') id: string) {
+    return this.ev.results(id);
   }
 }
