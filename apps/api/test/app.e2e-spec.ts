@@ -549,4 +549,38 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(d).toBeTruthy();
     expect(d.status).toBe('active');
   });
+
+  it('wf-09: individual lists a car (AR); the house inspects, accepts and publishes a lot (AU)', async () => {
+    const sellerId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const vehicleCode = await codeOf(sql`select v.code from vehicles v where v.owner_user_id = (select id from users where code = 'US26AB12') and not exists (select 1 from listing_requests lr where lr.vehicle_id = v.id) limit 1`);
+
+    // ownership guard
+    const notMine = await request(server).post('/api/v1/auctions/requests').set('x-user-id', sellerId).send({ vehicleCode: 'VH26AC19', providerCode: 'PV26AA12' });
+    expect(notMine.body.error).toBe('not_your_vehicle');
+
+    const created = await request(server).post('/api/v1/auctions/requests').set('x-user-id', sellerId).send({ vehicleCode, providerCode: 'PV26AA12', reserveMinor: 3500000, km: 61000, conditionNote: 'جيدة', needsTransport: true });
+    expect(created.body.code).toMatch(/^AR/);
+
+    const houseUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id join roles r on r.id = m.role_id where m.tenant_id = (select id from tenants where code = 'PV26AA12') and r.key <> 'driver' limit 1`);
+    const houseTenant = await idOf(sql`select id from tenants where code = 'PV26AA12'`);
+    const house = (r: request.Test) => r.set('x-user-id', houseUser).set('x-tenant-id', houseTenant);
+    const code = created.body.code;
+
+    const inspected = await house(request(server).post(`/api/v1/provider/auctions/requests/${code}/inspect`)).send({ when: 'السبت 9ص' });
+    expect(inspected.body.status).toBe('inspection_booked');
+    // decline needs a reason
+    const noReason = await house(request(server).post(`/api/v1/provider/auctions/requests/${code}/decline`)).send({});
+    expect(noReason.body.error).toBe('reason_required');
+    const accepted = await house(request(server).post(`/api/v1/provider/auctions/requests/${code}/accept`));
+    expect(accepted.body.status).toBe('accepted');
+
+    const eventId = await idOf(sql`select id from auction_events where tenant_id = (select id from tenants where code = 'PV26AA12') and status = 'scheduled' limit 1`);
+    const published = await house(request(server).post(`/api/v1/provider/auctions/requests/${code}/publish`)).send({ eventId, startMinor: 3000000 });
+    expect(published.body.listingCode).toMatch(/^AU/);
+    expect(published.body.requestStatus).toBe('listed');
+
+    // the request is now listed and a listing row exists linked to it
+    const listed = await house(request(server).get('/api/v1/provider/auctions/requests'));
+    expect(listed.body.find((x: { code: string }) => x.code === code)?.status).toBe('listed');
+  });
 });
