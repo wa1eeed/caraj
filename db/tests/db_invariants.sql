@@ -121,7 +121,7 @@ select pg_temp.ok((select count(*) from listings where code = 'AU26AB14') = 1, '
 
 -- عبدالله (individual, no tenant)
 select pg_temp.as_ctx(null, 'US26AB12');
-select pg_temp.ok((select count(*) from orders) = 6, 'individual sees exactly his 6 orders');
+select pg_temp.ok((select count(*) from orders) = 8, 'individual sees exactly his 8 orders');
 select pg_temp.ok((select count(*) from vehicles where owner_user_id = (select abd from ids)) = 3, 'individual sees his 3 cars');
 select pg_temp.ok((select count(*) from listings where code = 'AU26AB14') = 0, 'bidders cannot read lots (reserve) directly');
 select pg_temp.ok((select count(*) from listings_public where code = 'AU26AB14') = 1, 'bidders read lots through listings_public');

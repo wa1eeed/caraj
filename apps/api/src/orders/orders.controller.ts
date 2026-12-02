@@ -26,6 +26,11 @@ export class OrdersController {
     return this.orders.list(service);
   }
 
+  @Get('incoming')
+  incoming() {
+    return this.orders.incoming();
+  }
+
   @Get('fleet/drivers')
   drivers() {
     return this.workflow.drivers();

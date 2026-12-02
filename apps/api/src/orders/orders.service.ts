@@ -41,6 +41,25 @@ export class OrdersService {
     });
   }
 
+  /** Incoming offers awaiting the provider's response (ProviderHome → طلبات واردة). RLS
+   *  scopes to the provider's own orders; each carries its 15-minute offer-window expiry. */
+  incoming(): Promise<Row[]> {
+    return this.db.app((tx) =>
+      tx.execute(sql`
+        select o.code, o.service, o.customer_kind, o.price_minor, o.scheduled_at,
+               o.customer_name_snapshot,
+               coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year,
+               (select coalesce(l.name, s.address, 'موقع على الخريطة') from transport_stops s left join locations l on l.id = s.location_id where s.order_id = o.id order by s.seq asc limit 1) as from_label,
+               (select coalesce(l.name, s.address, 'موقع على الخريطة') from transport_stops s left join locations l on l.id = s.location_id where s.order_id = o.id order by s.seq desc limit 1) as to_label,
+               (select min(oo.expires_at) from order_offers oo where oo.order_id = o.id and oo.status = 'offered') as expires_at
+        from orders o
+        join vehicles v on v.id = o.vehicle_id
+        left join trims t on t.id = v.trim_id left join models m on m.id = t.model_id left join brands b on b.id = m.brand_id
+        where o.status = 'pending_provider'
+        order by expires_at asc nulls last`).then(rows),
+    );
+  }
+
   /** All orders across tenants for AdminOrders (platform staff, BYPASSRLS). */
   adminList(service?: string): Promise<Row[]> {
     return this.db.admin((tx) => {

@@ -507,6 +507,24 @@ insert into legal_documents (kind, version, effective_from, body_md, published_a
  ('refunds','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01'),
  ('auction_terms','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01');
 
+-- ---------------- Incoming offers awaiting the provider (ProviderHome → طلبات واردة) ---
+-- Two live offers to النقل الآمن (PV26AA03); the offer window is relative to seed load so the
+-- countdown is live in a demo. The expire-offers sweep moves them to 'expired' after 15 min.
+insert into orders (code, service, source, customer_kind, customer_user_id, provider_tenant_id, vehicle_id, status, payment_mode, price_minor, vat_minor, total_minor, platform_fee_minor, platform_fee_vat_minor, customer_name_snapshot, customer_phone_masked, scheduled_at, created_by, created_at) values
+ ('TR26AM11','transport','app','individual',pg_temp.u('US26AB12'),pg_temp.t('PV26AA03'),pg_temp.v('VH26AB31'),'pending_provider','escrow',18000,2700,20700,1500,225,'عبدالله الغامدي','+966 50 ••• 2218', now() + interval '2 hours', pg_temp.u('US26AB12'), now() - interval '3 minutes'),
+ ('TR26AM16','transport','app','individual',pg_temp.u('US26AB12'),pg_temp.t('PV26AA03'),pg_temp.v('VH26AB33'),'pending_provider','escrow',65000,9750,74750,1500,225,'عبدالله الغامدي','+966 50 ••• 2218', now() + interval '1 day', pg_temp.u('US26AB12'), now() - interval '6 minutes');
+insert into transport_orders (order_id, vehicle_condition, truck_kind, window_start, window_end, is_assessment_trip) values
+ (pg_temp.o('TR26AM11'),'runs','hydraulic_flatbed', now() + interval '2 hours', now() + interval '4 hours', false),
+ (pg_temp.o('TR26AM16'),'runs','flatbed', now() + interval '1 day', now() + interval '1 day 6 hours', false);
+insert into transport_stops (order_id, seq, role, kind, location_id, address, lat, lng) values
+ (pg_temp.o('TR26AM11'),1,'pickup','address',null,'الرياض، حي النرجس',24.8366,46.6577),
+ (pg_temp.o('TR26AM11'),2,'final','address',null,'مستودعات الشرقية · السلي',24.6200,46.8400),
+ (pg_temp.o('TR26AM16'),1,'pickup','address',null,'الرياض، حي العليا',24.6990,46.6850),
+ (pg_temp.o('TR26AM16'),2,'final','address',null,'القصيم، بريدة',26.3260,43.9750);
+insert into order_offers (order_id, provider_tenant_id, price_minor, eta_minutes, status, expires_at, created_at) values
+ (pg_temp.o('TR26AM11'),pg_temp.t('PV26AA03'),18000,120,'offered', now() + interval '12 minutes', now() - interval '3 minutes'),
+ (pg_temp.o('TR26AM16'),pg_temp.t('PV26AA03'),65000,180,'offered', now() + interval '9 minutes', now() - interval '6 minutes');
+
 -- ---------------- Auction watchlist (AppMyAuctions → أتابعها) --------------------------
 insert into auction_watchlist (user_id, listing_id) values
  (pg_temp.u('US26AB12'), (select id from listings where code='AU26AB14')),

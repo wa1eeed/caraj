@@ -870,4 +870,24 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect((await as(request(server).post('/api/v1/auctions/mine/watch/AU26AB14'))).body.watching).toBe(true);
     expect((await as(request(server).post('/api/v1/auctions/mine/watch/AU99ZZ99'))).status).toBe(404);
   });
+
+  it('wf-04: provider incoming offers (ProviderHome) accept & decline', async () => {
+    const provUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id join roles r on r.id = m.role_id where m.tenant_id = (select id from tenants where code = 'PV26AA03') and r.key <> 'driver' limit 1`);
+    const provTenant = await idOf(sql`select id from tenants where code = 'PV26AA03'`);
+    const prov = (r: request.Test) => r.set('x-user-id', provUser).set('x-tenant-id', provTenant);
+
+    const inbox = await prov(request(server).get('/api/v1/orders/incoming'));
+    expect(inbox.status).toBe(200);
+    const codes = (inbox.body as { code: string; expires_at?: string }[]).map((o) => o.code);
+    expect(codes).toContain('TR26AM11'); // seeded pending offers
+    expect(codes).toContain('TR26AM16');
+    expect(inbox.body.find((o: { code: string }) => o.code === 'TR26AM11').expires_at).toBeTruthy();
+
+    expect((await prov(request(server).post('/api/v1/orders/TR26AM11/accept')).send({})).body.status).toBe('accepted');
+    expect((await prov(request(server).post('/api/v1/orders/TR26AM16/decline')).send({ reason: 'الجدول ممتلئ' })).body.status).toBe('rejected');
+
+    const after = (await prov(request(server).get('/api/v1/orders/incoming'))).body.map((o: { code: string }) => o.code);
+    expect(after).not.toContain('TR26AM11');
+    expect(after).not.toContain('TR26AM16');
+  });
 });
