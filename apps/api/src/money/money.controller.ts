@@ -1,16 +1,41 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { PaymentService } from './payment.service';
 import { InvoiceService } from './invoice.service';
+import { SettlementService } from './settlement.service';
+import { ClaimService, type OpenClaimInput } from './claim.service';
+import { PlatformGuard } from '../tenancy/guards';
 
-/** Checkout, wallet, payments and invoices (wf-14, wf-22, wf-28). */
+/** Checkout, wallet, payments, invoices, settlements and claims (wf-14/16/17/22/23/28). */
 @ApiTags('money')
 @Controller('money')
 export class MoneyController {
   constructor(
     private readonly payments: PaymentService,
     private readonly invoices: InvoiceService,
+    private readonly settlements: SettlementService,
+    private readonly claims: ClaimService,
   ) {}
+
+  @Get('settlements')
+  settlementList() {
+    return this.settlements.settlements();
+  }
+
+  @Get('claims')
+  claimList() {
+    return this.claims.claims();
+  }
+
+  @Post('claims/open/:orderCode')
+  openClaim(@Param('orderCode') orderCode: string, @Body() body: OpenClaimInput) {
+    return this.claims.open(orderCode, body);
+  }
+
+  @Post('claims/:code/respond')
+  respond(@Param('code') code: string, @Body() body: { response: 'accept_full' | 'offer_split' | 'reject' }) {
+    return this.claims.respond(code, body.response);
+  }
 
   @Get('invoices')
   invoiceList(@Query('role') role?: 'buyer' | 'issuer') {
@@ -40,5 +65,31 @@ export class MoneyController {
   @Post('wallet/topup')
   topUp(@Body() body: { amountMinor: number; method?: 'card' | 'applepay' }) {
     return this.payments.topUp(body.amountMinor, body.method);
+  }
+}
+
+/** Platform-staff money operations: build/pay settlements, decide claims. */
+@ApiTags('admin-money')
+@UseGuards(PlatformGuard)
+@Controller('admin/money')
+export class AdminMoneyController {
+  constructor(
+    private readonly settlements: SettlementService,
+    private readonly claims: ClaimService,
+  ) {}
+
+  @Post('settlements/build')
+  build(@Body() body: { providerCode: string; periodStart: string; periodEnd: string }) {
+    return this.settlements.build(body.providerCode, body.periodStart, body.periodEnd);
+  }
+
+  @Post('settlements/:code/payout')
+  payout(@Param('code') code: string, @Body() body: { ibanLast4?: string }) {
+    return this.settlements.payout(code, body?.ibanLast4);
+  }
+
+  @Post('claims/:code/decide')
+  decide(@Param('code') code: string, @Body() body: { level?: 1 | 2; outcome: 'provider_full' | 'split' | 'reject' | 'uphold' | 'revise'; compensateMinor: number; reasoning: string }) {
+    return this.claims.decide(code, body.level ?? 1, body.outcome, body.compensateMinor, body.reasoning);
   }
 }
