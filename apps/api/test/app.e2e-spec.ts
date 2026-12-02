@@ -330,6 +330,32 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(pref.body.enabled).toBe(false);
   });
 
+  // ---- Lifecycle wiring: notification emits + timer sweeps ----
+  it('wf-21: placing an order emits a notification to the customer', async () => {
+    const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const vehicleCode = await codeOf(sql`select code from vehicles where owner_user_id = (select id from users where code = 'US26AB12') limit 1`);
+    const providerTenantId = await idOf(sql`select id from tenants where code = 'PV26AA03'`);
+    const warehouse = await idOf(sql`select id from locations where type = 'warehouse' and status = 'active' limit 1`);
+    const assess = await idOf(sql`select id from locations where type = 'assessment_centre' and status = 'active' limit 1`);
+    const before = (await request(server).get('/api/v1/notifications').set('x-user-id', userId)).body.unread;
+    await request(server).post('/api/v1/orders').set('x-user-id', userId)
+      .send({ vehicleCode, providerTenantId, stops: [{ kind: 'warehouse', locationId: warehouse }, { kind: 'assessment_centre', locationId: assess }] });
+    const after = await request(server).get('/api/v1/notifications').set('x-user-id', userId);
+    expect(after.body.unread).toBe(before + 1);
+    expect(after.body.items[0].event).toBe('order.placed');
+  });
+
+  it('jobs: offer-expiry and auction-close sweeps are platform-guarded', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    expect((await request(server).post('/api/v1/admin/orders/jobs/expire-offers')).status).toBe(401);
+    const exp = await request(server).post('/api/v1/admin/orders/jobs/expire-offers').set('x-user-id', adminId).send({});
+    expect(exp.status).toBe(201);
+    expect(typeof exp.body.expired).toBe('number');
+    const close = await request(server).post('/api/v1/auctions/jobs/close-ended').set('x-user-id', adminId).send({});
+    expect(close.status).toBe(201);
+    expect(typeof close.body.closed).toBe('number');
+  });
+
   // wf-20 — cancel policy: free while pending_provider
   it('wf-20: cancel is free before the provider accepts', async () => {
     const c = await companyCtx();

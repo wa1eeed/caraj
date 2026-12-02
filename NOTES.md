@@ -267,3 +267,11 @@ Claude Code: keep this file updated at the end of every phase.
 
 ## Project status — phases 0–8 delivered (Dec 2026)
 All eight build-plan phases are implemented, each with green acceptance (DB 43/43, domain 28/28, API e2e 24/24 across wf-01/02/03/04/06/11/12/13/14/15/17/18/20/21/22/27/28, lint + typecheck clean, no Drizzle drift, DB left pristine). Brand rename مدار→كراج applied throughout the built platform (the only allowed visual deviation). Remaining before production = the integration adapters (sandbox→prod), the PDF/QR rendering pass (Playwright), live-map tiles, the WebSocket live-tracking/auction-console transport, the BullMQ job/outbox matrix (notifications, settlements, ZATCA reporting, timers), and the deployment/ops items above — all tracked in this file.
+
+## Post-phase hardening — notifications wiring, timer sweeps, real QR (Dec 2026)
+Moved from the deferred list to delivered:
+- **Notifications fire from real domain events** (not just the dev seeder): `order.placed` (booking), `order.accepted` (provider accept), `order.en_route` (driver start), `handover.done` (certificate issued) to the order's customer, and `auction.outbid` to the prior leader — each `emit` composed inside the originating transaction. e2e asserts placing an order lands `order.placed` in the customer's inbox.
+- **Timer sweeps (the BullMQ/cron job logic):** `expireOverdueOffers` (offers past the 15-min window → expired; pending orders → expired) and `closeEndedAuctions` (live lots whose event ended → settled sold/below_reserve). Exposed as platform-guarded endpoints (`POST /admin/orders/jobs/expire-offers`, `POST /auctions/jobs/close-ended`) that a scheduler drives; e2e asserts the guard + shape. **Still infra:** the actual BullMQ queues + Redis + cron cadence (and the SMS/email/push fan-out via `outbound_messages`).
+- **Real scannable QR:** `qrSvg` (qrcode lib, server-side SVG) renders the ZATCA TLV on the tax invoice and the verify URL on the handover certificate, replacing the decorative placeholders. Verified live. **Still deferred:** the full server-side **PDF** (Playwright/Chromium) for invoices/certificates/statements — the HTML + QR are the print template.
+
+Acceptance after this work: API e2e **26/26**, domain 28/28, DB 43/43, lint + typecheck clean, no Drizzle drift, DB pristine.
