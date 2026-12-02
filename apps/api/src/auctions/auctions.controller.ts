@@ -34,6 +34,16 @@ export class AuctionsController {
   bid(@Param('code') code: string, @Body() body: { amountMinor: number }) {
     return this.auctions.bid(code, body.amountMinor);
   }
+
+  @Get('bid-approvals')
+  pendingApprovals() {
+    return this.auctions.pendingApprovals();
+  }
+
+  @Post('bid-approvals/:bidId/decide')
+  decideBid(@Param('bidId') bidId: string, @Body() body: { approve: boolean; note?: string }) {
+    return this.auctions.decideBid(bidId, body.approve, body.note);
+  }
 }
 
 /** Auction lot sourcing (wf-09): the individual/company requests, the house reviews. */

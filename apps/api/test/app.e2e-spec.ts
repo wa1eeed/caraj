@@ -680,4 +680,38 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const reoffer = await house(request(server).post('/api/v1/provider/auctions/sales/AU26AA95/reoffer'));
     expect(reoffer.body.reoffered).toBe(false);
   });
+
+  it('wf-11: a company bid over the threshold needs an approver; approval makes it count', async () => {
+    const coUser = await idOf(sql`select m.user_id as id from memberships m join roles r on r.id = m.role_id where m.tenant_id = (select id from tenants where code = 'CO26AB02') and r.key <> 'driver' limit 1`);
+    const coTenant = await idOf(sql`select id from tenants where code = 'CO26AB02'`);
+    const co = (r: request.Test) => r.set('x-user-id', coUser).set('x-tenant-id', coTenant);
+    const db = app.get(DatabaseService);
+    const lotCode = 'AU26AB14';
+    // ensure the lot is live for this check (earlier suite tests may have closed the seed lots)
+    const lot = await db.worker((tx) => tx.execute(sql`update listings set status = 'live', closes_at = now() + interval '1 day' where code = ${lotCode} returning tenant_id, coalesce(current_bid_minor, start_minor) as floor_minor, increment_minor`).then((r) => (r as Record<string, unknown>[])[0]));
+    const bidAmount = Math.max(Number(lot.floor_minor) + Number(lot.increment_minor), 10_000_001 + Number(lot.increment_minor));
+    // the company bidder needs a held deposit (for the cap) at this lot's house
+    await db.worker((tx) => tx.execute(sql`
+      insert into deposits (bidder_id, auction_tenant_id, amount_minor, backing, status)
+      values ((select bp.id from bidder_profiles bp join tenants t on t.id = bp.bidder_tenant_id where t.code = 'CO26AB02' limit 1),
+              ${String(lot.tenant_id)}, ${bidAmount}, 'credit_limit', 'held')`));
+
+    const placed = await co(request(server).post(`/api/v1/auctions/lots/${lotCode}/bid`)).send({ amountMinor: bidAmount });
+    expect(placed.body.needsApproval).toBe(true);
+    expect(placed.body.status).toBe('pending_approval');
+
+    const pending = await co(request(server).get('/api/v1/auctions/bid-approvals'));
+    const row = pending.body.find((x: { lot_code: string }) => x.lot_code === lotCode);
+    expect(row).toBeTruthy();
+
+    // reject needs a reason
+    const noReason = await co(request(server).post(`/api/v1/auctions/bid-approvals/${row.id}/decide`)).send({ approve: false });
+    expect(noReason.body.error).toBe('reason_required');
+
+    const approved = await co(request(server).post(`/api/v1/auctions/bid-approvals/${row.id}/decide`)).send({ approve: true });
+    expect(approved.body.decision).toBe('approved');
+    // the bid now counts and leads the lot
+    const lead = await idOf(sql`select current_bid_minor as id from listings where code = ${lotCode}`);
+    expect(Number(lead)).toBe(bidAmount);
+  });
 });

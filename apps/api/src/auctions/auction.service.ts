@@ -111,6 +111,59 @@ export class AuctionService {
     return { code: result.code, currentBidMinor: result.needsApproval ? undefined : result.amountMinor, needsApproval: result.needsApproval, status: result.needsApproval ? 'pending_approval' : 'leading' };
   }
 
+  /** Company bids awaiting an approver's decision (wf-11, ClientAuctions → اعتمادات). */
+  pendingApprovals(): Promise<Row[]> {
+    const ctx = currentCtx();
+    if (!ctx.tenantId) throw new ForbiddenException({ error: 'no_company_context' });
+    return this.db.worker((tx) =>
+      tx.execute(sql`
+        select bd.id, bd.amount_minor, bd.at, l.code as lot_code, l.current_bid_minor, l.status as lot_status,
+               v.make_text, v.year, u.name as placed_by_name
+        from bids bd
+        join bidder_profiles bp on bp.id = bd.bidder_id
+        join listings l on l.id = bd.listing_id
+        join vehicles v on v.id = l.vehicle_id
+        left join users u on u.id = bd.placed_by
+        where bp.bidder_tenant_id = ${ctx.tenantId} and bd.needs_approval and not bd.counted and bd.retracted_at is null
+        order by bd.at desc`).then(rows),
+    );
+  }
+
+  /** A company approver (CFO) approves or rejects a pending high-value bid. */
+  async decideBid(bidId: string, approve: boolean, note?: string): Promise<Row> {
+    const ctx = currentCtx();
+    if (!ctx.tenantId) throw new ForbiddenException({ error: 'no_company_context' });
+    if (!approve && !note?.trim()) throw new BadRequestException({ error: 'reason_required' });
+    const result = await this.db.worker(async (tx) => {
+      const bd = rows(await tx.execute(sql`
+        select bd.id, bd.listing_id, bd.bidder_id, bd.amount_minor, bd.counted, bd.needs_approval, bd.retracted_at,
+               bp.bidder_tenant_id, l.code as lot_code, l.status as lot_status, l.increment_minor, l.current_bid_minor, l.start_minor
+        from bids bd join bidder_profiles bp on bp.id = bd.bidder_id join listings l on l.id = bd.listing_id
+        where bd.id = ${bidId} limit 1`))[0];
+      if (!bd) throw new NotFoundException({ error: 'bid_not_found' });
+      if (String(bd.bidder_tenant_id) !== ctx.tenantId) throw new ForbiddenException({ error: 'not_your_company_bid' });
+      if (!bd.needs_approval || bd.counted || bd.retracted_at) throw new BadRequestException({ error: 'not_pending' });
+      if (!approve) {
+        await tx.execute(sql`update bids set retracted_at = now() where id = ${bidId}`);
+        return { lotCode: String(bd.lot_code), decision: 'rejected' };
+      }
+      // approve → count it; if the lot is still live and this is now the top counted bid, it leads
+      await tx.execute(sql`update bids set counted = true where id = ${bidId}`);
+      if (bd.lot_status === 'live') {
+        const top = Number(rows(await tx.execute(sql`select max(amount_minor) as m from bids where listing_id = ${String(bd.listing_id)} and counted and retracted_at is null`))[0]?.m ?? 0);
+        const prior = rows(await tx.execute(sql`
+          select bp.user_id from bids bd2 join bidder_profiles bp on bp.id = bd2.bidder_id
+          where bd2.listing_id = ${String(bd.listing_id)} and bd2.counted and bd2.retracted_at is null and bp.id <> ${String(bd.bidder_id)}
+          order by bd2.amount_minor desc limit 1`))[0];
+        await tx.execute(sql`update listings set current_bid_minor = ${top}, bid_count = bid_count + 1 where id = ${String(bd.listing_id)}`);
+        if (Number(bd.amount_minor) >= top && prior?.user_id) await this.notifications.emit(tx, String(prior.user_id), 'auction.outbid', 'تمّت المزايدة عليك', `ارتفعت أعلى مزايدة على اللوت ${String(bd.lot_code)}.`, `/auctions/${String(bd.lot_code)}`, String(bd.lot_code));
+      }
+      return { lotCode: String(bd.lot_code), decision: 'approved', amountMinor: Number(bd.amount_minor) };
+    });
+    await this.audit.record({ category: 'orders', action: approve ? 'bid.approve' : 'bid.reject', objectType: 'bid', objectRef: bidId, result: 'ok', reason: note, tenantId: ctx.tenantId });
+    return { bidId, ...result };
+  }
+
   /** The signed-in bidder's lots: leading / outbid / won (AppMyAuctions). */
   myAuctions(): Promise<Row[]> {
     const ctx = currentCtx();
