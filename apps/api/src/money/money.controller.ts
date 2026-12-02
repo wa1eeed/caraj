@@ -4,6 +4,7 @@ import { PaymentService } from './payment.service';
 import { InvoiceService } from './invoice.service';
 import { SettlementService } from './settlement.service';
 import { ClaimService, type OpenClaimInput } from './claim.service';
+import { StatementService } from './statement.service';
 import { PlatformGuard } from '../tenancy/guards';
 
 /** Checkout, wallet, payments, invoices, settlements and claims (wf-14/16/17/22/23/28). */
@@ -15,11 +16,27 @@ export class MoneyController {
     private readonly invoices: InvoiceService,
     private readonly settlements: SettlementService,
     private readonly claims: ClaimService,
+    private readonly statements: StatementService,
   ) {}
 
   @Get('settlements')
   settlementList() {
     return this.settlements.settlements();
+  }
+
+  @Get('statements')
+  statementList() {
+    return this.statements.list();
+  }
+
+  @Get('statements/:ref')
+  statement(@Param('ref') ref: string) {
+    return this.statements.statement(ref);
+  }
+
+  @Post('statements/generate')
+  generateStatement(@Body() body: { periodStart: string; periodEnd: string }) {
+    return this.statements.generate(body.periodStart, body.periodEnd);
   }
 
   @Get('claims')
