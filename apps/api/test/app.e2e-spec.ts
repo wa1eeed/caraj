@@ -287,6 +287,35 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(detail.body.documents.length).toBe(6);
   });
 
+  // ---- Phase 6 (company scale, wf-15) ----
+  it('wf-15: cost centres list with budgets + reports aggregate spend', async () => {
+    const c = await companyCtx();
+    const cc = await request(server).get('/api/v1/company/cost-centres').set('x-user-id', c.userId).set('x-tenant-id', c.tenantId);
+    expect(cc.status).toBe(200);
+    expect(cc.body.length).toBeGreaterThanOrEqual(1);
+    const rep = await request(server).get('/api/v1/company/reports').set('x-user-id', c.userId).set('x-tenant-id', c.tenantId);
+    expect(Array.isArray(rep.body.byService)).toBe(true);
+    expect(Array.isArray(rep.body.byCostCentre)).toBe(true);
+  });
+
+  it('wf-15: a large bulk opens a 2-step approval chain that approves', async () => {
+    const c = await companyCtx();
+    const row = { vehicleCode: c.vehicleCode, providerTenantId: c.providerTenantId, fromLocationId: c.warehouse, toLocationId: c.assess };
+    const bulk = await request(server).post('/api/v1/company/bulk').set('x-user-id', c.userId).set('x-tenant-id', c.tenantId)
+      .send({ service: 'transport', title: 'دفعة اختبار', rows: Array.from({ length: 30 }, () => row) });
+    expect(bulk.status).toBe(201);
+    expect(bulk.body.needsApproval).toBe(true);
+    expect(bulk.body.status).toBe('awaiting_approval');
+
+    const approvals = await request(server).get('/api/v1/company/approvals').set('x-user-id', c.userId).set('x-tenant-id', c.tenantId);
+    const req = approvals.body[0];
+    expect(req.steps.length).toBe(2);
+    const d1 = await request(server).post(`/api/v1/company/approvals/${req.id}/decide`).set('x-user-id', c.userId).set('x-tenant-id', c.tenantId).send({ decision: 'approved' });
+    expect(d1.body.status).toBe('pending');
+    const d2 = await request(server).post(`/api/v1/company/approvals/${req.id}/decide`).set('x-user-id', c.userId).set('x-tenant-id', c.tenantId).send({ decision: 'approved' });
+    expect(d2.body.status).toBe('approved');
+  });
+
   // wf-20 — cancel policy: free while pending_provider
   it('wf-20: cancel is free before the provider accepts', async () => {
     const c = await companyCtx();

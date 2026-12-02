@@ -224,3 +224,18 @@ Claude Code: keep this file updated at the end of every phase.
 - **Tests:** `@caraj/domain` 28/28. API e2e **21/21** (+3 Phase-5: wf-11 bid increment+cap, wf-12 close sold/below_reserve, wf-13 ownership OT+docs).
 - **Typecheck + lint:** green across api + web.
 - **Visual:** verified live — AuctionLot + BidPanel (purple theme, current bid, increment, min-next).
+
+## Phase 6 — company scale (wf-15) (Dec 2026)
+**Built & verified (API via curl + screens live):**
+- **Cost centres + budgets (CompanyService):** list with month-to-date spend (orders per cost centre), upsert. 4 seeded for CO26AB02.
+- **Approval chains (wf-15):** `approval_requests` + sequential `approval_steps`; `decideApproval` advances the next pending step, resolves the request when all steps pass (or rejects on any no), and flips the linked bulk batch (`ready` / `cancelled`). Verified: 2-step chain (branch_manager → finance) → approved.
+- **Bulk orders:** `createBulk` persists a batch + validated rows (vehicle-in-fleet + route checks → row errors), and opens a 2-step approval when the estimated total exceeds the **5,000 SAR threshold** (configurable per `approval_rules`). Verified: 30-row bulk → 5,175 SAR → awaiting_approval → approved.
+- **Reports:** spend by service / by cost centre / by month (RLS-scoped). Screens: ClientReports (`/c/reports`, bars for service + cost-centre budget-vs-spend + monthly), ClientBulk (`/c/bulk`, batches + pending approvals with step chips).
+
+**Deferred (noted, not invented):** the bulk **file upload + parse** (CSV/XLSX → rows; the API takes parsed rows now), submitting a `ready` batch to create the actual orders (the batch + validation + approval are done; the per-row order creation reuses the Phase-2 booking in a job), cost-centre budget **enforcement/alerts** at order time, ClientServiceRequest company storage/order request form, the approval **decide UI** (the list renders; actions reuse the verified API), and scheduled/exported reports (PDF). The cost-centre/approval/bulk/report engine is complete.
+
+## Phase 6 — acceptance (Dec 2026)
+- **DB:** `rebuild.sh caraj` green (43 invariants), **no Drizzle drift** (existing tables). DB left pristine.
+- **Tests:** `@caraj/domain` 28/28. API e2e **23/23** (+2 Phase-6: cost centres + reports, bulk → 2-step approval chain → approved).
+- **Typecheck + lint:** green across api + web.
+- **Visual:** verified live — ClientReports (spend/budget/monthly charts).
