@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { sql } from '@caraj/db';
 import { DatabaseService } from '../database/database.service';
 import { currentCtx } from '../database/context';

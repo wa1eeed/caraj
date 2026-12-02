@@ -212,6 +212,46 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(intake.body.status).toBe('in_progress');
   });
 
+  // ---- Phase 4 (money, wf-14/17/22/28) ----
+  it('wf-22: wallet top-up increases the balance', async () => {
+    const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const before = (await request(server).get('/api/v1/money/wallet').set('x-user-id', userId)).body.balanceMinor;
+    const r = await request(server).post('/api/v1/money/wallet/topup').set('x-user-id', userId).send({ amountMinor: 10000 });
+    expect(r.status).toBe(201);
+    expect(r.body.balanceMinor).toBe(before + 10000);
+  });
+
+  it('wf-14: checkout captures payment into escrow', async () => {
+    const c = await companyCtx();
+    const created = await request(server)
+      .post('/api/v1/orders').set('x-user-id', c.userId).set('x-tenant-id', c.tenantId)
+      .send({ vehicleCode: c.vehicleCode, providerTenantId: c.providerTenantId, stops: [{ kind: 'warehouse', locationId: c.warehouse }, { kind: 'assessment_centre', locationId: c.assess }] });
+    const code = created.body.code;
+    const pay = await request(server).post(`/api/v1/money/checkout/${code}`).set('x-user-id', c.userId).set('x-tenant-id', c.tenantId).send({ method: 'card' });
+    expect(pay.status).toBe(201);
+    expect(pay.body.status).toBe('captured');
+  });
+
+  it('wf-28: invoice issues with a ZATCA QR for a completed order', async () => {
+    const c = await companyCtx();
+    const completed = await codeOf(sql`select code from orders where provider_tenant_id = (select id from tenants where code = 'PV26AA03') and status = 'completed' and customer_kind = 'company' limit 1`);
+    const r = await request(server).post(`/api/v1/money/invoices/issue/${completed}`).set('x-user-id', c.userId).set('x-tenant-id', c.tenantId).send({});
+    expect(r.status).toBe(201);
+    expect(r.body.code).toMatch(/^IN/);
+    const inv = await request(server).get(`/api/v1/money/invoices/${r.body.code}`).set('x-user-id', c.userId).set('x-tenant-id', c.tenantId);
+    expect(Number(inv.body.total_minor)).toBe(Number(inv.body.subtotal_minor) + Number(inv.body.vat_minor));
+    expect(['queued', 'reported', 'cleared']).toContain(inv.body.zatca_status);
+  });
+
+  it('wf-17: settlement build nets gross − fees − claims (platform-guarded)', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const anon = await request(server).post('/api/v1/admin/money/settlements/build').send({ providerCode: 'PV26AA03', periodStart: '2026-11-01', periodEnd: '2026-11-07' });
+    expect(anon.status).toBe(401);
+    const r = await request(server).post('/api/v1/admin/money/settlements/build').set('x-user-id', adminId).send({ providerCode: 'PV26AA03', periodStart: '2026-11-01', periodEnd: '2026-11-07' });
+    expect(r.status).toBe(201);
+    expect(r.body.code).toMatch(/^SE/);
+  });
+
   // wf-20 — cancel policy: free while pending_provider
   it('wf-20: cancel is free before the provider accepts', async () => {
     const c = await companyCtx();

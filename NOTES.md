@@ -176,3 +176,34 @@ Claude Code: keep this file updated at the end of every phase.
 2. Warehouse `/p/intake` → wizard (match → checklist → damage → 8 photos → bay) → in storage.
 3. `/p/bays` bay map; `/p/exits` exit queue + monthly billing.
 4. Individual `/storage/:code` → extend / pickup (OTP exit).
+
+## Phase 4 — money (wf-14/16/17/22/23/28) (Dec 2026)
+**The double-entry ledger is the backbone.** `LedgerService` posts balanced, append-only transactions (idempotency-keyed) against `ledger_accounts` (platform/tenant/user/provider_customer × kind); the DB's deferred constraint enforces balance at commit. Every money event is a balanced posting composed inside the domain transaction, so money moves atomically with the state change.
+
+**Built & verified (API via curl + screens live):**
+- **Escrow flow (PaymentService, wf-14):** checkout → `payment.captured` (Dr gateway_clearing/wallet, Cr escrow); handover → `escrow.release` (Dr escrow, Cr provider payable [price − fee − feeVAT] + platform revenue [fee] + VAT output [VAT + feeVAT]); cancel → `refund` (Dr escrow, Cr wallet). Wired into the Phase-2 handover + cancel. Screens: AppCheckout (`/checkout/:code`), AppWallet (`/wallet`, balance + topup + movements).
+- **Invoices + ZATCA (InvoiceService, wf-28):** auto-issue the customer tax invoice (IN) on handover completion — provider as seller, customer as buyer, line + 15% VAT, **ZATCA Phase-2 simplified QR** (base64 TLV: seller, VAT no., timestamp, total, VAT) + `icv`/`pih`/`hash` chain, `reported` via the gateway mock. Screens: ClientInvoices (`/c/invoices`), TaxInvoice (`/c/invoices/:code`, seller/buyer VAT, lines, QR, UUID).
+- **Settlements (SettlementService, wf-17):** build a weekly draft (gross = service revenue, fees = platform fee + VAT, claims held in period, net) + payout (Dr provider payable, Cr bank). Screen: ProviderFinance (`/p/finance`, net-pending + settlements table). Platform-guarded admin build/payout.
+- **Claims (ClaimService, wf-16/23):** open within 48h (DB trigger) → hold the requested amount from provider payable (`claim.hold`, Dr payable / Cr claims_hold); provider responds (accept_full/offer_split/reject); admin decides L1/L2 → `claim.compensate` (Dr claims_hold, Cr claimant wallet [individual] or refunds_payable [company], Cr provider payable [released remainder]); appeal window. Screens: AppClaim (`/orders/:code/claim`), ClientClaims/ProviderClaims/AdminClaims, claims table.
+
+**Verified ledger math (curl, all balanced):** checkout 17250 → escrow; release Dr escrow 17250 / Cr payable 13275 + revenue 1500 + vat 2475; claim hold 5000 → decide split Cr refunds_payable 3000 + payable 2000; settlement SE26AA01 net 13275 → payout payable→bank; wallet topup 35000→85000.
+
+**Config / decisions (NOTES, awaiting legal confirmation):** `CARAJ_VAT_NUMBER` platform VAT registration (env var, default placeholder); provider is the service-invoice issuer, CARAJ issues provider-fee invoices (`platform_fee` kind, seeded).
+
+**Deferred (noted, not invented):**
+- **AccountStatement (wf-28 company monthly statement, STM-…), AdminFinance platform ledger overview, AppClaimDecision + appeal UI, AppPaymentMethods, company credit (pay-later) checkout, ZATCA production CSID/clearance:** later slices / Phase 8.
+- **Real QR image + Playwright invoice/statement PDF:** the ZATCA TLV + fields are generated and stored; the rendered QR image and `invoice_pdf`/`xml_file` land in the PDF pass (as with the handover certificate).
+- **Storage renewal payments (wf-24) + storage-exit/auction ledger postings:** the transport escrow loop is complete; storage/auction money reuses the same LedgerService in their phases.
+- Client-write session limitation unchanged (all writes proven via curl with `x-user-id`).
+
+## Phase 4 — acceptance (Dec 2026)
+- **DB:** `rebuild.sh caraj` green (43 invariants), **no Drizzle drift** (Phase 4 used existing tables — no new migration). DB left pristine.
+- **Tests:** `@caraj/domain` 28/28. API e2e **18/18** (+4 Phase-4: wf-22 wallet topup, wf-14 checkout→escrow, wf-28 invoice+ZATCA, wf-17 settlement build + platform guard). The ledger's own balance constraint is exercised by every posting in the lifecycle tests.
+- **Typecheck + lint:** green across api + web.
+- **Visual:** verified live (brand كراج): AppWallet (real ledger movements), TaxInvoice (ZATCA QR + VAT numbers), ProviderFinance (settlements). ClientInvoices/claims lists + AppClaim reuse verified APIs.
+
+**Phase 4 demo:** `rebuild.sh caraj`, API + web with context.
+1. Individual `/checkout/:code` → pay → escrow; `/wallet` → topup.
+2. Handover (Phase 2) → escrow released to provider payable + platform revenue + VAT; auto tax invoice `/c/invoices/:code` (ZATCA QR).
+3. `/orders/:code/claim` → hold from provider payable; admin decides → compensate/release.
+4. Admin builds a weekly settlement → payout; `/p/finance`.
