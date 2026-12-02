@@ -13,6 +13,7 @@ export const ROUTES: Record<string, string> = {
   AdminOrders: '/admin/orders',
   AdminClaims: '/admin/claims',
   AdminAuctions: '/admin/auctions',
+  AuctionActivation: '/p/activate',
   AdminFinance: '/admin/finance',
   AdminCatalog: '/admin/catalog',
   AdminLocations: '/admin/locations',

@@ -484,4 +484,41 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const outsider = await request(server).get(`/api/v1/assessment/jobs/${jobId}`).set('x-user-id', (await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA07') limit 1`))).set('x-tenant-id', (await idOf(sql`select id from tenants where code = 'PV26AA07'`)));
     expect(outsider.status).toBe(404);
   });
+
+  it('wf-08: provider submits a module activation request; admin approves → on', async () => {
+    const provUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
+    const provTenant = await idOf(sql`select id from tenants where code = 'PV26AA03'`);
+    const prov = (r: request.Test) => r.set('x-user-id', provUser).set('x-tenant-id', provTenant);
+
+    const off = await prov(request(server).get('/api/v1/activation?module=auction'));
+    expect(off.body.state).toBe('off');
+
+    await prov(request(server).post('/api/v1/activation/checklist')).send({ module: 'auction', items: { lic: true, yard: true, iban: true } });
+    const incomplete = await prov(request(server).post('/api/v1/activation/submit')).send({ module: 'auction' });
+    expect(incomplete.body.error).toBe('incomplete');
+
+    await prov(request(server).post('/api/v1/activation/checklist')).send({ module: 'auction', items: { lic: true, yard: true, iban: true, terms: true, price: true, team: true } });
+    const submitted = await prov(request(server).post('/api/v1/activation/submit')).send({ module: 'auction' });
+    expect(submitted.body.status).toBe('submitted');
+    expect(submitted.body.state).toBe('review');
+
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const pending = await request(server).get('/api/v1/admin/activation/requests').set('x-user-id', adminId);
+    const req = pending.body.find((x: { provider_code: string; module: string }) => x.provider_code === 'PV26AA03' && x.module === 'auction');
+    expect(req).toBeTruthy();
+
+    // a reject/changes decision needs a written reason
+    const noReason = await request(server).post(`/api/v1/admin/activation/requests/${req.id}/review`).set('x-user-id', adminId).send({ decision: 'reject' });
+    expect(noReason.body.error).toBe('reason_required');
+
+    const approved = await request(server).post(`/api/v1/admin/activation/requests/${req.id}/review`).set('x-user-id', adminId).send({ decision: 'approve' });
+    expect(approved.body.state).toBe('on');
+    const after = await prov(request(server).get('/api/v1/activation?module=auction'));
+    expect(after.body.state).toBe('on');
+    expect(after.body.status).toBe('approved');
+
+    // a non-staff user cannot review
+    const notStaff2 = await request(server).get('/api/v1/admin/activation/requests').set('x-user-id', provUser).set('x-tenant-id', provTenant);
+    expect(notStaff2.status).toBe(403);
+  });
 });
