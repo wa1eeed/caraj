@@ -58,6 +58,23 @@ export class SaleService {
     return result;
   }
 
+  /** Sweep: close live lots whose event has ended (BullMQ job `auction.close`, wf-12).
+   *  Runs as the system; settles each via closeLot (sold / below_reserve). */
+  async closeEndedAuctions(): Promise<Row> {
+    const lots = await this.db.worker((tx) =>
+      tx.execute(sql`select l.code from listings l join auction_events ae on ae.id = l.event_id where l.status = 'live' and ae.ends_at < now()`).then(rows),
+    );
+    const results: Row[] = [];
+    for (const l of lots) {
+      try {
+        results.push(await this.closeLot(String(l.code)));
+      } catch {
+        /* skip a lot that can't be closed; the sweep continues */
+      }
+    }
+    return { closed: results.length, outcomes: results };
+  }
+
   /** Sales for the auction house (AuctionSales). RLS-scoped (the bidder_profiles
    *  policy recursion is fixed in migration 0008). */
   sales(): Promise<Row[]> {

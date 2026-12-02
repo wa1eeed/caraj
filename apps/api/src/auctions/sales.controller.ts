@@ -1,7 +1,8 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { SaleService } from './sale.service';
 import { OwnershipService, type CreateTransferInput } from './ownership.service';
+import { PlatformGuard } from '../tenancy/guards';
 
 /** Auction after-sale + ownership transfer (wf-12/13). */
 @ApiTags('sales-ownership')
@@ -15,6 +16,12 @@ export class SalesController {
   @Post('lots/:code/close')
   close(@Param('code') code: string) {
     return this.sales.closeLot(code);
+  }
+
+  @Post('jobs/close-ended')
+  @UseGuards(PlatformGuard)
+  closeEnded() {
+    return this.sales.closeEndedAuctions();
   }
 
   @Get('sales')

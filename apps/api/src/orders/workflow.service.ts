@@ -95,6 +95,23 @@ export class OrderWorkflowService {
     return { code: result.code, status: 'assigned' };
   }
 
+  /** Sweep: expire offers past their 15-minute window (BullMQ job `offer.expire`, wf-04).
+   *  Each expired offer flips its order back for re-offer / to expired. Runs as the system. */
+  async expireOverdueOffers(): Promise<Row> {
+    const expired = await this.db.worker(async (tx) => {
+      const offers = rows(await tx.execute(sql`select o.id as offer_id, ord.id as order_id, ord.status, ord.code from order_offers o join orders ord on ord.id = o.order_id where o.status = 'offered' and o.expires_at < now()`));
+      for (const o of offers) {
+        await tx.execute(sql`update order_offers set status = 'expired' where id = ${String(o.offer_id)}`);
+        if (o.status === 'pending_provider') {
+          await tx.execute(sql`update orders set status = 'expired' where id = ${String(o.order_id)}`);
+          await tx.execute(sql`insert into order_status_history (order_id, from_status, to_status, note) values (${String(o.order_id)}, 'pending_provider', 'expired', 'offer window elapsed')`);
+        }
+      }
+      return offers.length;
+    });
+    return { expired };
+  }
+
   /** Provider fleet for the assignment picker. */
   drivers(): Promise<Row[]> {
     return this.db.app((tx) =>

@@ -79,16 +79,24 @@ export class OrdersController {
   }
 }
 
-/** Platform-wide order view (AdminOrders). */
+/** Platform-wide order view (AdminOrders) + timer sweeps (cron/BullMQ). */
 @ApiTags('admin-orders')
 @UseGuards(PlatformGuard)
 @Controller('admin/orders')
 export class AdminOrdersController {
-  constructor(private readonly orders: OrdersService) {}
+  constructor(
+    private readonly orders: OrdersService,
+    private readonly workflow: OrderWorkflowService,
+  ) {}
 
   @Get()
   list(@Query('service') service?: string) {
     return this.orders.adminList(service);
+  }
+
+  @Post('jobs/expire-offers')
+  expireOffers() {
+    return this.workflow.expireOverdueOffers();
   }
 
   @Get(':code')
