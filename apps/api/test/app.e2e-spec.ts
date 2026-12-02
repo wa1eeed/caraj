@@ -872,6 +872,11 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     // watch state reflects the seeded watchlist row
     expect((await as(request(server).get('/api/v1/auctions/mine/watching/AU26AB14'))).body.watching).toBe(true);
 
+    // the AppOrders unified feed also pulls the buyer's own claims
+    const claims = await as(request(server).get('/api/v1/money/claims'));
+    expect(claims.status).toBe(200);
+    expect((claims.body as { code: string }[]).some((c) => c.code === 'CL26AA05')).toBe(true);
+
     const mine = await as(request(server).get('/api/v1/auctions/mine'));
     expect(mine.status).toBe(200);
     expect(mine.body.bids.length).toBeGreaterThan(0);
