@@ -5,6 +5,7 @@ import { divRoundHalfUp } from '@caraj/domain';
 import { DatabaseService } from '../database/database.service';
 import { currentCtx } from '../database/context';
 import { AuditService } from '../tenancy/audit.service';
+import { PaymentService } from '../money/payment.service';
 
 type Row = Record<string, unknown>;
 const rows = (r: unknown): Row[] => r as Row[];
@@ -27,6 +28,7 @@ export class CustomerOrderService {
   constructor(
     private readonly db: DatabaseService,
     private readonly audit: AuditService,
+    private readonly payments: PaymentService,
   ) {}
 
   private async loadOwnedOrder(tx: Parameters<Parameters<DatabaseService['worker']>[0]>[0], code: string): Promise<Row> {
@@ -67,6 +69,13 @@ export class CustomerOrderService {
       await tx.execute(sql`insert into order_status_history (order_id, from_status, to_status, actor_user_id, note) values (${String(order.id)}, ${status}::order_status, 'cancelled', ${currentCtx().userId ?? null}, ${reason ?? 'customer cancelled'})`);
       await tx.execute(sql`update order_offers set status = 'withdrawn' where order_id = ${String(order.id)} and status = 'offered'`);
       await tx.execute(sql`update transport_assignments set released_at = now() where order_id = ${String(order.id)} and released_at is null`);
+
+      // refund escrow minus the cancellation fee → wallet (only if the order was paid)
+      const paid = rows(await tx.execute(sql`select 1 from payments where order_id = ${String(order.id)} and status = 'captured' limit 1`))[0];
+      if (paid) {
+        const total = Number((rows(await tx.execute(sql`select total_minor from orders where id = ${String(order.id)}`))[0]?.total_minor ?? 0));
+        await this.payments.refundToWallet(tx, { id: String(order.id), code: String(order.code), customer_user_id: order.customer_user_id ? String(order.customer_user_id) : null }, Math.max(0, total - feeMinor), 'cancellation', `refund.cancel:${String(order.code)}`);
+      }
       return { code: order.code, feeMinor };
     });
     // refund (escrow minus fee) → Phase 4 ledger.

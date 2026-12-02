@@ -11,10 +11,11 @@ import { VehiclesModule } from './vehicles/vehicles.module';
 import { PricingModule } from './pricing/pricing.module';
 import { OrdersModule } from './orders/orders.module';
 import { StorageModule } from './storage/storage.module';
+import { MoneyModule } from './money/money.module';
 import { HealthController } from './health/health.controller';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, GatewayModule, IdentityModule, TenancyModule, EntitlementsModule, OnboardingModule, CatalogModule, VehiclesModule, PricingModule, OrdersModule, StorageModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule, GatewayModule, IdentityModule, TenancyModule, EntitlementsModule, OnboardingModule, CatalogModule, VehiclesModule, PricingModule, OrdersModule, StorageModule, MoneyModule],
   controllers: [HealthController],
 })
 export class AppModule {}

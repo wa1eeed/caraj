@@ -7,8 +7,10 @@ import { HandoverService } from './handover.service';
 import { CustomerOrderService } from './customer.service';
 import { OrdersController, AdminOrdersController } from './orders.controller';
 import { DriverController, CertificatesController } from './driver.controller';
+import { MoneyModule } from '../money/money.module';
 
 @Module({
+  imports: [MoneyModule],
   providers: [OrdersService, OrderBookingService, OrderWorkflowService, DriverService, HandoverService, CustomerOrderService],
   controllers: [OrdersController, AdminOrdersController, DriverController, CertificatesController],
   exports: [OrdersService, OrderBookingService, OrderWorkflowService, DriverService, HandoverService, CustomerOrderService],

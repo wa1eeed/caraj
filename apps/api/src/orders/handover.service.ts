@@ -6,6 +6,7 @@ import { currentCtx } from '../database/context';
 import { GatewayService } from '../gateway/gateway.service';
 import { GatewayRoute } from '../gateway/routes';
 import { AuditService } from '../tenancy/audit.service';
+import { PaymentService } from '../money/payment.service';
 import { loadConfig } from '../config/config';
 
 type Row = Record<string, unknown>;
@@ -22,6 +23,7 @@ export class HandoverService {
     private readonly db: DatabaseService,
     private readonly gateway: GatewayService,
     private readonly audit: AuditService,
+    private readonly payments: PaymentService,
   ) {}
 
   private async loadDriverOrder(tx: Parameters<Parameters<DatabaseService['worker']>[0]>[0], code: string): Promise<Row> {
@@ -100,6 +102,18 @@ export class HandoverService {
       await tx.execute(sql`insert into order_status_history (order_id, from_status, to_status, actor_user_id, note) values (${String(order.id)}, 'delivered', 'completed', ${currentCtx().userId ?? null}, 'handover certificate issued')`);
       // release transport assignment
       await tx.execute(sql`update transport_assignments set released_at = now() where order_id = ${String(order.id)} and released_at is null`);
+
+      // release escrow → provider payable + platform revenue + VAT (only if the order was paid)
+      const paid = rows(await tx.execute(sql`select 1 from payments where order_id = ${String(order.id)} and status = 'captured' limit 1`))[0];
+      if (paid) {
+        const money = rows(await tx.execute(sql`select total_minor, price_minor, vat_minor, platform_fee_minor, platform_fee_vat_minor, provider_tenant_id from orders where id = ${String(order.id)}`))[0]!;
+        await this.payments.releaseEscrow(tx, {
+          id: String(order.id), code: String(order.code),
+          total_minor: Number(money.total_minor), price_minor: Number(money.price_minor), vat_minor: Number(money.vat_minor),
+          platform_fee_minor: Number(money.platform_fee_minor), platform_fee_vat_minor: Number(money.platform_fee_vat_minor),
+          provider_tenant_id: String(money.provider_tenant_id),
+        });
+      }
 
       return { code: String(order.code), certificateCode: String(cert.code), verifyToken: String(cert.verify_token) };
     });
