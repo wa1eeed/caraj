@@ -275,3 +275,12 @@ Moved from the deferred list to delivered:
 - **Real scannable QR:** `qrSvg` (qrcode lib, server-side SVG) renders the ZATCA TLV on the tax invoice and the verify URL on the handover certificate, replacing the decorative placeholders. Verified live. **Still deferred:** the full server-side **PDF** (Playwright/Chromium) for invoices/certificates/statements — the HTML + QR are the print template.
 
 Acceptance after this work: API e2e **26/26**, domain 28/28, DB 43/43, lint + typecheck clean, no Drizzle drift, DB pristine.
+
+## Portal home dashboards (Dec 2026)
+Built the three missing landing screens the sidebars' «الرئيسية» pointed at:
+- **AppHome (`/home`):** wallet balance + live notification badge, service tiles (نقل/تخزين/مزادات), active orders, garage preview.
+- **ClientHome (`/c`):** KPIs (active orders, quarter spend, pending approvals, budget used) + recent orders.
+- **ProviderHome (`/p`):** KPIs (incoming, running, net pending settlement) + transport-orders list.
+Each aggregates already-verified endpoints; AppHome verified live. (AdminOverview `/admin` existed from Phase 0.)
+
+**Whole-project status re-verified:** DB 43/43, domain 28/28, API e2e **26/26**, typecheck green across all 9 packages/apps, lint green, no Drizzle drift, DB pristine.
