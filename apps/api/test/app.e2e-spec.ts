@@ -755,4 +755,39 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const closed = await house(request(server).post('/api/v1/provider/auctions/live/lots/AU26AB14/close'));
     expect(['sold', 'below_reserve', 'no_bids']).toContain(closed.body.outcome);
   });
+
+  it('wf-10: admin auction oversight — KPIs, events, suspend/reactivate (with reason), disputes', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const admin = (r: request.Test) => r.set('x-user-id', adminId);
+
+    // platform-guarded: a non-staff user is rejected
+    const houseUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA12') limit 1`);
+    const forbidden = await request(server).get('/api/v1/admin/auctions/kpis').set('x-user-id', houseUser);
+    expect(forbidden.status).toBe(403);
+
+    const kpis = await admin(request(server).get('/api/v1/admin/auctions/kpis'));
+    expect(kpis.status).toBe(200);
+    expect(kpis.body.providers).toBeGreaterThanOrEqual(1);
+    expect(typeof kpis.body.monthSold).toBe('number');
+
+    const events = await admin(request(server).get('/api/v1/admin/auctions/events'));
+    expect(events.status).toBe(200);
+    expect(Array.isArray(events.body)).toBe(true);
+
+    // suspend a suspendable event for PV26AA12 with a written reason
+    const eventId = await idOf(sql`select id from auction_events where tenant_id = (select id from tenants where code = 'PV26AA12') and status in ('scheduled','live','paused') order by status limit 1`);
+    const noReason = await admin(request(server).post(`/api/v1/admin/auctions/events/${eventId}/suspend`)).send({});
+    expect(noReason.status).toBe(400);
+    expect(noReason.body.error).toBe('reason_required');
+
+    const suspended = await admin(request(server).post(`/api/v1/admin/auctions/events/${eventId}/suspend`)).send({ reason: 'اشتباه تلاعب' });
+    expect(suspended.body.status).toBe('suspended');
+
+    const reactivated = await admin(request(server).post(`/api/v1/admin/auctions/events/${eventId}/reactivate`)).send({});
+    expect(['live', 'scheduled']).toContain(reactivated.body.status);
+
+    const disputes = await admin(request(server).get('/api/v1/admin/auctions/disputes'));
+    expect(disputes.status).toBe(200);
+    expect(Array.isArray(disputes.body)).toBe(true);
+  });
 });
