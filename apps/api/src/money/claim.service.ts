@@ -50,7 +50,7 @@ export class ClaimService {
       const claim = rows(
         await tx.execute(sql`
           insert into claims (order_id, claimant_user_id, claimant_tenant_id, provider_tenant_id, type, description, zones, requested_minor, hold_transaction_id, status, deadline_at)
-          values (${String(order.id)}, ${ctx.tenantId ? null : ctx.userId}, ${ctx.tenantId ?? null}, ${String(order.provider_tenant_id)}, ${input.type}, ${input.description}, ${sql.raw(`ARRAY[${(input.zones ?? []).map((z) => `'${z.replace(/'/g, "''")}'`).join(',')}]::text[]`)}, ${input.requestedMinor}, ${hold.transactionId}, 'awaiting_provider', now() + interval '3 days')
+          values (${String(order.id)}, ${ctx.tenantId ? null : ctx.userId}, ${ctx.tenantId ?? null}, ${String(order.provider_tenant_id)}, ${input.type}, ${input.description}, array(select jsonb_array_elements_text(${JSON.stringify(input.zones ?? [])}::jsonb)), ${input.requestedMinor}, ${hold.transactionId}, 'awaiting_provider', now() + interval '3 days')
           returning id, code`),
       )[0]!;
       return { code: String(claim.code), providerId: String(order.provider_tenant_id) };

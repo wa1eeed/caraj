@@ -84,7 +84,7 @@ export class IntakeService {
 
       await tx.execute(sql`
         insert into intake_inspections (order_id, vin_matched, plate_matched, odometer_km, fuel_level, checklist, bay_id, inspected_by)
-        values (${String(order.id)}, ${input.vinMatched}, ${input.plateMatched}, ${input.odometerKm ?? null}, ${input.fuelLevel ?? null}, ${sql.raw(`'${JSON.stringify(input.checklist ?? {}).replace(/'/g, "''")}'::jsonb`)}, ${input.bayId}, ${ctx.userId})`);
+        values (${String(order.id)}, ${input.vinMatched}, ${input.plateMatched}, ${input.odometerKm ?? null}, ${input.fuelLevel ?? null}, ${JSON.stringify(input.checklist ?? {})}::jsonb, ${input.bayId}, ${ctx.userId})`);
 
       for (const p of input.photos) {
         const file = rows(await tx.execute(sql`insert into files (tenant_id, bucket, object_key, kind, content_type, status, taken_at, owner_user_id) values (${ctx.tenantId}, 'caraj-private', ${`dev/${order.code}/intake/${p.angle}.jpg`}, 'vehicle_photo', 'image/jpeg', 'ready', now(), ${ctx.userId}) returning id`))[0]!;

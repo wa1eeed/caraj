@@ -113,7 +113,7 @@ export class CompanyService {
         if (!veh) errors.push('vehicle_not_in_fleet');
         if (!r.fromLocationId || !r.toLocationId) errors.push('route_incomplete');
         if (errors.length === 0) { valid++; estTotal += 17250; }
-        await tx.execute(sql`insert into bulk_rows (batch_id, row_no, data, errors) values (${String(batch.id)}, ${i + 1}, ${sql.raw(`'${JSON.stringify(r).replace(/'/g, "''")}'::jsonb`)}, ${sql.raw(`ARRAY[${errors.map((e) => `'${e}'`).join(',')}]::text[]`)})`);
+        await tx.execute(sql`insert into bulk_rows (batch_id, row_no, data, errors) values (${String(batch.id)}, ${i + 1}, ${JSON.stringify(r)}::jsonb, array(select jsonb_array_elements_text(${JSON.stringify(errors)}::jsonb)))`);
       }
       const needsApproval = estTotal > APPROVAL_THRESHOLD_MINOR;
       const status = valid === 0 ? 'partially_failed' : needsApproval ? 'awaiting_approval' : 'ready';
