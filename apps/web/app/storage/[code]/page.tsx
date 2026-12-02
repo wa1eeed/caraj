@@ -2,14 +2,19 @@ import { AppNav } from '@caraj/ui';
 import { apiGet } from '@/lib/api';
 import { hrefFor } from '@/lib/routes';
 import { AppStorageManage } from '@/components/storage/AppStorageManage';
+import { ArrearsBanner } from '@/components/storage/ArrearsBanner';
+
+interface Arrears { orderCode: string; inArrears: boolean; status: string | null; amountDueMinor: number; graceUntil?: string | null; dailyRateMinor: number }
 
 type Detail = Parameters<typeof AppStorageManage>[0]['d'];
 
 export default async function AppStorageOrderPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
   let d: Detail | null = null;
+  let arrears: Arrears | null = null;
   try {
     d = await apiGet<Detail>(`/storage/orders/${code}`);
+    arrears = await apiGet<Arrears>(`/storage/orders/${code}/arrears`);
   } catch {
     d = null;
   }
@@ -23,7 +28,10 @@ export default async function AppStorageOrderPage({ params }: { params: Promise<
         {!d ? (
           <div style={{ background: '#FFFFFF', borderRadius: 20, border: '1px solid #E6E4DE', padding: 28, textAlign: 'center', color: '#6A747C' }}>تعذّر العثور على طلب التخزين.</div>
         ) : (
-          <AppStorageManage d={d} />
+          <>
+            {arrears?.inArrears ? <ArrearsBanner initial={arrears} /> : null}
+            <AppStorageManage d={d} />
+          </>
         )}
       </div>
       <div style={{ position: 'fixed', bottom: 16, left: '50%', transform: 'translateX(-50%)' }}>

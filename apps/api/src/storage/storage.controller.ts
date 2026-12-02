@@ -1,8 +1,10 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { StorageService, FEATURE_LIBRARY, type StorageQuoteInput, type StorageBookInput } from './storage.service';
 import { IntakeService, CHECKLIST, INTAKE_ANGLES, type IntakeInput } from './intake.service';
 import { ExitService, type ExitRequestInput } from './exit.service';
+import { RenewalService } from './renewal.service';
+import { PlatformGuard } from '../tenancy/guards';
 
 /** Storage booking + intake + exits (wf-06/07). */
 @ApiTags('storage')
@@ -12,6 +14,7 @@ export class StorageController {
     private readonly storage: StorageService,
     private readonly intake: IntakeService,
     private readonly exit: ExitService,
+    private readonly renewals: RenewalService,
   ) {}
 
   @Get('exits')
@@ -97,5 +100,28 @@ export class StorageController {
   @Post('orders/:code/extend')
   extend(@Param('code') code: string, @Body() body: { addQty: number }) {
     return this.storage.extend(code, body.addQty);
+  }
+
+  @Get('orders/:code/arrears')
+  arrears(@Param('code') code: string) {
+    return this.renewals.outstanding(code);
+  }
+
+  @Post('orders/:code/settle')
+  settle(@Param('code') code: string) {
+    return this.renewals.settle(code);
+  }
+}
+
+/** Storage dunning sweep (wf-24) — BullMQ/cron job logic, platform-guarded. */
+@ApiTags('admin-storage')
+@UseGuards(PlatformGuard)
+@Controller('admin/storage')
+export class AdminStorageController {
+  constructor(private readonly renewals: RenewalService) {}
+
+  @Post('jobs/run-renewals')
+  runRenewals(@Body() body: { today?: string }) {
+    return this.renewals.runRenewals(body?.today);
   }
 }

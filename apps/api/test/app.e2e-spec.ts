@@ -583,4 +583,41 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     const listed = await house(request(server).get('/api/v1/provider/auctions/requests'));
     expect(listed.body.find((x: { code: string }) => x.code === code)?.status).toBe('listed');
   });
+
+  it('wf-24: failed auto-renew → grace → daily rate → exit blocked until settled', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const custId = await idOf(sql`select customer_user_id as id from orders where code = 'ST26AC31'`);
+
+    // day of renewal: the saved method can't cover it → grace
+    const run1 = await request(server).post('/api/v1/admin/storage/jobs/run-renewals').set('x-user-id', adminId).send({ today: '2026-12-02' });
+    expect(run1.body.grace).toBe(1);
+    const a1 = await request(server).get('/api/v1/storage/orders/ST26AC31/arrears').set('x-user-id', custId);
+    expect(a1.body.inArrears).toBe(true);
+    expect(a1.body.status).toBe('grace');
+
+    // permanent exit is blocked while in arrears
+    const blocked = await request(server).post('/api/v1/storage/orders/ST26AC31/exit').set('x-user-id', custId).send({ type: 'permanent', reason: 'owner_request' });
+    expect(blocked.body.error).toBe('arrears_block_exit');
+
+    // after the grace window → daily late rate accrues
+    const run2 = await request(server).post('/api/v1/admin/storage/jobs/run-renewals').set('x-user-id', adminId).send({ today: '2026-12-06' });
+    expect(run2.body.daily_rate).toBe(1);
+    const a2 = await request(server).get('/api/v1/storage/orders/ST26AC31/arrears').set('x-user-id', custId);
+    expect(a2.body.status).toBe('daily_rate');
+    expect(a2.body.dailyRateMinor).toBeGreaterThan(0);
+    expect(a2.body.amountDueMinor).toBeGreaterThan(97750);
+
+    // settle fails without funds, succeeds after top-up
+    const poor = await request(server).post('/api/v1/storage/orders/ST26AC31/settle').set('x-user-id', custId);
+    expect(poor.body.error).toBe('insufficient_funds');
+    await request(server).post('/api/v1/money/wallet/topup').set('x-user-id', custId).send({ amountMinor: 150000 });
+    const settled = await request(server).post('/api/v1/storage/orders/ST26AC31/settle').set('x-user-id', custId);
+    expect(settled.body.status).toBe('paid');
+
+    // arrears cleared → permanent exit now allowed
+    const a3 = await request(server).get('/api/v1/storage/orders/ST26AC31/arrears').set('x-user-id', custId);
+    expect(a3.body.inArrears).toBe(false);
+    const allowed = await request(server).post('/api/v1/storage/orders/ST26AC31/exit').set('x-user-id', custId).send({ type: 'permanent', reason: 'owner_request' });
+    expect(allowed.body.status).toBe('requested');
+  });
 });
