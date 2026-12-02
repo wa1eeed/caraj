@@ -4,6 +4,7 @@ import { DatabaseService } from '../database/database.service';
 import { currentCtx } from '../database/context';
 import { AuditService } from '../tenancy/audit.service';
 import { LedgerService } from './ledger.service';
+import { NotificationService } from '../notifications/notification.service';
 
 type Row = Record<string, unknown>;
 const rows = (r: unknown): Row[] => r as Row[];
@@ -16,6 +17,7 @@ export class SettlementService {
     private readonly db: DatabaseService,
     private readonly ledger: LedgerService,
     private readonly audit: AuditService,
+    private readonly notifications: NotificationService,
   ) {}
 
   /** Provider's own settlements (ProviderFinance) or all (admin via adminList). */
@@ -92,6 +94,8 @@ export class SettlementService {
         });
       }
       await tx.execute(sql`update settlements set status = 'paid', approved_by = ${currentCtx().userId ?? null}, approved_at = now(), iban_last4 = ${ibanLast4} where id = ${String(s.id)}`);
+      const member = rows(await tx.execute(sql`select user_id from memberships where tenant_id = ${String(s.provider_tenant_id)} order by created_at limit 1`))[0];
+      if (member?.user_id) await this.notifications.emit(tx, String(member.user_id), 'settlement.paid', 'تم تحويل تسويتك', `حُوّلت التسوية ${String(s.code)} بصافي ${(net / 100).toLocaleString('en-US')} ر.س إلى حسابك المنتهي بـ${ibanLast4}.`, `/p/finance`, String(s.code));
       return { code: String(s.code), net };
     });
     await this.audit.record({ category: 'finance', action: 'settlement.payout', objectType: 'settlement', objectRef: result.code, result: 'ok' });

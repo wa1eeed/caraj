@@ -3,6 +3,7 @@ import { sql } from '@caraj/db';
 import { vatMinor } from '@caraj/domain';
 import { DatabaseService } from '../database/database.service';
 import { AuditService } from '../tenancy/audit.service';
+import { NotificationService } from '../notifications/notification.service';
 
 type Row = Record<string, unknown>;
 const rows = (r: unknown): Row[] => r as Row[];
@@ -20,6 +21,7 @@ export class SaleService {
   constructor(
     private readonly db: DatabaseService,
     private readonly audit: AuditService,
+    private readonly notifications: NotificationService,
   ) {}
 
   /** Close a live lot and settle the outcome. */
@@ -52,6 +54,11 @@ export class SaleService {
           returning id`),
       )[0]!;
       await tx.execute(sql`update deposits set status = 'applied' where bidder_id = ${String(top.bidder_id)} and status = 'held'`);
+      const winner = rows(await tx.execute(sql`select user_id from bidder_profiles where id = ${String(top.bidder_id)} limit 1`))[0];
+      if (winner?.user_id) {
+        const buyerTotal = hammer + buyerComm + vatMinor(buyerComm);
+        await this.notifications.emit(tx, String(winner.user_id), 'auction.won', 'ربحت المزاد', `رسَت عليك ${String(lot.code)} بمطرقة ${(hammer / 100).toLocaleString('en-US')} ر.س. الإجمالي المستحق ${(buyerTotal / 100).toLocaleString('en-US')} ر.س خلال 48 ساعة.`, `/auctions/${String(lot.code)}`, String(lot.code));
+      }
       return { code: String(lot.code), outcome: 'sold', saleId: String(sale.id), hammerMinor: hammer, buyerComm, sellerComm, platformFee, buyerTotal: hammer + buyerComm + vatMinor(buyerComm) };
     });
     await this.audit.record({ category: 'orders', action: 'auction.close', objectType: 'listing', objectRef: lotCode, result: 'ok', details: result.outcome as string });

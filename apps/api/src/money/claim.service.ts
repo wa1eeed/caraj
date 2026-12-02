@@ -4,6 +4,7 @@ import { DatabaseService } from '../database/database.service';
 import { currentCtx } from '../database/context';
 import { AuditService } from '../tenancy/audit.service';
 import { LedgerService, type Posting } from './ledger.service';
+import { NotificationService } from '../notifications/notification.service';
 
 type Row = Record<string, unknown>;
 const rows = (r: unknown): Row[] => r as Row[];
@@ -24,6 +25,7 @@ export class ClaimService {
     private readonly db: DatabaseService,
     private readonly ledger: LedgerService,
     private readonly audit: AuditService,
+    private readonly notifications: NotificationService,
   ) {}
 
   /** Open a claim within 48h of delivery and hold the amount from provider payable. */
@@ -129,6 +131,10 @@ export class ClaimService {
         values (${String(c.id)}, ${level}, ${ctx.userId ?? null}, ${outcome}, ${compensate}, ${reasoning}, ${compensate > 0 ? 'wallet' : null}, ${level === 1 ? sql`now() + interval '7 days'` : sql`null`}, null)`);
       const status = level === 2 ? 'closed' : 'decided';
       await tx.execute(sql`update claims set status = ${status}::claim_status, closed_at = ${level === 2 ? sql`now()` : sql`null`} where id = ${String(c.id)}`);
+      if (c.claimant_user_id) {
+        const body = compensate > 0 ? `اعتُمد تعويض ${(compensate / 100).toLocaleString('en-US')} ر.س لمطالبتك ${String(c.code)}.` : `صدر قرار بشأن مطالبتك ${String(c.code)}.`;
+        await this.notifications.emit(tx, String(c.claimant_user_id), 'claim.update', 'تحديث على مطالبتك', body, `/c/claims/${String(c.code)}`, String(c.code));
+      }
       return { code: String(c.code), compensate };
     });
     await this.audit.record({ category: 'claims', action: `claim.decide.l${level}`, objectType: 'claim', objectRef: result.code, result: 'ok', reason: reasoning });

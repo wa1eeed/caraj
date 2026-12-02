@@ -5,6 +5,7 @@ import { currentCtx } from '../database/context';
 import { GatewayService } from '../gateway/gateway.service';
 import { GatewayRoute } from '../gateway/routes';
 import { AuditService } from '../tenancy/audit.service';
+import { NotificationService } from '../notifications/notification.service';
 import { createHash } from 'node:crypto';
 
 // CARAJ platform VAT registration (config variable — awaiting legal confirmation, see NOTES).
@@ -38,6 +39,7 @@ export class InvoiceService {
     private readonly db: DatabaseService,
     private readonly gateway: GatewayService,
     private readonly audit: AuditService,
+    private readonly notifications: NotificationService,
   ) {}
 
   /** Issue the customer tax invoice for a completed order (idempotent per order). */
@@ -82,6 +84,9 @@ export class InvoiceService {
       await tx.execute(sql`
         insert into invoice_lines (invoice_id, line_no, description, order_id, quantity, unit_price_minor, taxable_minor, vat_minor, total_minor)
         values (${String(inv.id)}, 1, ${`${o.service} · ${o.code}`}, ${String(o.id)}, 1, ${subtotal}, ${subtotal}, ${vat}, ${total})`);
+      if (o.customer_user_id) {
+        await this.notifications.emit(tx, String(o.customer_user_id), 'invoice.issued', 'صدرت فاتورتك', `الفاتورة ${String(inv.code)} لطلبك ${String(o.code)} بإجمالي ${(total / 100).toLocaleString('en-US')} ر.س.`, `/c/invoices/${String(inv.code)}`, String(inv.code));
+      }
       return { code: String(inv.code), id: String(inv.id), providerTenant: String(o.provider_tenant_id) };
     });
     if (!result.reused) {
