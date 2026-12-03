@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+.git
+**/*.log
+screens
+design-source
+reference
+docs
+*.md
+!README.md
+.env
+**/.env.local
+tmp

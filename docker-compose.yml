@@ -1,0 +1,74 @@
+# CARAJ full stack for local/staging. Brings up Postgres (schema + seed applied
+# on first boot), Redis, the API, and the web app. Gateway runs in mock mode;
+# swap GATEWAY_MODE and add vendor secrets for sandbox/production.
+#
+#   docker compose up --build
+#   web  → http://localhost:3100   api → http://localhost:4100/api/v1
+#
+# NOTE: the API connects as the postgres superuser here (it SET LOCAL ROLEs to
+# caraj_app/admin/worker per request). In production use a dedicated login role
+# that is a member of those three, not the superuser.
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: caraj
+    ports:
+      - "5433:5432"
+    volumes:
+      - caraj-pgdata:/var/lib/postgresql/data
+      - ./db/migrations:/caraj/migrations:ro
+      - ./db/seed.sql:/caraj/seed.sql:ro
+      - ./db/docker/10-caraj-init.sh:/docker-entrypoint-initdb.d/10-caraj-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d caraj"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      PORT: "4100"
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/caraj
+      REDIS_URL: redis://redis:6379
+      GATEWAY_MODE: mock
+    ports:
+      - "4100:4100"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    environment:
+      PORT: "3100"
+      # Server-side rewrite target and SSR fetch origin (service DNS on the compose network).
+      API_ORIGIN: http://api:4100
+      API_INTERNAL: http://api:4100
+    ports:
+      - "3100:3100"
+    depends_on:
+      - api
+
+volumes:
+  caraj-pgdata:

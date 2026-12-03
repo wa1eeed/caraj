@@ -1,0 +1,21 @@
+# CARAJ web (Next.js 15, App Router). Multi-stage: build the standalone server,
+# then run it on a slim image. Rewrites /api/* → $API_ORIGIN/api/v1/* at runtime.
+FROM node:20-slim AS build
+RUN corepack enable
+WORKDIR /app
+# The whole workspace is needed: the web app transpiles @caraj/ui, @caraj/domain,
+# @caraj/i18n from source, which in turn pull in the other packages.
+COPY . .
+RUN pnpm install --no-frozen-lockfile
+RUN pnpm --filter @caraj/web build
+
+FROM node:20-slim AS run
+WORKDIR /app
+ENV NODE_ENV=production PORT=3100
+# Next standalone output (outputFileTracingRoot = monorepo root): server.js under
+# apps/web/, plus traced node_modules. Static assets are copied in separately.
+COPY --from=build /app/apps/web/.next/standalone ./
+COPY --from=build /app/apps/web/.next/static ./apps/web/.next/static
+COPY --from=build /app/apps/web/public ./apps/web/public
+EXPOSE 3100
+CMD ["node", "apps/web/server.js"]
