@@ -123,6 +123,24 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(r.body.every((v: { code: string }) => v.code.startsWith('VH'))).toBe(true);
   });
 
+  it('wf-27: admin audit log — hash-chained rows, category filter (platform-guarded)', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
+    const admin = (r: request.Test) => r.set('x-user-id', adminId);
+
+    expect((await request(server).get('/api/v1/admin/audit').set('x-user-id', providerUser)).status).toBe(403);
+
+    const all = await admin(request(server).get('/api/v1/admin/audit?limit=60'));
+    expect(all.status).toBe(200);
+    expect(all.body.length).toBeGreaterThan(0);
+    expect(all.body[0].hash_tail).toBeTruthy(); // every row carries its chain hash
+
+    // the «المالية» tab groups finance + claims
+    const fin = await admin(request(server).get('/api/v1/admin/audit?category=finance&limit=60'));
+    expect((fin.body as { category: string }[]).every((r) => ['finance', 'claims'].includes(r.category))).toBe(true);
+    expect(fin.body.some((r: { action: string }) => r.action === 'settlement.approve')).toBe(true);
+  });
+
   it('wf-18: admin integrations console — connectors/policies/webhooks/summary (platform-guarded)', async () => {
     const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
     const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);

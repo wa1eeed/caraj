@@ -44,15 +44,24 @@ export class AdminTenantsController {
 export class AdminAuditController {
   constructor(private readonly db: DatabaseService) {}
 
-  /** AdminAuditLog — append-only, newest first (admin scope). */
+  /** AdminAuditLog — append-only, newest first (admin scope). Optional category filter. */
   @Get()
-  async list(@Query('limit') limit = '50'): Promise<Row[]> {
+  async list(@Query('limit') limit = '50', @Query('category') category?: string): Promise<Row[]> {
     const n = clampLimit(limit);
+    // design tabs → the audit categories they cover
+    const groups: Record<string, string[]> = { auth: ['auth'], finance: ['finance', 'claims'], config: ['config', 'entitlement', 'role', 'api', 'data_export', 'privacy'], impersonation: ['impersonation'] };
+    const cats = category && groups[category] ? groups[category] : null;
+    const filter = cats ? sql`where e.category in (${sql.join(cats.map((c) => sql`${c}`), sql`, `)})` : sql``;
     return this.db.admin(async (tx) =>
       rows(
         await tx.execute(sql`
-          select seq, ref, at, actor_type, actor_label, category, action, object_type, object_ref, result, reason
-          from audit_events order by seq desc limit ${n}`),
+          select e.seq, e.ref, e.at, e.actor_type, e.actor_label, e.category, e.action, e.object_type, e.object_ref,
+                 e.result, e.reason, e.details, e.diff, e.device,
+                 right(e.hash, 8) as hash_tail, right(e.prev_hash, 8) as prev_hash_tail,
+                 t.name as tenant_name, t.code as tenant_code
+          from audit_events e left join tenants t on t.id = e.tenant_id
+          ${filter}
+          order by e.seq desc limit ${n}`),
       ),
     );
   }
