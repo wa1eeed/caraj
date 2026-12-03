@@ -6,6 +6,8 @@ import { SettlementService } from './settlement.service';
 import { ClaimService, type OpenClaimInput } from './claim.service';
 import { StatementService } from './statement.service';
 import { PlatformGuard } from '../tenancy/guards';
+import { DatabaseService } from '../database/database.service';
+import { sql } from '@caraj/db';
 
 /** Checkout, wallet, payments, invoices, settlements and claims (wf-14/16/17/22/23/28). */
 @ApiTags('money')
@@ -93,11 +95,27 @@ export class AdminMoneyController {
   constructor(
     private readonly settlements: SettlementService,
     private readonly claims: ClaimService,
+    private readonly db: DatabaseService,
   ) {}
 
   @Get('claims')
   claimList() {
     return this.claims.adminClaims();
+  }
+
+  /** AdminBilling — ID-numbering state: per-prefix issued count, last issued code,
+   *  and the next code the atomic generator will produce (code_sequences.next_n,
+   *  falling back to the issued count for prefixes seeded without live generation). */
+  @Get('code-sequences')
+  codeSequences() {
+    return this.db.admin(async (tx) =>
+      (await tx.execute(sql`
+        select ic.prefix, ic.issued, ic.last_code,
+               app.format_code(ic.prefix, (extract(year from now() at time zone 'Asia/Riyadh')::int % 100), coalesce(cs.next_n, ic.issued)) as next_code
+        from (select prefix, count(*)::int as issued, max(code) as last_code from app.issued_codes group by prefix) ic
+        left join app.code_sequences cs on cs.prefix = ic.prefix and cs.yy = (extract(year from now() at time zone 'Asia/Riyadh')::int % 100)
+        order by ic.prefix`)) as Record<string, unknown>[],
+    );
   }
 
   @Post('settlements/build')

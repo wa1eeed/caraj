@@ -228,6 +228,26 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect((r.body.pending as { tenant_code: string }[]).some((p) => p.tenant_code === 'PV26AB09')).toBe(true);
   });
 
+  it('AdminBilling: code-sequences — per-prefix issued/last/next ID-numbering state (platform-guarded)', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
+
+    expect((await request(server).get('/api/v1/admin/money/code-sequences').set('x-user-id', providerUser)).status).toBe(403);
+
+    const r = await request(server).get('/api/v1/admin/money/code-sequences').set('x-user-id', adminId);
+    expect(r.status).toBe(200);
+    const rows = r.body as { prefix: string; issued: number; last_code: string; next_code: string }[];
+    // every prefix that has issued codes is reported, with a real last code and a generated next code
+    const tr = rows.find((s) => s.prefix === 'TR');
+    expect(tr).toBeDefined();
+    expect(tr!.issued).toBeGreaterThanOrEqual(9); // seeded transport orders
+    expect(tr!.last_code).toMatch(/^TR26/);
+    expect(tr!.next_code).toMatch(/^TR26[A-HJ-NP-Z]{2}\d{2}$/); // format_code, no I/O
+    // invoices and vehicles are present too
+    expect(rows.some((s) => s.prefix === 'IN')).toBe(true);
+    expect(rows.some((s) => s.prefix === 'VH')).toBe(true);
+  });
+
   it('wf-03: car file (AppCarFile) returns value, dates, and order step timelines', async () => {
     const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
     const f = await request(server).get('/api/v1/vehicles/VH26AB31').set('x-user-id', userId);

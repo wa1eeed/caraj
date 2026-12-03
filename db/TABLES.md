@@ -1708,3 +1708,5 @@ Tables: **115** in `public` (+ `app.code_sequences`, `app.issued_codes`). RLS co
 | `listing_id` | uuid |  | → `listings` |
 | `created_at` | timestamp with time zone |  | `now()` |
 
+## 0010_admin_code_sequences_read.sql
+
