@@ -123,6 +123,23 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(r.body.every((v: { code: string }) => v.code.startsWith('VH'))).toBe(true);
   });
 
+  it('wf-18: admin entitlements catalog — features/plans/addons with plan columns (platform-guarded)', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
+
+    expect((await request(server).get('/api/v1/admin/entitlements/catalog').set('x-user-id', providerUser)).status).toBe(403);
+
+    const r = await request(server).get('/api/v1/admin/entitlements/catalog').set('x-user-id', adminId);
+    expect(r.status).toBe(200);
+    expect(r.body.features.length).toBeGreaterThan(0);
+    expect(r.body.plans.length).toBe(3);
+    expect(r.body.addons.length).toBeGreaterThan(0);
+    // a limit feature exposes its per-plan limits (basic < professional)
+    const ev = (r.body.features as { key: string; plans: Record<string, { limit: number | null }> }[]).find((f) => f.key === 'auction.events');
+    expect(ev?.plans.basic?.limit).toBe(2);
+    expect(ev?.plans.professional?.limit).toBe(10);
+  });
+
   it('wf-18: admin overview — platform-guarded KPIs, providers table, pending registrations', async () => {
     const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
     const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);

@@ -22,6 +22,41 @@ export class AdminEntitlementsController {
     private readonly entitlements: EntitlementsService,
   ) {}
 
+  /** AdminEntitlements catalog — the feature registry, plans and paid add-ons. */
+  @Get('catalog')
+  async catalog(): Promise<Row> {
+    return this.db.admin(async (tx) => {
+      const features = rows(await tx.execute(sql`select key, name_ar as name, module::text as module, type::text as type from features order by module, key`));
+      const pf = rows(await tx.execute(sql`select p.key as plan, pf.feature_key, pf.enabled, pf.limit_value from plan_features pf join plans p on p.id = pf.plan_id`));
+      const plans = rows(await tx.execute(sql`
+        select p.key, p.name_ar as name, p.list_price_minor, p.per_order_fee_minor, p.billing_period::text as billing_period,
+               (select count(*)::int from tenants t where t.plan_id = p.id) as tenants
+        from plans p where p.active order by coalesce(p.list_price_minor, 1e15)`));
+      const addons = rows(await tx.execute(sql`
+        select a.key, a.name_ar as name, a.price_minor, a.period::text as period, a.plans, a.active,
+               (select count(*)::int from tenant_addons ta where ta.addon_id = a.id) as active_count
+        from addons a order by a.active desc, a.name_ar`));
+      // pivot plan_features onto each feature
+      const planKeys = ['basic', 'professional', 'enterprise'];
+      const withPlans = features.map((f) => {
+        const cols: Record<string, { enabled: boolean; limit: number | null } | null> = {};
+        for (const pk of planKeys) {
+          const row = pf.find((x) => x.feature_key === f.key && x.plan === pk);
+          cols[pk] = row ? { enabled: Boolean(row.enabled), limit: row.limit_value == null ? null : Number(row.limit_value) } : null;
+        }
+        return { ...f, plans: cols };
+      });
+      const kpis = {
+        features: features.length,
+        limits: features.filter((f) => ['limit', 'monthly_limit', 'metered'].includes(String(f.type))).length,
+        plans: plans.length,
+        tenantsOnPlans: plans.reduce((a, p) => a + Number(p.tenants ?? 0), 0),
+        activeAddons: addons.reduce((a, p) => a + Number(p.active_count ?? 0), 0),
+      };
+      return { features: withPlans, plans, addons, kpis };
+    });
+  }
+
   /** AdminEntitlements — effective entitlements for a tenant (resolution output). */
   @Get(':tenantCode')
   async forTenant(@Param('tenantCode') tenantCode: string): Promise<{ tenant: string; effective: Record<string, unknown> }> {
