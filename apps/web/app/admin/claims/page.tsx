@@ -2,7 +2,7 @@ import { Topbar } from '@caraj/ui';
 import { apiGet } from '@/lib/api';
 import { hrefFor } from '@/lib/routes';
 import { ErrorBox } from '@/components/admin/AdminShell';
-import { ClaimsTable, type Claim } from '@/components/money/ClaimsTable';
+import { AdminClaimsBoard, type Claim } from '@/components/admin/AdminClaimsBoard';
 
 export default async function AdminClaimsPage() {
   let rows: Claim[] = [];
@@ -10,11 +10,8 @@ export default async function AdminClaimsPage() {
   try { rows = await apiGet<Claim[]>('/admin/money/claims'); } catch (e) { error = (e as Error).message; }
   return (
     <>
-      <Topbar section="العمليات" page="المطالبات" resolveHref={hrefFor} />
-      <main style={{ padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 20 }}>
-        <h1 style={{ margin: 0, fontFamily: "'Readex Pro', sans-serif", fontSize: 28, fontWeight: 600 }}>المطالبات</h1>
-        {error ? <ErrorBox message={error} /> : <ClaimsTable rows={rows} hrefBase="/admin/claims" />}
-      </main>
+      <Topbar section="العمليات" page="المطالبات والنزاعات" resolveHref={hrefFor} />
+      {error ? <main style={{ padding: '28px 32px' }}><ErrorBox message={error} /></main> : <AdminClaimsBoard claims={rows} />}
     </>
   );
 }

@@ -84,11 +84,15 @@ export class ClaimService {
     return this.db.admin((tx) =>
       tx
         .execute(sql`
-          select c.code, c.type, c.description, c.requested_minor, c.status, c.provider_response, c.opened_at, c.deadline_at,
-                 o.code as order_code, coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year
+          select c.code, c.type, c.description, c.requested_minor, c.status, c.provider_response, c.opened_at, c.deadline_at, c.closed_at, c.zones,
+                 o.code as order_code, coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year,
+                 coalesce(ct.name, cu.name) as claimant_name, pt.name as provider_name
           from claims c join orders o on o.id = c.order_id join vehicles v on v.id = o.vehicle_id
           left join trims t on t.id = v.trim_id left join models m on m.id = t.model_id left join brands b on b.id = m.brand_id
-          order by c.opened_at desc`)
+          left join tenants ct on ct.id = c.claimant_tenant_id
+          left join users cu on cu.id = c.claimant_user_id
+          left join tenants pt on pt.id = c.provider_tenant_id
+          order by (c.closed_at is null) desc, c.opened_at desc`)
         .then(rows),
     );
   }

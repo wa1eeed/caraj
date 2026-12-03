@@ -123,6 +123,20 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(r.body.every((v: { code: string }) => v.code.startsWith('VH'))).toBe(true);
   });
 
+  it('wf-16: admin claims oversight — enriched list + platform decision (split)', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const admin = (r: request.Test) => r.set('x-user-id', adminId);
+
+    const list = await admin(request(server).get('/api/v1/admin/money/claims'));
+    expect(list.status).toBe(200);
+    const cl03 = (list.body as { code: string; claimant_name?: string; provider_name?: string; requested_minor: string }[]).find((c) => c.code === 'CL26AA03');
+    expect(cl03?.provider_name).toBeTruthy(); // enriched with party names
+
+    const decided = await admin(request(server).post('/api/v1/admin/money/claims/CL26AA03/decide'))
+      .send({ outcome: 'split', compensateMinor: Math.round(Number(cl03!.requested_minor) / 2), reasoning: 'تحمّل مشترك بعد مقارنة الصور' });
+    expect(decided.status).toBe(201);
+  });
+
   it('wf-26: admin tenants directory — enriched per-type columns (platform-guarded)', async () => {
     const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
     const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
