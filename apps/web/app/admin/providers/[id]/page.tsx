@@ -16,11 +16,8 @@ export default async function AdminApplicationDetailPage({ params }: { params: P
   return (
     <>
       <Topbar section="المزوّدون" page="مراجعة طلب التأهيل" resolveHref={hrefFor} />
-      <main style={{ padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 20 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <a href="/admin/providers" style={{ color: '#5A6670', textDecoration: 'none', fontSize: 14 }}>‹ طلبات التأهيل</a>
-          <h1 style={{ margin: 0, fontFamily: "'Readex Pro', sans-serif", fontSize: 26, fontWeight: 600 }}>مراجعة طلب التأهيل</h1>
-        </div>
+      <main style={{ padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <a href="/admin/providers" style={{ color: '#5A6670', textDecoration: 'none', fontSize: 14 }}>‹ طلبات التأهيل</a>
         {error || !app ? <ErrorBox message={error ?? 'تعذّر العثور على الطلب.'} /> : <ProviderReview app={app} />}
       </main>
     </>

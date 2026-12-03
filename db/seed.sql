@@ -536,6 +536,15 @@ insert into tenants (code, type, name, legal_name, status, fee_model) values
  ('PV26AB09','provider','مسار لنقل الملكيات','مؤسسة مسار لنقل الملكيات','pending','per_order');
 insert into provider_applications (tenant_id, modules, fee_model, status, submitted_at) values
  ((select id from tenants where code='PV26AB09'), array['ownership']::module_key[], 'per_order', 'submitted', now() - interval '2 days');
+-- its 7 uploaded documents awaiting review (AdminProviderReview, wf-01)
+insert into application_documents (application_id, type, auto_check, status, created_at) values
+ ((select id from provider_applications where tenant_id=(select id from tenants where code='PV26AB09')), 'cr', 'wathq', 'uploaded', now() - interval '2 days'),
+ ((select id from provider_applications where tenant_id=(select id from tenants where code='PV26AB09')), 'vat_cert', 'none', 'uploaded', now() - interval '2 days'),
+ ((select id from provider_applications where tenant_id=(select id from tenants where code='PV26AB09')), 'activity_licence', 'none', 'uploaded', now() - interval '2 days'),
+ ((select id from provider_applications where tenant_id=(select id from tenants where code='PV26AB09')), 'national_address', 'national_address', 'uploaded', now() - interval '2 days'),
+ ((select id from provider_applications where tenant_id=(select id from tenants where code='PV26AB09')), 'iban_letter', 'none', 'uploaded', now() - interval '2 days'),
+ ((select id from provider_applications where tenant_id=(select id from tenants where code='PV26AB09')), 'signatory_id', 'none', 'uploaded', now() - interval '2 days'),
+ ((select id from provider_applications where tenant_id=(select id from tenants where code='PV26AB09')), 'authorization_letter', 'none', 'uploaded', now() - interval '2 days');
 
 -- ---------------- Provider notifications (NotificationsCenter dashboard) ----------------
 insert into notifications (user_id, tenant_id, event, title, body, link, ref_code, read_at, created_at) values

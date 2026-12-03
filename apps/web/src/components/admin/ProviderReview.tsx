@@ -107,73 +107,82 @@ export function ProviderReview({ app }: { app: Application }) {
           ? { t: 'مرفوض', bg: '#FBE4E2', fg: '#912018' }
           : { t: 'قيد المراجعة', bg: '#FDF1D6', fg: '#6B4700' };
   const decided = status === 'approved' || status === 'rejected';
+  const okCount = docs.filter((d) => d.status === 'ok').length;
+  const FEE_AR: Record<string, string> = { per_order: 'لكل طلب', monthly: 'شهري', both: 'لكل طلب + شهري' };
+  const card: React.CSSProperties = { background: '#FFFFFF', border: '1px solid #E6E4DE', borderRadius: 16, boxShadow: '0 1px 2px rgba(14,27,36,0.04)' };
 
   return (
-    <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'flex-start' }}>
-      <section style={{ flex: '999 1 480px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-        {docs.map((d) => {
-          const b = DOC_BADGE[d.status] ?? DOC_BADGE.missing;
-          const hasAuto = ['cr', 'national_address', 'signatory_id'].includes(d.type);
-          return (
-            <div key={d.type} style={{ background: '#FFFFFF', border: '1px solid #E6E4DE', borderRadius: 14, padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-                <b style={{ fontSize: 14.5 }}>{d.label}</b>
-                <span style={{ fontSize: 12, fontWeight: 700, padding: '5px 10px', borderRadius: 999, background: b.bg, color: b.fg }}>{b.t}</span>
-              </div>
-              {d.reviewerNote ? (
-                <div style={{ fontSize: 12.5, color: '#0B4539', background: '#F1F7F4', borderRadius: 8, padding: '7px 10px', display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                  {d.reviewerNote}
-                </div>
-              ) : null}
-              {!decided ? (
-                <div style={{ display: 'flex', gap: 8 }}>
-                  <button onClick={() => reviewDoc(d.type, 'ok')} disabled={d.status === 'missing' || !!busy} style={{ height: 36, padding: '0 14px', borderRadius: 8, border: 0, background: d.status === 'ok' ? '#E3EFEA' : '#0F5C4D', color: d.status === 'ok' ? '#0B4539' : '#FFFFFF', fontFamily: 'inherit', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>
-                    اعتماد
-                  </button>
-                  <button onClick={() => reviewDoc(d.type, 'rejected')} disabled={d.status === 'missing' || !!busy} style={{ height: 36, padding: '0 14px', borderRadius: 8, border: '1px solid #E6CFC9', background: '#FFFFFF', color: '#912018', fontFamily: 'inherit', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>
-                    طلب بديل
-                  </button>
-                  {hasAuto ? (
-                    <button onClick={() => autoCheck(d.type)} disabled={!!busy} style={{ height: 36, padding: '0 14px', borderRadius: 8, border: '1px solid #CFCBC0', background: '#FFFFFF', color: '#1D4A8C', fontFamily: 'inherit', fontWeight: 600, fontSize: 13, cursor: 'pointer', marginInlineStart: 'auto' }}>
-                      تحقق آلي
-                    </button>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-          );
-        })}
-      </section>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
+        <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+          <span style={{ width: 56, height: 56, borderRadius: 14, background: '#0B1620', color: '#F2B33D', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Readex Pro', sans-serif", fontSize: 22, fontWeight: 700 }}>{app.org_name.trim()[0]}</span>
+          <div>
+            <h1 style={{ margin: 0, fontFamily: "'Readex Pro', sans-serif", fontSize: 26, fontWeight: 600 }}>{app.org_name}</h1>
+            <p style={{ margin: '4px 0 0', color: '#5A6670' }}>طلب تسجيل <span dir="ltr" style={{ fontFamily: "'Readex Pro', sans-serif" }}>{app.tenant_code}</span> · الوحدات: {app.modules.map((m) => MODULE_AR[m] ?? m).join(' · ')}</p>
+          </div>
+        </div>
+        <span style={{ fontSize: 13, fontWeight: 700, padding: '8px 14px', borderRadius: 999, background: statusPill.bg, color: statusPill.fg }}>{statusPill.t}</span>
+      </div>
+      {error ? <span style={{ color: '#912018', fontSize: 13 }}>{error}</span> : null}
 
-      <aside style={{ flex: '1 1 280px', background: '#FFFFFF', border: '1px solid #E6E4DE', borderRadius: 16, padding: 20, display: 'flex', flexDirection: 'column', gap: 14, position: 'sticky', top: 24 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <b style={{ fontSize: 15 }}>{app.org_name}</b>
-          <span style={{ fontSize: 13, fontWeight: 700, padding: '7px 12px', borderRadius: 999, background: statusPill.bg, color: statusPill.fg }}>{statusPill.t}</span>
-        </div>
-        <div style={{ fontSize: 13, color: '#5A6670', display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <span>المعرّف: <b dir="ltr" style={{ fontFamily: "'Readex Pro', sans-serif" }}>{app.tenant_code}</b></span>
-          {app.cr_number ? <span>السجل التجاري: <b dir="ltr">{app.cr_number}</b></span> : null}
-          <span>الوحدات: {app.modules.map((m) => MODULE_AR[m] ?? m).join(' · ')}</span>
-          <span>المستندات المعتمدة: {docs.filter((d) => d.status === 'ok').length} / {docs.length}</span>
-        </div>
-        {error ? <span style={{ color: '#912018', fontSize: 13 }}>{error}</span> : null}
-        {!decided ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, borderTop: '1px solid #F0EEE8', paddingTop: 14 }}>
-            <button onClick={() => decide('approved')} disabled={!allOk || !!busy} style={{ height: 48, borderRadius: 10, border: 0, fontFamily: 'inherit', fontWeight: 700, fontSize: 15, cursor: allOk ? 'pointer' : 'not-allowed', background: allOk ? '#0F5C4D' : '#E6E4DE', color: allOk ? '#FFFFFF' : '#5A6670' }}>
-              {allOk ? 'تفعيل الحساب' : `تفعيل الحساب (بانتظار ${pendingCount} مستندات)`}
-            </button>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button onClick={() => decide('changes_requested')} disabled={!!busy} style={{ flex: 1, height: 42, borderRadius: 10, border: '1px solid #CFCBC0', background: '#FFFFFF', color: '#6B4700', fontFamily: 'inherit', fontWeight: 600, fontSize: 13.5, cursor: 'pointer' }}>طلب استكمال</button>
-              <button onClick={() => decide('rejected')} disabled={!!busy} style={{ flex: 1, height: 42, borderRadius: 10, border: '1px solid #E6CFC9', background: '#FFFFFF', color: '#912018', fontFamily: 'inherit', fontWeight: 600, fontSize: 13.5, cursor: 'pointer' }}>رفض</button>
-            </div>
+      <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'flex-start' }}>
+        <section style={{ ...card, flex: '999 1 560px', minWidth: 0, overflow: 'hidden' }}>
+          <div style={{ padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #F0EEE8' }}>
+            <h2 style={{ margin: 0, fontSize: 17 }}>المستندات</h2>
+            <span style={{ fontSize: 13, color: '#5A6670' }}>{okCount} من {docs.length} معتمدة</span>
           </div>
-        ) : (
-          <div style={{ borderTop: '1px solid #F0EEE8', paddingTop: 14, fontSize: 13.5, color: '#5A6670' }}>
-            {status === 'approved' ? 'تم التفعيل · أُرسل للمزوّد' : 'تم رفض الطلب'}
-          </div>
-        )}
-      </aside>
+          {docs.map((d) => {
+            const b = DOC_BADGE[d.status] ?? DOC_BADGE.missing;
+            const hasAuto = ['cr', 'national_address', 'signatory_id'].includes(d.type);
+            return (
+              <div key={d.type} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 20px', borderBottom: '1px solid #F0EEE8', flexWrap: 'wrap' }}>
+                <span aria-hidden style={{ width: 44, height: 52, borderRadius: 8, background: '#F4F3EF', border: '1px solid #E6E4DE', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, fontWeight: 700, color: '#5A6670', flexShrink: 0 }}>PDF</span>
+                <div style={{ flex: '1 1 220px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
+                  <b style={{ fontSize: 14.5 }}>{d.label}</b>
+                  {d.reviewerNote ? <span style={{ fontSize: 12, color: '#0B6B4F', fontWeight: 600 }}>✓ {d.reviewerNote}</span> : <span style={{ fontSize: 12.5, color: '#5A6670' }}>رُفع</span>}
+                </div>
+                {decided ? (
+                  <span style={{ fontSize: 12, fontWeight: 700, padding: '5px 10px', borderRadius: 999, background: b.bg, color: b.fg }}>{b.t}</span>
+                ) : d.status === 'ok' || d.status === 'rejected' ? (
+                  <span style={{ fontSize: 12, fontWeight: 700, padding: '5px 10px', borderRadius: 999, background: b.bg, color: b.fg }}>{b.t}</span>
+                ) : (
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    {hasAuto ? <button onClick={() => autoCheck(d.type)} disabled={!!busy} style={{ height: 36, padding: '0 12px', borderRadius: 9, border: '1px solid #CFCBC0', background: '#FFFFFF', color: '#1D4A8C', fontFamily: 'inherit', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>تحقق آلي</button> : null}
+                    <button onClick={() => reviewDoc(d.type, 'rejected')} disabled={d.status === 'missing' || !!busy} style={{ height: 36, padding: '0 12px', borderRadius: 9, border: '1px solid #F0C9C3', background: '#FFFFFF', color: '#912018', fontFamily: 'inherit', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>طلب بديل</button>
+                    <button onClick={() => reviewDoc(d.type, 'ok')} disabled={d.status === 'missing' || !!busy} style={{ height: 36, padding: '0 14px', borderRadius: 9, border: 0, background: '#0F5C4D', color: '#FFFFFF', fontFamily: 'inherit', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>اعتماد</button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </section>
+
+        <div style={{ flex: '1 1 320px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <section style={{ ...card, padding: 18 }}>
+            <h2 style={{ margin: '0 0 6px', fontSize: 16 }}>بيانات المنشأة</h2>
+            {([['السجل التجاري', app.cr_number ?? '—'], ['الوحدات', app.modules.map((m) => MODULE_AR[m] ?? m).join(' · ')], ['نموذج الرسوم', FEE_AR[app.fee_model] ?? app.fee_model], ['المستندات المعتمدة', `${okCount} / ${docs.length}`]] as [string, string][]).map(([t, v], i, arr) => (
+              <div key={t} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, padding: '9px 0', borderBottom: i < arr.length - 1 ? '1px solid #F0EEE8' : 0, fontSize: 14 }}>
+                <span style={{ color: '#5A6670' }}>{t}</span><b dir={t === 'السجل التجاري' ? 'ltr' : undefined}>{v}</b>
+              </div>
+            ))}
+          </section>
+          <section style={{ ...card, padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <h2 style={{ margin: 0, fontSize: 16 }}>القرار</h2>
+            {!decided ? (
+              <>
+                <button onClick={() => decide('approved')} disabled={!allOk || !!busy} style={{ height: 48, borderRadius: 10, border: 0, fontFamily: 'inherit', fontWeight: 700, fontSize: 15, cursor: allOk ? 'pointer' : 'not-allowed', background: allOk ? '#0F5C4D' : '#E6E4DE', color: allOk ? '#FFFFFF' : '#5A6670' }}>
+                  {allOk ? 'تفعيل الحساب' : `تفعيل الحساب (بانتظار ${pendingCount} مستندات)`}
+                </button>
+                <button onClick={() => decide('changes_requested')} disabled={!!busy} style={{ height: 44, borderRadius: 10, border: '1px solid #DAD7CE', background: '#FFFFFF', fontFamily: 'inherit', fontWeight: 600, cursor: 'pointer' }}>طلب استكمال من المزوّد</button>
+                <button onClick={() => decide('rejected')} disabled={!!busy} style={{ height: 44, borderRadius: 10, border: '1px solid #F0C9C3', background: '#FFFFFF', color: '#912018', fontFamily: 'inherit', fontWeight: 600, cursor: 'pointer' }}>رفض مع ذكر السبب</button>
+                <span style={{ fontSize: 12.5, color: '#5A6670' }}>لا يُفعَّل الحساب قبل اعتماد كل المستندات. يُشعَر المزوّد بأي قرار بالبريد والرسائل.</span>
+              </>
+            ) : (
+              <div style={{ fontSize: 13.5, color: '#5A6670' }}>{status === 'approved' ? 'تم التفعيل · أُرسل للمزوّد' : 'تم رفض الطلب'}</div>
+            )}
+          </section>
+        </div>
+      </div>
     </div>
   );
 }

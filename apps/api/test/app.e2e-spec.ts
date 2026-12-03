@@ -254,6 +254,23 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(Array.isArray(ok.body)).toBe(true);
   });
 
+  it('wf-01: provider review — approve all 7 docs, then activate', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const admin = (r: request.Test) => r.set('x-user-id', adminId);
+    const appId = await idOf(sql`select a.id from provider_applications a join tenants t on t.id = a.tenant_id where t.code = 'PV26AB09'`);
+
+    const detail = await admin(request(server).get(`/api/v1/admin/providers/${appId}`));
+    expect(detail.body.documents.length).toBe(7);
+    expect(detail.body.documents.every((d: { status: string }) => d.status === 'uploaded')).toBe(true);
+
+    for (const d of detail.body.documents as { type: string }[]) {
+      const r = await admin(request(server).post(`/api/v1/admin/providers/${appId}/documents/${d.type}/review`)).send({ decision: 'ok' });
+      expect(r.status).toBe(201);
+    }
+    const decided = await admin(request(server).post(`/api/v1/admin/providers/${appId}/decision`)).send({ decision: 'approved' });
+    expect(decided.body.status).toBe('approved');
+  });
+
   // ---- Phase 2 (transport, wf-04/wf-20) ----
   const codeOf = (q: ReturnType<typeof sql>) =>
     app.get(DatabaseService).admin(async (tx) => String(((await tx.execute(q)) as Record<string, unknown>[])[0]!.code));
