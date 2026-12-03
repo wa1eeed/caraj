@@ -17,23 +17,39 @@ const clampLimit = (v: string) => Math.min(Math.max(Number(v) || 50, 1), 200);
 export class AdminTenantsController {
   constructor(private readonly db: DatabaseService) {}
 
-  /** AdminTenants — companies (co), providers (pv), or individuals (ind). */
+  /** AdminTenants — companies (co), providers (pv), or individuals (ind), each with its
+   *  directory columns (users/vehicles/spend/credit · modules/claims/fee · cars/orders/spend). */
   @Get()
   async list(@Query('type') type = 'co'): Promise<Row[]> {
     if (type === 'ind') {
       return this.db.admin(async (tx) =>
-        rows(
-          await tx.execute(sql`
-            select u.code, u.name, u.phone, u.status, u.created_at
-            from users u
-            where not u.is_platform_staff and not exists (select 1 from memberships m where m.user_id = u.id)
-            order by u.created_at desc limit 200`),
-        ),
+        rows(await tx.execute(sql`
+          select u.code, u.name, u.phone, u.status::text as status, u.created_at,
+                 (select count(*)::int from vehicles v where v.owner_user_id = u.id) as cars,
+                 (select count(*)::int from orders o where o.customer_user_id = u.id) as orders,
+                 (select coalesce(sum(o.total_minor),0)::bigint from orders o where o.customer_user_id = u.id) as spend_minor
+          from users u
+          where not u.is_platform_staff and not exists (select 1 from memberships m where m.user_id = u.id)
+          order by u.created_at desc limit 200`)),
       );
     }
-    const kind = type === 'pv' ? 'provider' : 'company';
+    if (type === 'pv') {
+      return this.db.admin(async (tx) =>
+        rows(await tx.execute(sql`
+          select t.code, t.name, t.status::text as status, t.fee_model::text as fee_model,
+                 coalesce((select array_agg(ma.module::text order by ma.module) from module_activations ma where ma.tenant_id = t.id and ma.state = 'on'), '{}') as modules,
+                 (select count(*)::int from claims c where c.provider_tenant_id = t.id and c.closed_at is null) as open_claims
+          from tenants t where t.type = 'provider' order by t.created_at desc limit 200`)),
+      );
+    }
     return this.db.admin(async (tx) =>
-      rows(await tx.execute(sql`select code, name, type, status, created_at from tenants where type = ${kind} order by created_at desc limit 200`)),
+      rows(await tx.execute(sql`
+        select t.code, t.name, t.status::text as status,
+               (select count(*)::int from memberships m where m.tenant_id = t.id) as users,
+               (select count(*)::int from vehicles v where v.owner_tenant_id = t.id) as vehicles,
+               (select coalesce(sum(o.total_minor),0)::bigint from orders o where o.client_tenant_id = t.id and o.created_at >= date_trunc('month', now())) as spend_minor,
+               (select limit_minor from credit_accounts ca where ca.tenant_id = t.id) as credit_limit_minor
+        from tenants t where t.type = 'company' order by t.created_at desc limit 200`)),
     );
   }
 }

@@ -123,6 +123,26 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(r.body.every((v: { code: string }) => v.code.startsWith('VH'))).toBe(true);
   });
 
+  it('wf-26: admin tenants directory — enriched per-type columns (platform-guarded)', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
+    const admin = (r: request.Test) => r.set('x-user-id', adminId);
+
+    expect((await request(server).get('/api/v1/admin/tenants?type=co').set('x-user-id', providerUser)).status).toBe(403);
+
+    const co = await admin(request(server).get('/api/v1/admin/tenants?type=co'));
+    expect(co.status).toBe(200);
+    const alofok = (co.body as { code: string; users: number; vehicles: number }[]).find((c) => c.code === 'CO26AB02');
+    expect(alofok?.users).toBeGreaterThanOrEqual(1);
+    expect(alofok?.vehicles).toBeGreaterThanOrEqual(1);
+
+    const pv = await admin(request(server).get('/api/v1/admin/tenants?type=pv'));
+    expect((pv.body as { code: string; modules: string[] }[]).find((p) => p.code === 'PV26AA03')?.modules).toContain('transport');
+
+    const ind = await admin(request(server).get('/api/v1/admin/tenants?type=ind'));
+    expect((ind.body as { code: string; cars: number }[]).find((u) => u.code === 'US26AB12')?.cars).toBeGreaterThanOrEqual(1);
+  });
+
   it('wf-27: admin audit log — hash-chained rows, category filter (platform-guarded)', async () => {
     const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
     const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
