@@ -54,6 +54,7 @@ export const ROUTES: Record<string, string> = {
   // client company
   ClientHome: '/c',
   AppHome: '/home',
+  AppProfile: '/account',
   AppAuctions: '/auctions',
   AppMyAuctions: '/my-auctions',
   AppOrders: '/orders',

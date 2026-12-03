@@ -118,6 +118,35 @@ export class PaymentService {
     return { balanceMinor: balance };
   }
 
+  /** Request that the stored balance be returned to the original card (wf-22, AppWallet).
+   *  The balance is NOT a prepaid wallet: it holds the current balance out of the
+   *  spendable wallet into refunds_payable and records a `requested` refund (processed
+   *  by the payment adapter in 3–5 days). Returns the new balance (0) + the request. */
+  async requestCardRefund(): Promise<Row> {
+    const ctx = currentCtx();
+    if (!ctx.userId) throw new ForbiddenException({ error: 'no_session' });
+    const userId = ctx.userId;
+    const result = await this.db.worker(async (tx) => {
+      const avail = await this.ledger.balanceInTx(tx, { ownerType: 'user', ownerId: userId, kind: 'wallet' });
+      if (avail <= 0) throw new BadRequestException({ error: 'no_balance' });
+      // hold the balance out of the spendable wallet until the adapter pays it out
+      await this.ledger.post(tx, {
+        kind: 'wallet.refund_request',
+        postings: [
+          { account: { ownerType: 'user', ownerId: userId, kind: 'wallet' }, debitMinor: avail },
+          { account: { ownerType: 'platform', kind: 'refunds_payable' }, creditMinor: avail },
+        ],
+        memo: 'wallet_to_card',
+      });
+      await tx.execute(sql`
+        insert into refunds (user_id, amount_minor, destination, reason, status, requested_by)
+        values (${userId}, ${avail}, 'original_method', 'wallet_to_card', 'requested', ${userId})`);
+      return { amountMinor: avail };
+    });
+    await this.audit.record({ category: 'finance', action: 'wallet.refund_request', objectType: 'user', objectRef: userId, result: 'ok' });
+    return { balanceMinor: 0, requestedMinor: result.amountMinor, status: 'requested' };
+  }
+
   /** The signed-in user's wallet balance + recent movements. */
   async wallet(): Promise<Row> {
     const ctx = currentCtx();

@@ -85,6 +85,11 @@ export class MoneyController {
   topUp(@Body() body: { amountMinor: number; method?: 'card' | 'applepay' }) {
     return this.payments.topUp(body.amountMinor, body.method);
   }
+
+  @Post('wallet/refund')
+  refundToCard() {
+    return this.payments.requestCardRefund();
+  }
 }
 
 /** Platform-staff money operations: build/pay settlements, decide claims. */

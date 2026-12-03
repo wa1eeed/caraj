@@ -369,8 +369,8 @@ begin
 end $$;
 
 -- Wallet history (wf-22): +350 (CL26AA02) +143.75 (TR26AK12 refund) −143.75 (ST26AB40) = 350.00
-select pg_temp.post('claim.compensate','CL26AA02','تعويض مطالبة', pg_temp.acct('platform',null,'claims_hold'), pg_temp.acct('user','US26AB12','wallet'), 35000, '2026-11-14 10:00');
-select pg_temp.post('refund.to_wallet','TR26AK12','استرداد إلغاء بعد رسوم 25', pg_temp.acct('platform',null,'escrow'), pg_temp.acct('user','US26AB12','wallet'), 14375, '2026-11-02 12:00');
+select pg_temp.post('claim.compensate','CL26AA02','قرار المنصة', pg_temp.acct('platform',null,'claims_hold'), pg_temp.acct('user','US26AB12','wallet'), 35000, '2026-11-14 10:00');
+select pg_temp.post('refund.to_wallet','TR26AK12','بعد رسوم 25 ر.س', pg_temp.acct('platform',null,'escrow'), pg_temp.acct('user','US26AB12','wallet'), 14375, '2026-11-02 12:00');
 select pg_temp.post('wallet.spend','ST26AB40','تمديد تخزين', pg_temp.acct('user','US26AB12','wallet'), pg_temp.acct('platform',null,'escrow'), 14375, '2026-10-28 12:00');
 
 -- Company credit: closing balance of the November statement = 38,420

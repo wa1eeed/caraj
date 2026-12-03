@@ -384,12 +384,29 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
   });
 
   // ---- Phase 4 (money, wf-14/17/22/28) ----
-  it('wf-22: wallet top-up increases the balance', async () => {
+  it('wf-22: wallet (AppWallet) — stored refund/compensation balance with movements', async () => {
     const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
-    const before = (await request(server).get('/api/v1/money/wallet').set('x-user-id', userId)).body.balanceMinor;
-    const r = await request(server).post('/api/v1/money/wallet/topup').set('x-user-id', userId).send({ amountMinor: 10000 });
+    const w = await request(server).get('/api/v1/money/wallet').set('x-user-id', userId);
+    expect(w.status).toBe(200);
+    expect(w.body.balanceMinor).toBe(35000); // 350.00 ر.س (matches the design)
+    const kinds = (w.body.movements as { kind: string; ref_code: string; memo: string; delta_minor: string }[]);
+    // the three seeded movements: compensation (+350), cancel refund (+143.75), storage-extension spend (−143.75)
+    expect(kinds.find((m) => m.ref_code === 'CL26AA02')?.memo).toBe('قرار المنصة');
+    expect(kinds.find((m) => m.ref_code === 'TR26AK12')?.memo).toBe('بعد رسوم 25 ر.س');
+    expect(Number(kinds.find((m) => m.ref_code === 'ST26AB40')?.delta_minor)).toBeLessThan(0);
+  });
+
+  it('wf-22: wallet refund-to-card holds the balance out and records a requested refund', async () => {
+    const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const r = await request(server).post('/api/v1/money/wallet/refund').set('x-user-id', userId).send({});
     expect(r.status).toBe(201);
-    expect(r.body.balanceMinor).toBe(before + 10000);
+    expect(r.body).toMatchObject({ balanceMinor: 0, requestedMinor: 35000, status: 'requested' });
+    // the balance is now held out of the spendable wallet, and a requested card-refund exists
+    expect((await request(server).get('/api/v1/money/wallet').set('x-user-id', userId)).body.balanceMinor).toBe(0);
+    const refund = await idOf(sql`select id from refunds where user_id = ${userId} and reason = 'wallet_to_card' and destination = 'original_method' and status = 'requested'`).catch(() => null);
+    expect(refund).not.toBeNull();
+    // a second request fails — nothing left to refund
+    expect((await request(server).post('/api/v1/money/wallet/refund').set('x-user-id', userId).send({})).status).toBe(400);
   });
 
   it('wf-14: checkout captures payment into escrow', async () => {
