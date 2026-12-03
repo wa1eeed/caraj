@@ -123,6 +123,28 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect(r.body.every((v: { code: string }) => v.code.startsWith('VH'))).toBe(true);
   });
 
+  it('wf-18: admin integrations console — connectors/policies/webhooks/summary (platform-guarded)', async () => {
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
+    const admin = (r: request.Test) => r.set('x-user-id', adminId);
+
+    expect((await request(server).get('/api/v1/admin/integrations/summary').set('x-user-id', providerUser)).status).toBe(403);
+
+    const connectors = await admin(request(server).get('/api/v1/admin/integrations/connectors'));
+    expect(connectors.status).toBe(200);
+    expect(connectors.body.find((c: { key: string }) => c.key === 'authentica')).toBeTruthy();
+
+    const policies = await admin(request(server).get('/api/v1/admin/integrations/route-policies'));
+    expect(policies.body.length).toBeGreaterThan(0);
+
+    const hooks = await admin(request(server).get('/api/v1/admin/integrations/webhooks'));
+    expect(hooks.body.length).toBeGreaterThan(0);
+
+    const summary = await admin(request(server).get('/api/v1/admin/integrations/summary'));
+    expect(summary.body.callsToday).toBeGreaterThanOrEqual(8); // seeded call log
+    expect(summary.body.awaitingSetup).toBeGreaterThanOrEqual(1); // payment is disconnected
+  });
+
   it('wf-18: admin entitlements catalog — features/plans/addons with plan columns (platform-guarded)', async () => {
     const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
     const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);

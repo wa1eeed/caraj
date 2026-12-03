@@ -512,6 +512,25 @@ insert into legal_documents (kind, version, effective_from, body_md, published_a
  ('refunds','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01'),
  ('auction_terms','1.0','2027-01-01','(see LegalPages.dc.html)','2026-12-01');
 
+-- ---------------- Gateway call log (AdminIntegrations → سجل الاستدعاءات) ----------------
+insert into gateway_call_logs (id, route, connector_key, tenant_id, status_code, ok, duration_ms, attempt, created_at) values
+ ('gw_7Hq2','/v1/otp/send','authentica', null, 202, true, 780, 1, now() - interval '1 minute'),
+ ('gw_7Hq1','/v1/email/send','resend', pg_temp.t('CO26AB02'), 202, true, 290, 1, now() - interval '2 minutes'),
+ ('gw_7Hp9','/v1/geo/route','osrm', pg_temp.t('PV26AA03'), 200, true, 120, 1, now() - interval '3 minutes'),
+ ('gw_7Hp4','/v1/sms','authentica', pg_temp.t('PV26AA03'), 429, false, null, 1, now() - interval '5 minutes'),
+ ('gw_7Hp5','/v1/sms','authentica', pg_temp.t('PV26AA03'), 202, true, 910, 2, now() - interval '5 minutes'),
+ ('gw_7Hn8','/v1/einvoice/report','zatca', pg_temp.t('PV26AA07'), 200, true, 1300, 1, now() - interval '12 minutes'),
+ ('gw_7Hm1','/v1/kyb/cr/1010','wathq', null, 504, false, 15000, 2, now() - interval '20 minutes'),
+ ('gw_7Hk6','/v1/otp/verify','authentica', null, 200, true, 420, 1, now() - interval '30 minutes');
+
+-- ---------------- Incoming webhooks (AdminIntegrations → الويب هوك) ---------------------
+insert into gateway_webhooks (vendor, vendor_event_id, type, signature_ok, payload, received_at, processed_at) values
+ ('authentica','evt_sms_9a1','sms.delivered', true, '{}'::jsonb, now() - interval '12 seconds', now() - interval '11 seconds'),
+ ('resend','evt_eml_7b2','email.delivered', true, '{}'::jsonb, now() - interval '30 seconds', now() - interval '29 seconds'),
+ ('resend','evt_eml_7b3','email.bounced', true, '{}'::jsonb, now() - interval '3 hours', now() - interval '3 hours'),
+ ('zatca','evt_inv_4c8','einvoice.cleared', true, '{}'::jsonb, now() - interval '40 minutes', now() - interval '39 minutes'),
+ ('authentica','evt_sms_9a4','sms.delivered', false, '{}'::jsonb, now() - interval '2 minutes', null);
+
 -- ---------------- Pending provider registration (AdminOverview → طلبات تسجيل بانتظارك) --
 insert into tenants (code, type, name, legal_name, status, fee_model) values
  ('PV26AB09','provider','مسار لنقل الملكيات','مؤسسة مسار لنقل الملكيات','pending','per_order');
