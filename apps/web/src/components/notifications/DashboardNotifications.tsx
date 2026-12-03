@@ -36,12 +36,12 @@ export function DashboardNotifications({ items: initial }: { items: NItem[] }) {
   const [f, setF] = useState<'all' | 'unread' | Cat>('all');
 
   const readAll = async () => {
-    await fetch('/api/v1/notifications/read-all', { method: 'POST', credentials: 'include' }).catch(() => undefined);
+    await fetch('/api/notifications/read-all', { method: 'POST', credentials: 'include' }).catch(() => undefined);
     setItems((xs) => xs.map((x) => ({ ...x, read_at: x.read_at ?? new Date().toISOString() })));
   };
   const open = (it: NItem) => {
     if (!it.read_at) {
-      fetch(`/api/v1/notifications/read/${it.id}`, { method: 'POST', credentials: 'include' }).catch(() => undefined);
+      fetch(`/api/notifications/read/${it.id}`, { method: 'POST', credentials: 'include' }).catch(() => undefined);
       setItems((xs) => xs.map((x) => (x.id === it.id ? { ...x, read_at: new Date().toISOString() } : x)));
     }
     if (it.link) window.location.href = it.link;

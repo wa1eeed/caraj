@@ -36,13 +36,13 @@ export function NotificationsInbox({ items: initial, unread: initialUnread }: { 
   const [f, setF] = useState<'all' | 'order' | 'auction'>('all');
 
   async function readAll() {
-    await fetch('/api/v1/notifications/read-all', { method: 'POST', credentials: 'include' }).catch(() => undefined);
+    await fetch('/api/notifications/read-all', { method: 'POST', credentials: 'include' }).catch(() => undefined);
     setItems((xs) => xs.map((x) => ({ ...x, read_at: x.read_at ?? new Date().toISOString() })));
     setUnread(0);
   }
   async function open(it: Item) {
     if (!it.read_at) {
-      fetch(`/api/v1/notifications/read/${it.id}`, { method: 'POST', credentials: 'include' }).catch(() => undefined);
+      fetch(`/api/notifications/read/${it.id}`, { method: 'POST', credentials: 'include' }).catch(() => undefined);
       setItems((xs) => xs.map((x) => (x.id === it.id ? { ...x, read_at: new Date().toISOString() } : x)));
       setUnread((u) => Math.max(0, u - 1));
     }

@@ -26,7 +26,7 @@ export default function LoginPage() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch('/api/v1/auth/otp/request', {
+      const res = await fetch('/api/auth/otp/request', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ identifier }),
@@ -48,7 +48,7 @@ export default function LoginPage() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch('/api/v1/auth/otp/verify', {
+      const res = await fetch('/api/auth/otp/verify', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         credentials: 'include',

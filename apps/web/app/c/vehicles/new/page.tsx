@@ -49,7 +49,7 @@ export default function ClientVehicleNewPage() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch('/api/v1/vehicles', {
+      const res = await fetch('/api/vehicles', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         credentials: 'include',

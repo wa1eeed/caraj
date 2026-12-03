@@ -25,7 +25,7 @@ export function AppStorageManage({ d }: { d: Detail }) {
   async function post(path: string, body: unknown) {
     setBusy(true); setError(null);
     try {
-      const res = await fetch(`/api/v1/storage/orders/${d.code}/${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify(body) });
+      const res = await fetch(`/api/storage/orders/${d.code}/${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify(body) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `HTTP ${res.status}`);
       window.location.reload();
     } catch (e) { setError((e as Error).message); setBusy(false); }

@@ -19,10 +19,23 @@ export class PaymentService {
     private readonly audit: AuditService,
   ) {}
 
-  /** Pay for an order into escrow (AppCheckout). Optionally spend part from the wallet. */
-  async checkout(orderCode: string, method: 'card' | 'wallet' | 'applepay' = 'card', walletPartMinor = 0): Promise<Row> {
+  /** Public bank-transfer instructions (platform_settings). Shown at checkout so the
+   *  client can transfer the total, then staff confirm it manually from the dashboard. */
+  async bankDetails(): Promise<Row> {
+    const s = await this.db
+      .worker((tx) => tx.execute(sql`select key, value from platform_settings where key in ('bank_name','bank_account_name','bank_iban','bank_account_number')`))
+      .then(rows);
+    const get = (k: string) => String(s.find((r) => r.key === k)?.value ?? '');
+    return { bankName: get('bank_name'), accountName: get('bank_account_name'), iban: get('bank_iban'), accountNumber: get('bank_account_number') };
+  }
+
+  /** Pay for an order into escrow (AppCheckout). Optionally spend part from the wallet.
+   *  method 'bank_transfer' records a pending payment and returns the bank instructions;
+   *  the funds reach escrow only when staff confirm the transfer (confirmTransfer). */
+  async checkout(orderCode: string, method: 'card' | 'wallet' | 'applepay' | 'bank_transfer' = 'card', walletPartMinor = 0): Promise<Row> {
     const ctx = currentCtx();
     if (!ctx.userId) throw new ForbiddenException({ error: 'no_session' });
+    if (method === 'bank_transfer') return this.initBankTransfer(orderCode);
     const result = await this.db.worker(async (tx) => {
       const order = rows(await tx.execute(sql`select id, code, total_minor, customer_user_id, client_tenant_id, provider_tenant_id, status from orders where code = ${orderCode} limit 1`))[0];
       if (!order) throw new NotFoundException({ error: 'order_not_found' });
@@ -53,6 +66,79 @@ export class PaymentService {
     });
     await this.audit.record({ category: 'finance', action: 'payment.capture', objectType: 'order', objectRef: orderCode, result: 'ok', tenantId: ctx.tenantId ?? undefined });
     return { code: result.code, status: 'captured', ...(result.reused ? { reused: true } : {}) };
+  }
+
+  /** Record a pending bank-transfer payment for an order (interim, until the online
+   *  gateway). No ledger posting yet — the money is not in escrow until staff confirm. */
+  async initBankTransfer(orderCode: string): Promise<Row> {
+    const ctx = currentCtx();
+    if (!ctx.userId) throw new ForbiddenException({ error: 'no_session' });
+    const result = await this.db.worker(async (tx) => {
+      const order = rows(await tx.execute(sql`select id, code, total_minor, customer_user_id, client_tenant_id, status from orders where code = ${orderCode} limit 1`))[0];
+      if (!order) throw new NotFoundException({ error: 'order_not_found' });
+      const captured = rows(await tx.execute(sql`select 1 from payments where order_id = ${String(order.id)} and status = 'captured' limit 1`))[0];
+      if (captured) return { total: Number(order.total_minor), reused: true };
+      const pending = rows(await tx.execute(sql`select id from payments where order_id = ${String(order.id)} and method = 'bank_transfer' and status = 'initiated' limit 1`))[0];
+      if (!pending) {
+        await tx.execute(sql`
+          insert into payments (order_id, purpose, payer_user_id, payer_tenant_id, method, amount_minor, status, idempotency_key, gateway_ref)
+          values (${String(order.id)}, 'order', ${order.customer_user_id ?? null}, ${order.client_tenant_id ?? null}, 'bank_transfer', ${Number(order.total_minor)}, 'initiated', ${`chk_bt:${order.code}`}, ${`pay_bt_${order.code}`})`);
+        await tx.execute(sql`insert into order_status_history (order_id, from_status, to_status, actor_user_id, note) values (${String(order.id)}, ${order.status as string}::order_status, ${order.status as string}::order_status, ${ctx.userId}, 'bank transfer requested')`);
+      }
+      return { total: Number(order.total_minor) };
+    });
+    if (!result.reused) await this.audit.record({ category: 'finance', action: 'payment.bank_transfer.request', objectType: 'order', objectRef: orderCode, result: 'ok', tenantId: ctx.tenantId ?? undefined });
+    return { code: orderCode, status: result.reused ? 'captured' : 'awaiting_transfer', amountMinor: result.total, reference: orderCode, bank: await this.bankDetails() };
+  }
+
+  /** Platform staff confirm a received bank transfer → capture into escrow (like a card
+   *  payment) so the order proceeds. Idempotent per order. */
+  async confirmTransfer(orderCode: string): Promise<Row> {
+    const ctx = currentCtx();
+    const result = await this.db.worker(async (tx) => {
+      const order = rows(await tx.execute(sql`select id, code, total_minor, status from orders where code = ${orderCode} limit 1`))[0];
+      if (!order) throw new NotFoundException({ error: 'order_not_found' });
+      const already = rows(await tx.execute(sql`select 1 from payments where order_id = ${String(order.id)} and status = 'captured' limit 1`))[0];
+      if (already) return { total: Number(order.total_minor), reused: true };
+      const pay = rows(await tx.execute(sql`select id from payments where order_id = ${String(order.id)} and method = 'bank_transfer' and status = 'initiated' limit 1`))[0];
+      if (!pay) throw new BadRequestException({ error: 'no_pending_transfer' });
+      const total = Number(order.total_minor);
+      await tx.execute(sql`update payments set status = 'captured', captured_at = now() where id = ${String(pay.id)}`);
+      await this.ledger.post(tx, {
+        kind: 'payment.captured',
+        idempotencyKey: `payment.captured:${order.code}`,
+        refType: 'order',
+        refId: String(order.id),
+        refCode: String(order.code),
+        memo: 'bank transfer confirmed',
+        postings: [
+          { account: { ownerType: 'platform', kind: 'gateway_clearing' }, debitMinor: total },
+          { account: { ownerType: 'platform', kind: 'escrow' }, creditMinor: total },
+        ],
+      });
+      await tx.execute(sql`insert into order_status_history (order_id, from_status, to_status, actor_user_id, note) values (${String(order.id)}, ${order.status as string}::order_status, ${order.status as string}::order_status, ${ctx.userId ?? null}, 'bank transfer confirmed')`);
+      return { total, reused: false };
+    });
+    if (!result.reused) await this.audit.record({ category: 'finance', action: 'payment.bank_transfer.confirm', objectType: 'order', objectRef: orderCode, result: 'ok' });
+    return { code: orderCode, status: 'captured', ...(result.reused ? { reused: true } : {}) };
+  }
+
+  /** Bank transfers awaiting manual confirmation (AdminFinance). */
+  pendingTransfers(): Promise<Row[]> {
+    return this.db
+      .admin((tx) =>
+        tx.execute(sql`
+          select p.amount_minor, p.created_at, o.code as order_code, o.service,
+                 coalesce(ct.name, cu.name) as payer_name, pt.name as provider_name
+          from payments p
+          join orders o on o.id = p.order_id
+          left join tenants ct on ct.id = p.payer_tenant_id
+          left join users cu on cu.id = p.payer_user_id
+          left join tenants pt on pt.id = o.provider_tenant_id
+          where p.method = 'bank_transfer' and p.status = 'initiated'
+          order by p.created_at asc`),
+      )
+      .then(rows);
   }
 
   /** Release escrow at handover: provider payable (net of fee) + platform revenue + VAT output.

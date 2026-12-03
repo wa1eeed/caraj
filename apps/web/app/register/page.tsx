@@ -33,7 +33,7 @@ export default function RegisterPage() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch('/api/v1/onboarding/register', {
+      const res = await fetch('/api/onboarding/register', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ orgName, legalName: legalName || undefined, crNumber: crNumber || undefined, modules, feeModel }),

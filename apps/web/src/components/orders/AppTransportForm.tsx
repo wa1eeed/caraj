@@ -29,7 +29,7 @@ export function AppTransportForm({ vehicles, locs }: { vehicles: Vehicle[]; locs
     setBusy(true); setError(null); setChosen('');
     try {
       const stops = [{ kind: kindOf[fromId] ?? 'other', locationId: fromId }, { kind: kindOf[toId] ?? 'other', locationId: toId }];
-      const res = await fetch('/api/v1/orders/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vehicleCode: vehicle.code, stops }) });
+      const res = await fetch('/api/orders/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vehicleCode: vehicle.code, stops }) });
       const q = (await res.json()) as Quote[];
       setQuotes(q);
       if (q[0]) setChosen(q[0].providerTenantId);
@@ -40,7 +40,7 @@ export function AppTransportForm({ vehicles, locs }: { vehicles: Vehicle[]; locs
     setBusy(true); setError(null);
     try {
       const stops = [{ kind: kindOf[fromId] ?? 'other', locationId: fromId }, { kind: kindOf[toId] ?? 'other', locationId: toId }];
-      const res = await fetch('/api/v1/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ vehicleCode: vehicle.code, providerTenantId: chosen, vehicleCondition: 'runs', stops }) });
+      const res = await fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ vehicleCode: vehicle.code, providerTenantId: chosen, vehicleCondition: 'runs', stops }) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `HTTP ${res.status}`);
       const o = await res.json();
       window.location.href = `/orders/${o.code}`;

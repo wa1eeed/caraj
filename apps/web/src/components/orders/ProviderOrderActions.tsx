@@ -36,7 +36,7 @@ export function ProviderOrderActions({ code, status, offerExpiresAt, drivers }: 
   async function act(path: string, body: unknown = {}) {
     setBusy(true); setError(null);
     try {
-      const res = await fetch(`/api/v1/orders/${code}/${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify(body) });
+      const res = await fetch(`/api/orders/${code}/${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify(body) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `HTTP ${res.status}`);
       window.location.reload();
     } catch (e) { setError((e as Error).message); setBusy(false); }

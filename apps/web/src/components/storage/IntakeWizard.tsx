@@ -47,7 +47,7 @@ export function IntakeWizard({ order, bays }: { order: Order; bays: Bay[] }) {
   async function submit() {
     setBusy(true); setError(null);
     try {
-      const res = await fetch(`/api/v1/storage/intake/${order.code}`, {
+      const res = await fetch(`/api/storage/intake/${order.code}`, {
         method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include',
         body: JSON.stringify({
           vinMatched: vin, plateMatched: plate, checklist: checks,

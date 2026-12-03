@@ -25,7 +25,10 @@ create function pg_temp.role(tc text, k text) returns uuid language sql as $$
 insert into platform_settings (key, value) values
   ('legal_name', 'شركة كراج لتقنية المعلومات'), ('vat_number', '311234567800003'), ('cr_number', '1010998877'),
   ('address', 'الرياض، حي الملقا، طريق الملك فهد'), ('support_phone', '920000000'), ('support_email', 'help@caraj.sa'),
-  ('vat_rate_bp', '1500'), ('sla_first_response_min', '120'), ('support_hours', 'أحد–خميس 8 ص – 10 م');
+  ('vat_rate_bp', '1500'), ('sla_first_response_min', '120'), ('support_hours', 'أحد–خميس 8 ص – 10 م'),
+  -- Bank-transfer payment (interim, until the online gateway): clients pay into this account, staff confirm manually.
+  ('bank_name', 'مصرف الراجحي'), ('bank_account_name', 'شركة كراج لتقنية المعلومات'),
+  ('bank_iban', 'SA44 8000 0000 6080 1016 7519'), ('bank_account_number', '608010167519');
 
 insert into cities (name_ar, name_en, region_ar, lat, lng) values
   ('الرياض','Riyadh','منطقة الرياض',24.7136,46.6753), ('الدمام','Dammam','المنطقة الشرقية',26.4207,50.0888),

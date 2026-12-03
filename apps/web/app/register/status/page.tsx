@@ -57,7 +57,7 @@ function StatusView() {
 
   function load() {
     if (!id) return;
-    fetch(`/api/v1/onboarding/applications/${id}`)
+    fetch(`/api/onboarding/applications/${id}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('not_found'))))
       .then(setApp)
       .catch((e) => setError(e.message));
@@ -67,7 +67,7 @@ function StatusView() {
   async function upload(type: string) {
     setBusy(type);
     try {
-      await fetch(`/api/v1/onboarding/applications/${id}/documents/${type}/presign`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contentType: 'application/pdf' }) });
+      await fetch(`/api/onboarding/applications/${id}/documents/${type}/presign`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contentType: 'application/pdf' }) });
       load();
     } finally {
       setBusy(null);

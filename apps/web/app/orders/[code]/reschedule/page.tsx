@@ -14,7 +14,7 @@ export default function RescheduleOrderPage() {
   async function save() {
     setBusy(true); setError(null);
     try {
-      const res = await fetch(`/api/v1/orders/${code}/reschedule`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ windowStart: start || undefined, windowEnd: end || undefined }) });
+      const res = await fetch(`/api/orders/${code}/reschedule`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ windowStart: start || undefined, windowEnd: end || undefined }) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `HTTP ${res.status}`);
       window.location.href = `/orders/${code}`;
     } catch (e) { setError((e as Error).message); setBusy(false); }

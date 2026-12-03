@@ -19,7 +19,7 @@ export default function AppSignupPage() {
   const [busy, setBusy] = useState(false);
 
   async function post(path: string, body: unknown) {
-    const res = await fetch(`/api/v1/auth/${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify(body) });
+    const res = await fetch(`/api/auth/${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify(body) });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error ?? 'خطأ');
     return data;

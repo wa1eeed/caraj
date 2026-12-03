@@ -13,7 +13,7 @@ export function BidPanel({ code, currentMinor, startMinor, incrementMinor, live 
   async function bid() {
     setBusy(true); setError(null); setMsg(null);
     try {
-      const res = await fetch(`/api/v1/auctions/lots/${code}/bid`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ amountMinor: Math.round(amount * 100) }) });
+      const res = await fetch(`/api/auctions/lots/${code}/bid`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ amountMinor: Math.round(amount * 100) }) });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body?.error === 'exceeds_cap' ? `يتجاوز حدّك (${sar(body.capMinor)} ر.س)` : body?.error === 'bid_too_low' ? `أقل مزايدة ${sar(body.minNextMinor)} ر.س` : body?.error ?? `HTTP ${res.status}`);
       setMsg(body.needsApproval ? 'مزايدتك بانتظار اعتماد المدير المالي' : 'أنت الأعلى الآن');

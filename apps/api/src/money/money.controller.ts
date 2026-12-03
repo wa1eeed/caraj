@@ -72,8 +72,13 @@ export class MoneyController {
   }
 
   @Post('checkout/:code')
-  checkout(@Param('code') code: string, @Body() body: { method?: 'card' | 'wallet' | 'applepay'; walletPartMinor?: number }) {
+  checkout(@Param('code') code: string, @Body() body: { method?: 'card' | 'wallet' | 'applepay' | 'bank_transfer'; walletPartMinor?: number }) {
     return this.payments.checkout(code, body?.method, body?.walletPartMinor ?? 0);
+  }
+
+  @Get('bank-details')
+  bankDetails() {
+    return this.payments.bankDetails();
   }
 
   @Get('wallet')
@@ -101,11 +106,24 @@ export class AdminMoneyController {
     private readonly settlements: SettlementService,
     private readonly claims: ClaimService,
     private readonly db: DatabaseService,
+    private readonly payments: PaymentService,
   ) {}
 
   @Get('claims')
   claimList() {
     return this.claims.adminClaims();
+  }
+
+  /** Bank transfers awaiting manual confirmation (AdminFinance). */
+  @Get('pending-transfers')
+  pendingTransfers() {
+    return this.payments.pendingTransfers();
+  }
+
+  /** Confirm a received bank transfer → capture into escrow so the order proceeds. */
+  @Post('payments/:orderCode/confirm-transfer')
+  confirmTransfer(@Param('orderCode') orderCode: string) {
+    return this.payments.confirmTransfer(orderCode);
   }
 
   /** AdminBilling — ID-numbering state: per-prefix issued count, last issued code,

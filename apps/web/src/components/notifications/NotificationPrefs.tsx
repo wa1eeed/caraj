@@ -10,7 +10,7 @@ export function NotificationPrefs({ prefs: initial }: { prefs: Pref[] }) {
   async function toggle(event: string, channel: string) {
     const next = !prefs.find((p) => p.event === event)!.channels[channel];
     setPrefs((ps) => ps.map((p) => (p.event === event ? { ...p, channels: { ...p.channels, [channel]: next } } : p)));
-    fetch('/api/v1/notifications/prefs', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ event, channel, enabled: next }) }).catch(() => undefined);
+    fetch('/api/notifications/prefs', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ event, channel, enabled: next }) }).catch(() => undefined);
   }
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

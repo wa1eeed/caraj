@@ -58,7 +58,7 @@ export function ClientRequestForm({ vehicles, locs }: { vehicles: Vehicle[]; loc
     if (!vehicle || !chosen) return;
     setBusy(true); setError(null);
     try {
-      const res = await fetch('/api/v1/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ vehicleCode: vehicle.code, providerTenantId: chosen, isAssessmentTrip: isAssessment, vehicleCondition: 'runs', stops: stops.map((s) => ({ kind: s.kind, locationId: s.locationId })) }) });
+      const res = await fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ vehicleCode: vehicle.code, providerTenantId: chosen, isAssessmentTrip: isAssessment, vehicleCondition: 'runs', stops: stops.map((s) => ({ kind: s.kind, locationId: s.locationId })) }) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `HTTP ${res.status}`);
       const o = await res.json();
       window.location.href = `/c/orders/${o.code}`;

@@ -409,6 +409,39 @@ describe('CARAJ API — Phase 0 acceptance (e2e)', () => {
     expect((await request(server).post('/api/v1/money/wallet/refund').set('x-user-id', userId).send({})).status).toBe(400);
   });
 
+  it('bank transfer — checkout records a pending payment; staff confirm captures into escrow', async () => {
+    const userId = await idOf(sql`select id from users where code = 'US26AB12'`);
+    const adminId = await idOf(sql`select id from users where code = 'US26AA01'`);
+    const providerUser = await idOf(sql`select u.id from users u join memberships m on m.user_id = u.id where m.tenant_id = (select id from tenants where code = 'PV26AA03') limit 1`);
+    const orderCode = await codeOf(sql`select o.code from orders o where o.customer_user_id = (select id from users where code = 'US26AB12') and not exists (select 1 from payments p where p.order_id = o.id and p.status in ('captured','initiated')) limit 1`);
+
+    // bank instructions come from platform_settings
+    const bank = await request(server).get('/api/v1/money/bank-details').set('x-user-id', userId);
+    expect(bank.body.iban).toContain('SA');
+
+    // checkout with bank_transfer → pending (not captured), returns the instructions + reference
+    const chk = await request(server).post(`/api/v1/money/checkout/${orderCode}`).set('x-user-id', userId).send({ method: 'bank_transfer' });
+    expect(chk.status).toBe(201);
+    expect(chk.body).toMatchObject({ status: 'awaiting_transfer', reference: orderCode });
+    expect(chk.body.bank.iban).toBeTruthy();
+    const pendingPay = await idOf(sql`select id from payments where order_id = (select id from orders where code = ${orderCode}) and method = 'bank_transfer' and status = 'initiated'`);
+    expect(pendingPay).toBeTruthy();
+
+    // it appears in admin pending-transfers (platform-guarded)
+    expect((await request(server).get('/api/v1/admin/money/pending-transfers').set('x-user-id', providerUser)).status).toBe(403);
+    const pend = await request(server).get('/api/v1/admin/money/pending-transfers').set('x-user-id', adminId);
+    expect((pend.body as { order_code: string }[]).some((t) => t.order_code === orderCode)).toBe(true);
+
+    // staff confirm → captured into escrow, and it leaves the pending list
+    const conf = await request(server).post(`/api/v1/admin/money/payments/${orderCode}/confirm-transfer`).set('x-user-id', adminId).send({});
+    expect(conf.status).toBe(201);
+    expect(conf.body).toMatchObject({ code: orderCode, status: 'captured' });
+    const captured = await idOf(sql`select id from payments where order_id = (select id from orders where code = ${orderCode}) and method = 'bank_transfer' and status = 'captured'`);
+    expect(captured).toBeTruthy();
+    const pend2 = await request(server).get('/api/v1/admin/money/pending-transfers').set('x-user-id', adminId);
+    expect((pend2.body as { order_code: string }[]).some((t) => t.order_code === orderCode)).toBe(false);
+  });
+
   it('wf-14: checkout captures payment into escrow', async () => {
     const c = await companyCtx();
     const created = await request(server)

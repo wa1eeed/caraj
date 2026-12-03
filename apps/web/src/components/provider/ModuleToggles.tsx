@@ -17,7 +17,7 @@ export function ModuleToggles({ modules }: { modules: ModuleRow[] }) {
   async function toggle(mod: string, activate: boolean) {
     setBusy(mod);
     try {
-      await fetch('/api/v1/provider/services/modules', {
+      await fetch('/api/provider/services/modules', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         credentials: 'include',

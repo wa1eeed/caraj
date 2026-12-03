@@ -43,7 +43,7 @@ export function AppStorageForm({ vehicles, packages }: { vehicles: Vehicle[]; pa
     if (!pkg || !vehicleCode) return;
     setBusy(true); setError(null);
     try {
-      const res = await fetch('/api/v1/storage/book', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ vehicleCode, packageId: pkg.id, unit: unit === 'm' ? 'month' : 'day', qty, startDate: start }) });
+      const res = await fetch('/api/storage/book', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ vehicleCode, packageId: pkg.id, unit: unit === 'm' ? 'month' : 'day', qty, startDate: start }) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `HTTP ${res.status}`);
       const o = await res.json();
       window.location.href = `/orders/${o.code}`;

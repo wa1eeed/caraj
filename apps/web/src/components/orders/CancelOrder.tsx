@@ -12,7 +12,7 @@ export function CancelOrder({ code, feeMinor, refundMinor, cancellable }: { code
   async function confirm() {
     setBusy(true); setError(null);
     try {
-      const res = await fetch(`/api/v1/orders/${code}/cancel`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ reason }) });
+      const res = await fetch(`/api/orders/${code}/cancel`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify({ reason }) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `HTTP ${res.status}`);
       window.location.href = '/orders';
     } catch (e) { setError((e as Error).message); setBusy(false); }

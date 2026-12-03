@@ -39,7 +39,7 @@ export function WalletView({ balanceMinor, movements }: { balanceMinor: number; 
     if (busy || balanceMinor <= 0) return;
     setBusy(true); setError(null);
     try {
-      const res = await fetch('/api/v1/money/wallet/refund', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: '{}' });
+      const res = await fetch('/api/money/wallet/refund', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: '{}' });
       if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `HTTP ${res.status}`);
       setRequested(true);
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }

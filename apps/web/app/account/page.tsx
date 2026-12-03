@@ -25,14 +25,14 @@ export default function AccountSettingsPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('/api/v1/auth/me', { credentials: 'include' })
+    fetch('/api/auth/me', { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('no_session'))))
       .then(setMe)
       .catch((e) => setError(e.message));
   }, []);
 
   async function logout() {
-    await fetch('/api/v1/auth/logout', { method: 'POST', credentials: 'include' });
+    await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
     window.location.href = '/login';
   }
 

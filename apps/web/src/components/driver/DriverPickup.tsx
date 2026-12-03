@@ -27,7 +27,7 @@ export function DriverPickup({ code, status: initial, stops, vehicle }: Props) {
   async function post(path: string, body: unknown = {}) {
     setBusy(true); setError(null);
     try {
-      const res = await fetch(`/api/v1/driver/orders/${code}/${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify(body) });
+      const res = await fetch(`/api/driver/orders/${code}/${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include', body: JSON.stringify(body) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `HTTP ${res.status}`);
       return res.json();
     } catch (e) { setError((e as Error).message); throw e; } finally { setBusy(false); }

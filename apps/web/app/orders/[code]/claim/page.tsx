@@ -19,7 +19,7 @@ export default function AppClaimPage() {
   async function submit() {
     setBusy(true); setError(null);
     try {
-      const res = await fetch(`/api/v1/money/claims/open/${code}`, {
+      const res = await fetch(`/api/money/claims/open/${code}`, {
         method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include',
         body: JSON.stringify({ type, description, zones: ZONES.filter((z) => zones[z.k]).map((z) => z.k), requestedMinor: Math.round(Number(amount || 0) * 100) }),
       });
