@@ -297,6 +297,11 @@ insert into assessment_jobs (trip_order_id, centre_tenant_id, centre_location_id
 values (pg_temp.o('TR26AK47'), pg_temp.t('PV26AA15'), pg_temp.loc('مركز تقدير معتمد · الملز'), pg_temp.v('VH26AC19'), pg_temp.t('CO26AB02'), 'expected', pg_temp.u('US26AC11'));
 insert into exit_requests (order_id, type, reason, linked_order_id, status, scheduled_at)
 values (pg_temp.o('ST26AC12'), 'temporary', 'assessment', pg_temp.o('TR26AK47'), 'prepared', '2026-11-29 10:00');
+-- two more assessment jobs at earlier stages so the portal queue + live estimate form are demoable
+-- (older created_at → they sort after the 'expected' TR26AK47 job, keeping it first).
+insert into assessment_jobs (trip_order_id, centre_tenant_id, centre_location_id, vehicle_id, requested_by_tenant_id, status, assessor_user_id, arrived_at, created_at) values
+ (pg_temp.o('TR26AM05'), pg_temp.t('PV26AA15'), pg_temp.loc('مركز تقدير معتمد · الملز'), pg_temp.v('VH26AC22'), pg_temp.t('CO26AB02'), 'estimating', pg_temp.u('US26AC11'), now() - interval '2 hours', now() - interval '2 hours'),
+ (pg_temp.o('TR26AM02'), pg_temp.t('PV26AA15'), pg_temp.loc('مركز تقدير معتمد · الملز'), pg_temp.v('VH26AC20'), pg_temp.t('CO26AB02'), 'arrived', pg_temp.u('US26AC11'), now() - interval '20 minutes', now() - interval '25 minutes');
 
 -- ---------------- Auctions --------------------------------------------------
 insert into auction_events (tenant_id, title, format, visibility, starts_at, ends_at, status) values

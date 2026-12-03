@@ -4,9 +4,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { Plate, type PlateType } from '@caraj/ui';
 
 interface Job {
-  id: string; status: string; total_minor: string | number; trip_code?: string;
-  vehicle_code?: string; make_text?: string; year?: number; plate_letters?: string; plate_digits?: string; plate_type?: string; requested_by?: string;
+  id: string; status: string; total_minor: string | number; trip_code?: string; arrived_at?: string | null;
+  vehicle_code?: string; make_text?: string; model?: string; year?: number; plate_letters?: string; plate_digits?: string; plate_type?: string; requested_by?: string;
 }
+const arrivedLabel = (iso?: string | null): string => (iso ? `وصلت ${new Date(iso).toLocaleTimeString('ar', { hour: 'numeric', minute: '2-digit' })}` : '');
 interface Line { zone?: string; part: string; action: 'repair' | 'replace' | 'paint' | 'inspect'; parts_minor: string | number; labour_minor: string | number }
 
 const ACTIONS: [Line['action'], string][] = [['repair', 'إصلاح'], ['replace', 'تبديل'], ['paint', 'دهان'], ['inspect', 'فحص']];
@@ -92,8 +93,8 @@ export function AssessmentBoard({ initialJobs = [], initialDetail }: { initialJo
           return (
             <button key={c.id} onClick={() => setSel(c.id)} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 12, borderRadius: 14, fontFamily: 'inherit', cursor: 'pointer', color: '#0E1B24', background: '#FFFFFF', border: c.id === sel ? '2px solid #0F5C4D' : '1px solid #E6E4DE', textAlign: 'right' }}>
               <span style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-                <b style={{ fontSize: 14 }}>{[c.make_text, c.year].filter(Boolean).join(' ') || c.vehicle_code}</b>
-                <span style={{ fontSize: 12, color: '#5A6670' }}>{c.requested_by ?? '—'}</span>
+                <b style={{ fontSize: 14 }}>{[c.make_text, c.model, c.year].filter(Boolean).join(' ') || c.vehicle_code}</b>
+                <span style={{ fontSize: 12, color: '#5A6670' }}>{[c.requested_by, arrivedLabel(c.arrived_at)].filter(Boolean).join(' · ') || '—'}</span>
                 <span style={{ alignSelf: 'flex-start', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '3px 9px', marginTop: 2, background: s[1], color: s[2] }}>{s[0]}</span>
               </span>
             </button>
@@ -108,7 +109,7 @@ export function AssessmentBoard({ initialJobs = [], initialDetail }: { initialJo
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <div>
                 <span dir="ltr" style={{ color: '#5A6670', fontFamily: "'Readex Pro', sans-serif", letterSpacing: 1 }}>{job.trip_code} · {job.vehicle_code}</span>
-                <h2 style={{ margin: '4px 0 0', fontSize: 20, fontFamily: "'Readex Pro', sans-serif", fontWeight: 600 }}>تقرير تقدير · {[job.make_text, job.year].filter(Boolean).join(' ')}</h2>
+                <h2 style={{ margin: '4px 0 0', fontSize: 20, fontFamily: "'Readex Pro', sans-serif", fontWeight: 600 }}>تقرير تقدير · {[job.make_text, job.model, job.year].filter(Boolean).join(' ')}</h2>
                 <span style={{ fontSize: 13.5, color: '#5A6670' }}>طلبته {job.requested_by ?? '—'}</span>
               </div>
               {job.plate_letters ? <Plate letters={job.plate_letters} digits={job.plate_digits ?? ''} type={plateType(job.plate_type)} width={110} /> : null}

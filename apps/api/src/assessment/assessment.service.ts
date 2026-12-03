@@ -41,9 +41,10 @@ export class AssessmentService {
       tx.execute(sql`
         select j.id, j.status, j.total_minor, j.arrived_at, j.submitted_at,
                (select code from orders o where o.id = j.trip_order_id) as trip_code,
-               v.code as vehicle_code, v.make_text, v.year, v.plate_letters, v.plate_digits, v.plate_type,
+               v.code as vehicle_code, coalesce(v.make_text, b.name_ar) as make_text, m.name_ar as model, v.year, v.plate_letters, v.plate_digits, v.plate_type,
                (select name from tenants rt where rt.id = j.requested_by_tenant_id) as requested_by
         from assessment_jobs j join vehicles v on v.id = j.vehicle_id
+        left join trims tr on tr.id = v.trim_id left join models m on m.id = tr.model_id left join brands b on b.id = m.brand_id
         where j.centre_tenant_id = ${t}
         order by j.created_at desc`).then(rows),
     );
@@ -62,8 +63,9 @@ export class AssessmentService {
       const j = rows(await tx.execute(sql`
         select j.id, j.status, j.total_minor, j.arrived_at, j.submitted_at,
                (select code from orders o where o.id = j.trip_order_id) as trip_code,
-               v.code as vehicle_code, v.make_text, v.year, v.plate_letters, v.plate_digits, v.plate_type
+               v.code as vehicle_code, coalesce(v.make_text, b.name_ar) as make_text, m.name_ar as model, v.year, v.plate_letters, v.plate_digits, v.plate_type
         from assessment_jobs j join vehicles v on v.id = j.vehicle_id
+        left join trims tr on tr.id = v.trim_id left join models m on m.id = tr.model_id left join brands b on b.id = m.brand_id
         where j.id = ${id} and j.centre_tenant_id = ${t} limit 1`))[0];
       if (!j) throw new NotFoundException({ error: 'job_not_found' });
       const lines = rows(await tx.execute(sql`select zone, part, action, parts_minor, labour_minor from assessment_lines where job_id = ${id} order by id`));
