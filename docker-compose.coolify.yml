@@ -7,10 +7,10 @@
 # the SERVICE_FQDN_WEB_3100 magic variable (needs a wildcard domain on the server),
 # or add it under Domains → Add domain → service web, internal port 3100.
 #
-# Secrets/values: GATEWAY_MODE stays `mock` until the sandbox adapters exist (so
-# OTP/email/etc. are simulated). The Postgres password is generated once by
-# Coolify (SERVICE_PASSWORD_POSTGRES) and reused by the API. No host ports are
-# published — Coolify's proxy handles routing.
+# DB init runs in a dedicated one-shot `migrate` service that bakes db/ into its
+# image (no bind mounts — robust on Coolify) and is idempotent across redeploys.
+# The Postgres password is generated once by Coolify (SERVICE_PASSWORD_POSTGRES)
+# and reused by api + migrate. No host ports are published — Coolify's proxy routes.
 
 services:
   postgres:
@@ -21,10 +21,6 @@ services:
       POSTGRES_DB: caraj
     volumes:
       - caraj-pgdata:/var/lib/postgresql/data
-      # First-boot schema + seed (mirrors db/tools/rebuild.sh order). Sources exist in the repo.
-      - ./db/migrations:/caraj/migrations:ro
-      - ./db/seed.sql:/caraj/seed.sql:ro
-      - ./db/docker/10-caraj-init.sh:/docker-entrypoint-initdb.d/10-caraj-init.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d caraj"]
       interval: 5s
@@ -41,6 +37,18 @@ services:
       timeout: 5s
       retries: 20
 
+  # One-shot: applies migrations + seed once, then exits. api waits for it.
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile.migrate
+    environment:
+      DATABASE_URL: postgres://postgres:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/caraj
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
   api:
     build:
       context: .
@@ -53,8 +61,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-      redis:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
   web:
     build:

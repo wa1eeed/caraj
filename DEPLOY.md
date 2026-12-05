@@ -56,11 +56,13 @@ docker compose up --build
    - `SERVICE_PASSWORD_POSTGRES` — يولّده Coolify تلقائياً (كلمة مرور القاعدة، يُعاد استخدامها في الـ API).
    - `GATEWAY_MODE` = `mock` مبدئياً (غيّره إلى `sandbox`/`production` مع إضافة مفاتيح المزوّدين لاحقاً).
 4. **النطاق:** يُسنِد Coolify نطاقاً للخدمة `web` تلقائياً عبر `SERVICE_FQDN_WEB_3100` (يلزم نطاق wildcard مضبوط على خادم Coolify). أو يدوياً: **Domains → Add domain** → الخدمة `web`، المنفذ الداخلي `3100`.
-5. **Deploy.** عند أول إقلاع يُطبّق Postgres الهجرات + البذرة تلقائياً عبر `db/docker/10-caraj-init.sh`.
+5. **Deploy.** خدمة `migrate` (لمرة واحدة، من `Dockerfile.migrate`) تطبّق الهجرات + البذرة على القاعدة ثم تخرج؛ ثم تقلع `api` و`web`. آمنة التكرار (idempotent): عند إعادة النشر تتخطّى التهيئة إن كان المخطّط موجوداً.
 
 **ملاحظات:**
+- التهيئة لا تستخدم bind mounts (ملفات `db/` منسوخة داخل صورة `migrate` بـ COPY) — أمتن على Coolify.
 - لا منافذ مضيفة منشورة؛ بروكسي Coolify (Traefik) يتولّى التوجيه و TLS. لا تُضِف `ports:`.
 - الأحجام `caraj-pgdata` و`caraj-redis` دائمة عبر عمليات النشر.
+- **إن فشل نشر سابق وترك حجم `caraj-pgdata` بحالة نصف-مهيّأة:** احذف الحجم قبل إعادة النشر (Coolify → المورد → Storages، أو `docker volume rm <uuid>_caraj-pgdata`) ليُنشئ Postgres قاعدة نظيفة.
 - **الدخول بوضع mock:** كود OTP لا يصل للجوّال؛ اقرأه من سجلّات حاوية الـ API (Coolify → api → Logs). كافٍ للعرض/الاختبار، لا لمستخدمين حقيقيين حتى تُنجَز محوّلات Authentica/Resend.
 - **للإنتاج:** استبدل اتصال القاعدة بدور دخول مخصّص (عضو في `caraj_app/admin/worker`) بدل `postgres` الخارق.
 - لإعادة بناء القاعدة من الصفر: احذف الحجم `caraj-pgdata` ثم أعد النشر (التهيئة تعمل على مجلد بيانات فارغ فقط).

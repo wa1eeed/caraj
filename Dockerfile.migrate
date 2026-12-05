@@ -1,0 +1,9 @@
+# One-shot DB migrator/seeder for Coolify. Bakes db/ into the image (COPY, not a
+# bind mount — robust on Coolify) and applies migrations + seed via psql, once.
+FROM postgres:16
+COPY db/migrations /caraj/migrations
+COPY db/seed.sql /caraj/seed.sql
+COPY db/docker/migrate.sh /usr/local/bin/migrate.sh
+RUN chmod +x /usr/local/bin/migrate.sh
+ENTRYPOINT []
+CMD ["/usr/local/bin/migrate.sh"]
