@@ -1,0 +1,75 @@
+# CARAJ stack for Coolify (v4) — Docker Compose resource from this Git repo.
+#
+# In Coolify: New Resource → Docker Compose → this repo (branch main) →
+#   Base Directory: /            Docker Compose Location: /docker-compose.coolify.yml
+# Only `web` is public: it proxies /api/* to `api` over the internal network, so
+# the API needs no public domain and no CORS. Coolify assigns `web` a domain via
+# the SERVICE_FQDN_WEB_3100 magic variable (needs a wildcard domain on the server),
+# or add it under Domains → Add domain → service web, internal port 3100.
+#
+# Secrets/values: GATEWAY_MODE stays `mock` until the sandbox adapters exist (so
+# OTP/email/etc. are simulated). The Postgres password is generated once by
+# Coolify (SERVICE_PASSWORD_POSTGRES) and reused by the API. No host ports are
+# published — Coolify's proxy handles routing.
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+      POSTGRES_DB: caraj
+    volumes:
+      - caraj-pgdata:/var/lib/postgresql/data
+      # First-boot schema + seed (mirrors db/tools/rebuild.sh order). Sources exist in the repo.
+      - ./db/migrations:/caraj/migrations:ro
+      - ./db/seed.sql:/caraj/seed.sql:ro
+      - ./db/docker/10-caraj-init.sh:/docker-entrypoint-initdb.d/10-caraj-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d caraj"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7
+    volumes:
+      - caraj-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      PORT: "4100"
+      DATABASE_URL: postgres://postgres:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/caraj
+      REDIS_URL: redis://redis:6379
+      GATEWAY_MODE: mock
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    environment:
+      PORT: "3100"
+      # Coolify assigns a public domain to this service on port 3100.
+      SERVICE_FQDN_WEB_3100: ""
+      # Server-side rewrite target + SSR fetch origin (internal service DNS).
+      API_ORIGIN: http://api:4100
+      API_INTERNAL: http://api:4100
+    depends_on:
+      - api
+
+volumes:
+  caraj-pgdata:
+  caraj-redis:

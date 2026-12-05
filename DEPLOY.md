@@ -43,3 +43,24 @@ docker compose up --build
 - **محوّلات التكامل** للوضعين sandbox/production (الآن mock فقط).
 - **بوّابة الدفع الإلكتروني وتطبيقات الموبايل:** آخر مرحلة (التحويل البنكي يغطّي المرحلة الحالية).
 - خط CI للبناء والنشر، ومراقبة (OpenTelemetry/Sentry).
+
+## النشر على Coolify (v4)
+
+يُنشر عبر مورد **Docker Compose** من هذا الريبو، باستخدام `docker-compose.coolify.yml` (الويب فقط عام، ويُمرّر `/api/*` داخلياً للـ API).
+
+1. **New Resource → Docker Compose**، اربط مستودع GitHub `wa1eeed/caraj`، الفرع `main`.
+2. الإعدادات:
+   - **Base Directory:** `/`
+   - **Docker Compose Location:** `/docker-compose.coolify.yml`
+3. **المتغيّرات (Environment Variables):** Coolify يقرأ الملف ويُنشئ المتغيّرات:
+   - `SERVICE_PASSWORD_POSTGRES` — يولّده Coolify تلقائياً (كلمة مرور القاعدة، يُعاد استخدامها في الـ API).
+   - `GATEWAY_MODE` = `mock` مبدئياً (غيّره إلى `sandbox`/`production` مع إضافة مفاتيح المزوّدين لاحقاً).
+4. **النطاق:** يُسنِد Coolify نطاقاً للخدمة `web` تلقائياً عبر `SERVICE_FQDN_WEB_3100` (يلزم نطاق wildcard مضبوط على خادم Coolify). أو يدوياً: **Domains → Add domain** → الخدمة `web`، المنفذ الداخلي `3100`.
+5. **Deploy.** عند أول إقلاع يُطبّق Postgres الهجرات + البذرة تلقائياً عبر `db/docker/10-caraj-init.sh`.
+
+**ملاحظات:**
+- لا منافذ مضيفة منشورة؛ بروكسي Coolify (Traefik) يتولّى التوجيه و TLS. لا تُضِف `ports:`.
+- الأحجام `caraj-pgdata` و`caraj-redis` دائمة عبر عمليات النشر.
+- **الدخول بوضع mock:** كود OTP لا يصل للجوّال؛ اقرأه من سجلّات حاوية الـ API (Coolify → api → Logs). كافٍ للعرض/الاختبار، لا لمستخدمين حقيقيين حتى تُنجَز محوّلات Authentica/Resend.
+- **للإنتاج:** استبدل اتصال القاعدة بدور دخول مخصّص (عضو في `caraj_app/admin/worker`) بدل `postgres` الخارق.
+- لإعادة بناء القاعدة من الصفر: احذف الحجم `caraj-pgdata` ثم أعد النشر (التهيئة تعمل على مجلد بيانات فارغ فقط).
