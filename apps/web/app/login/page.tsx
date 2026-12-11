@@ -56,7 +56,8 @@ export default function LoginPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error === 'otp_mismatch' ? 'رمز غير صحيح' : (data.error ?? 'تعذّر التحقق'));
-      window.location.href = '/';
+      const next = new URLSearchParams(window.location.search).get('next');
+      window.location.href = next && next.startsWith('/') ? next : '/';
     } catch (err) {
       setError((err as Error).message);
     } finally {
