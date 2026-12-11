@@ -114,6 +114,12 @@ export class AdminMoneyController {
     return this.claims.adminClaims();
   }
 
+  /** All provider settlements across tenants (AdminFinance). */
+  @Get('settlements')
+  settlementList() {
+    return this.settlements.adminSettlements();
+  }
+
   /** Bank transfers awaiting manual confirmation (AdminFinance). */
   @Get('pending-transfers')
   pendingTransfers() {

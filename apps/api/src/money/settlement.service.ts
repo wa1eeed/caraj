@@ -20,10 +20,23 @@ export class SettlementService {
     private readonly notifications: NotificationService,
   ) {}
 
-  /** Provider's own settlements (ProviderFinance) or all (admin via adminList). */
+  /** Provider's own settlements (ProviderFinance). */
   settlements(): Promise<Row[]> {
     return this.db.app((tx) =>
       tx.execute(sql`select code, period_start, period_end, gross_minor, fees_minor, claims_held_minor, net_minor, status, iban_last4 from settlements where provider_tenant_id = app.current_tenant() order by period_start desc`).then(rows),
+    );
+  }
+
+  /** All settlements across providers (AdminFinance). */
+  adminSettlements(): Promise<Row[]> {
+    return this.db.admin((tx) =>
+      tx
+        .execute(sql`
+          select s.code, s.period_start, s.period_end, s.gross_minor, s.fees_minor, s.claims_held_minor,
+                 s.net_minor, s.status, s.iban_last4, t.name as provider_name
+          from settlements s join tenants t on t.id = s.provider_tenant_id
+          order by (s.status = 'approved') desc, s.period_start desc`)
+        .then(rows),
     );
   }
 

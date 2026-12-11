@@ -11,7 +11,7 @@ export default async function AdminFinancePage() {
   try {
     [transfers, settlements] = await Promise.all([
       apiGet<Transfer[]>('/admin/money/pending-transfers'),
-      apiGet<Settlement[]>('/money/settlements'),
+      apiGet<Settlement[]>('/admin/money/settlements'),
     ]);
   } catch (e) {
     error = (e as Error).message;
