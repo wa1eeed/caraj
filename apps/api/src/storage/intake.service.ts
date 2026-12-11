@@ -62,6 +62,31 @@ export class IntakeService {
     );
   }
 
+  /** Add a storage bay to this warehouse's location map. */
+  async createBay(input: { code?: string; zone?: string; covered?: boolean }): Promise<Row> {
+    const ctx = currentCtx();
+    if (!ctx.tenantId) throw new ForbiddenException({ error: 'no_provider_context' });
+    const code = (input.code ?? '').trim();
+    const zone = (input.zone ?? '').trim();
+    if (!code) throw new BadRequestException({ error: 'code_required' });
+    if (!zone) throw new BadRequestException({ error: 'zone_required' });
+    return this.db.worker(async (tx) => {
+      const loc =
+        rows(await tx.execute(sql`select location_id from bays where tenant_id = ${ctx.tenantId} limit 1`))[0] ??
+        rows(await tx.execute(sql`select id as location_id from locations where tenant_id = ${ctx.tenantId} limit 1`))[0];
+      if (!loc) throw new BadRequestException({ error: 'no_warehouse_location' });
+      const dup = rows(await tx.execute(sql`select 1 from bays where tenant_id = ${ctx.tenantId} and code = ${code} limit 1`))[0];
+      if (dup) throw new BadRequestException({ error: 'duplicate_code' });
+      const bay = rows(
+        await tx.execute(sql`
+          insert into bays (tenant_id, location_id, code, zone, covered, status)
+          values (${ctx.tenantId}, ${String(loc.location_id)}, ${code}, ${zone}, ${input.covered ?? true}, 'free')
+          returning id, code, zone, covered, status, suits`),
+      )[0]!;
+      return bay;
+    });
+  }
+
   /** Vehicles currently stored in this warehouse (WarehouseVehicle list). */
   stored(): Promise<Row[]> {
     return this.db.app((tx) =>

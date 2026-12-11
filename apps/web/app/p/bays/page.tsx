@@ -2,6 +2,7 @@ import { Topbar } from '@caraj/ui';
 import { apiGet } from '@/lib/api';
 import { hrefFor } from '@/lib/routes';
 import { ErrorBox } from '@/components/admin/AdminShell';
+import { AddBay } from '@/components/storage/AddBay';
 
 interface Bay { id: string; code: string; zone: string; covered: boolean; status: string; suits: string[] }
 const STATUS: Record<string, { t: string; bg: string; fg: string; border: string }> = {
@@ -29,7 +30,10 @@ export default async function WarehouseBaysPage() {
       <main style={{ padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
           <h1 style={{ margin: 0, fontFamily: "'Readex Pro', sans-serif", fontSize: 28, fontWeight: 600 }}>خريطة المواقع</h1>
-          {!error ? <span style={{ color: '#5A6670', fontSize: 14 }}>{free} متاح من {bays.length}</span> : null}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+            {!error ? <span style={{ color: '#5A6670', fontSize: 14 }}>{free} متاح من {bays.length}</span> : null}
+            <AddBay />
+          </div>
         </div>
         {error ? (
           <ErrorBox message={error} />
