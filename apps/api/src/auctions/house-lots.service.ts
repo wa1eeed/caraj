@@ -41,9 +41,11 @@ export class HouseLotsService {
     const t = this.tenant();
     return this.db.worker(async (tx) => {
       const list = rows(await tx.execute(sql`
-        select l.code, l.source, l.status, l.reserve_minor, l.location_kind, l.viewing_hours,
+        select l.code, l.source, l.status, l.reserve_minor, l.start_minor, l.current_bid_minor, l.bid_count,
+               l.location_kind, l.viewing_hours,
                (l.inspection->>'score') as insp_score,
-               coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year,
+               coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year, v.odometer_km as km,
+               v.plate_letters, v.plate_digits,
                ae.title as event_title,
                coalesce(bay.code, loc.name) as location_label
         from listings l
@@ -63,7 +65,9 @@ export class HouseLotsService {
           count(*) filter (where source = 'company_consignment') as company,
           count(*) filter (where source = 'individual_app') as individual,
           count(*) filter (where location_kind = 'caraj_warehouse') as in_warehouse,
-          count(*) filter (where status in ('requested','inspection_booked')) as awaiting_inspection
+          count(*) filter (where status in ('requested','inspection_booked')) as awaiting_inspection,
+          coalesce(sum(current_bid_minor) filter (where status in ('live','ready','published')), 0) as top_bids_minor,
+          (select count(distinct b.bidder_id) from bids b join listings l2 on l2.id = b.listing_id where l2.tenant_id = ${t}) as bidders
         from listings where tenant_id = ${t}`))[0] ?? {};
       return { lots: list, kpis: k };
     });
