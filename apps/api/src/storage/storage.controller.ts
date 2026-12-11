@@ -62,6 +62,11 @@ export class StorageController {
     return this.intake.bays();
   }
 
+  @Get('stored')
+  stored() {
+    return this.intake.stored();
+  }
+
   @Post('intake/:code')
   doIntake(@Param('code') code: string, @Body() body: IntakeInput) {
     return this.intake.intake(code, body);

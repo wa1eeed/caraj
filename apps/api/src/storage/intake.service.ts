@@ -62,6 +62,30 @@ export class IntakeService {
     );
   }
 
+  /** Vehicles currently stored in this warehouse (WarehouseVehicle list). */
+  stored(): Promise<Row[]> {
+    return this.db.app((tx) =>
+      tx
+        .execute(sql`
+          select o.code, o.status,
+                 coalesce(v.make_text, b.name_ar) as make, m.name_ar as model, v.year,
+                 v.plate_letters, v.plate_digits, v.odometer_km as km,
+                 bay.code as bay, bay.zone, bay.covered,
+                 coalesce(ct.name, cu.name) as customer_name,
+                 so.start_date, so.end_date, so.auto_renew
+          from storage_orders so
+          join orders o on o.id = so.order_id
+          join vehicles v on v.id = o.vehicle_id
+          left join trims tr on tr.id = v.trim_id left join models m on m.id = tr.model_id left join brands b on b.id = m.brand_id
+          left join bays bay on bay.id = so.bay_id
+          left join tenants ct on ct.id = o.client_tenant_id
+          left join users cu on cu.id = o.customer_user_id
+          where o.provider_tenant_id = app.current_tenant() and o.service = 'storage'
+          order by o.created_at desc`)
+        .then(rows),
+    );
+  }
+
   /** Record the intake, assign the bay, start the storage clock (→ in_progress). */
   async intake(orderCode: string, input: IntakeInput): Promise<Row> {
     const ctx = currentCtx();

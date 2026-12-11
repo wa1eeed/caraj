@@ -214,7 +214,9 @@ export function buildProviderGroups(cfg: ProviderPortalConfig, modules?: string)
   const top: NavItem[] = [i('home', 'الرئيسية', 'home', cfg.home)];
   if (cfg.incoming || (!has('t') && has('s'))) top.push(i('incoming', 'الطلبات الواردة', 'inbox', 'ProviderHome', 2));
   if (has('t') || has('s')) top.push(i('neworder', has('t') ? 'طلب يدوي جديد' : 'طلب تخزين يدوي', 'plus', 'ProviderNewOrder'));
-  top.push(i('customers', 'العملاء', 'users', 'ProviderCustomers'));
+  // Customer directory + manual orders belong to transport/storage providers (wf-19).
+  // Auction/ownership-only houses deal with bidders/parties, not a customer directory.
+  if (has('t') || has('s')) top.push(i('customers', 'العملاء', 'users', 'ProviderCustomers'));
 
   const org: NavItem[] = [];
   if (has('t') || has('s')) org.push(i('pricing', 'إعدادات التسعير', 'tag', 'ProviderPricing'));
