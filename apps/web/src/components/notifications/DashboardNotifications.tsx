@@ -101,7 +101,7 @@ export function DashboardNotifications({ items: initial }: { items: NItem[] }) {
               <span style={{ display: 'flex', gap: 4 }}>{['المنصة', 'SMS', 'بريد'].map((x, i) => <span key={x} style={chip(ch[i]!)}>{x}</span>)}</span>
             </div>
           ))}
-          <a href="/p/account" style={{ height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 10, border: '1px solid #CFCBC0', background: '#FFFFFF', color: '#0E1B24', fontFamily: 'inherit', fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>تعديل التفضيلات</a>
+          <a href="/notifications/prefs" style={{ height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 10, border: '1px solid #CFCBC0', background: '#FFFFFF', color: '#0E1B24', fontFamily: 'inherit', fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>تعديل التفضيلات</a>
         </aside>
       </div>
     </main>
