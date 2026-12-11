@@ -9,15 +9,19 @@
 #
 # DB init runs in a dedicated one-shot `migrate` service that bakes db/ into its
 # image (no bind mounts — robust on Coolify) and is idempotent across redeploys.
-# The Postgres password is generated once by Coolify (SERVICE_PASSWORD_POSTGRES)
-# and reused by api + migrate. No host ports are published — Coolify's proxy routes.
+# The Postgres password defaults to `caraj` (POSTGRES_PASSWORD) and is shared by
+# postgres + migrate + api — consistent without relying on Coolify magic vars.
+# Override POSTGRES_PASSWORD in the Coolify UI for production. No host ports are
+# published — Coolify's proxy routes to `web` only.
 
 services:
   postgres:
     image: postgres:16
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+      # Defaulted so all three services get the SAME value even if Coolify does not
+      # generate a magic var. Override POSTGRES_PASSWORD in the Coolify UI for prod.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-caraj}
       POSTGRES_DB: caraj
     volumes:
       - caraj-pgdata:/var/lib/postgresql/data
@@ -43,7 +47,7 @@ services:
       context: .
       dockerfile: Dockerfile.migrate
     environment:
-      DATABASE_URL: postgres://postgres:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/caraj
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:-caraj}@postgres:5432/caraj
     depends_on:
       postgres:
         condition: service_healthy
@@ -55,7 +59,7 @@ services:
       dockerfile: Dockerfile.api
     environment:
       PORT: "4100"
-      DATABASE_URL: postgres://postgres:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/caraj
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:-caraj}@postgres:5432/caraj
       REDIS_URL: redis://redis:6379
       GATEWAY_MODE: mock
     depends_on:
