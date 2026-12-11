@@ -24,7 +24,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-caraj}
       POSTGRES_DB: caraj
     volumes:
-      - caraj-pgdata:/var/lib/postgresql/data
+      # Renamed to force a FRESH volume (old one was initialized with a different
+      # password). Coolify creates this empty → clean init with POSTGRES_PASSWORD.
+      - caraj-db:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d caraj"]
       interval: 5s
@@ -83,5 +85,5 @@ services:
       - api
 
 volumes:
-  caraj-pgdata:
+  caraj-db:
   caraj-redis:
