@@ -1,5 +1,10 @@
 # CARAJ web (Next.js 15, App Router). Multi-stage: build the standalone server,
-# then run it on a slim image. Rewrites /api/* → $API_ORIGIN/api/v1/* at runtime.
+# then run it on a slim image. Rewrites /api/* → $API_ORIGIN/api/v1/*.
+#
+# IMPORTANT: Next bakes next.config rewrites at BUILD time, so API_ORIGIN must be
+# set HERE (not only at runtime) or the /api/* proxy falls back to localhost:4100
+# and every client-side call — including login — fails. Defaults to the compose
+# service name; override with --build-arg API_ORIGIN=… if the API host differs.
 FROM node:20-slim AS build
 RUN corepack enable
 WORKDIR /app
@@ -7,6 +12,8 @@ WORKDIR /app
 # @caraj/i18n from source, which in turn pull in the other packages.
 COPY . .
 RUN pnpm install --no-frozen-lockfile
+ARG API_ORIGIN=http://api:4100
+ENV API_ORIGIN=$API_ORIGIN
 RUN pnpm --filter @caraj/web build
 
 FROM node:20-slim AS run
