@@ -596,4 +596,67 @@ insert into auction_watchlist (user_id, listing_id) values
  (pg_temp.u('US26AB12'), (select id from listings where code='AU26AB14')),
  (pg_temp.u('US26AB12'), (select id from listings where code='AU26AB11'));
 
+-- =====================================================================
+-- Extra diverse demo data — richer smoke-test coverage across every stage.
+-- NEW parties only (new individuals + auction-house stock), so the per-tenant
+-- RLS invariant counts for US26AB12 / CO26AB02 stay exactly as asserted.
+-- =====================================================================
+insert into users (code, phone, phone_verified_at, name) values
+ ('US26AG01','+966555000001','2026-10-01','سعود الشمري'),
+ ('US26AG02','+966555000002','2026-10-02','نواف العتيبي'),
+ ('US26AG03','+966555000003','2026-10-03','بدر القحطاني');
+
+insert into vehicles (code, owner_user_id, trim_id, year, color, plate_letters, plate_digits, odometer_km, status) values
+ ('VH26AE01', pg_temp.u('US26AG01'), pg_temp.trim('Tahoe','LT',2022), 2022, 'أسود', 'SKR','3410', 54000, 'in_transit'),
+ ('VH26AE02', pg_temp.u('US26AG02'), pg_temp.trim('Camry','GLE',2024), 2024, 'أبيض', 'MND','7720', 29000, 'in_warehouse'),
+ ('VH26AE03', pg_temp.u('US26AG03'), pg_temp.trim('Tucson','Comfort',2023), 2023, 'رمادي', 'QLB','1190', 33000, 'in_transit'),
+ ('VH26AE04', pg_temp.u('US26AG01'), pg_temp.trim('Patrol','LE',2021), 2021, 'أبيض', 'TJM','5540', 61000, 'with_owner'),
+ ('VH26AE05', pg_temp.u('US26AG03'), pg_temp.trim('Camry','GLE',2024), 2024, 'فضي', 'PLZ','6610', 24000, 'with_owner'),
+ ('VH26AE06', pg_temp.u('US26AG02'), pg_temp.trim('Hilux','GLX',2022), 2022, 'أبيض', 'WRB','3380', 72000, 'sold');
+insert into vehicles (code, owner_tenant_id, trim_id, year, color, plate_letters, plate_digits, odometer_km, status) values
+ ('VH26AE10', pg_temp.t('PV26AA12'), pg_temp.trim('Patrol','LE',2021), 2021, 'رمادي', 'FRS','8830', 81000, 'in_auction'),
+ ('VH26AE11', pg_temp.t('PV26AA12'), pg_temp.trim('Hilux','GLX',2022), 2022, 'أبيض', 'JKM','2240', 67000, 'in_auction');
+
+-- Transport (النقل الآمن PV26AA03): one newly assigned, one in transit
+insert into orders (code, service, source, customer_kind, customer_user_id, provider_tenant_id, vehicle_id, status, payment_mode, price_minor, vat_minor, total_minor, platform_fee_minor, platform_fee_vat_minor, customer_name_snapshot, scheduled_at, created_by, created_at) values
+ ('TR26AN01','transport','app','individual',pg_temp.u('US26AG01'),pg_temp.t('PV26AA03'),pg_temp.v('VH26AE01'),'assigned','escrow',22000,3300,25300,1500,225,'سعود الشمري','2026-11-30 09:00',pg_temp.u('US26AG01'),'2026-11-29 20:00'),
+ ('TR26AN02','transport','app','individual',pg_temp.u('US26AG03'),pg_temp.t('PV26AA03'),pg_temp.v('VH26AE03'),'in_progress','escrow',18000,2700,20700,1500,225,'بدر القحطاني','2026-11-29 07:00',pg_temp.u('US26AG03'),'2026-11-28 15:00');
+insert into transport_orders (order_id, vehicle_condition, truck_kind, window_start, window_end, is_assessment_trip) values
+ (pg_temp.o('TR26AN01'),'runs','hydraulic_flatbed','2026-11-30 09:00','2026-11-30 12:00',false),
+ (pg_temp.o('TR26AN02'),'runs','flatbed','2026-11-29 07:00','2026-11-29 11:00',false);
+insert into transport_stops (order_id, seq, role, kind, location_id, address, lat, lng) values
+ (pg_temp.o('TR26AN01'),1,'pickup','address',null,'الرياض، حي الياسمين',24.8450,46.6400),
+ (pg_temp.o('TR26AN01'),2,'final','address',null,'الرياض، حي السويدي',24.6000,46.6800),
+ (pg_temp.o('TR26AN02'),1,'pickup','address',null,'الرياض، حي الملقا',24.7700,46.6300),
+ (pg_temp.o('TR26AN02'),2,'final','address',null,'الخرج، المركز',24.1500,47.3000);
+update transport_stops set otp_required = true where role='final' and order_id in (pg_temp.o('TR26AN01'),pg_temp.o('TR26AN02'));
+insert into transport_assignments (order_id, driver_user_id, assigned_by, assigned_at) values
+ (pg_temp.o('TR26AN01'), pg_temp.u('US26AF14'), pg_temp.u('US26AC17'), '2026-11-29 21:00'),
+ (pg_temp.o('TR26AN02'), pg_temp.u('US26AF20'), pg_temp.u('US26AC17'), '2026-11-28 18:00');
+
+-- Storage (مستودعات الشرقية PV26AA07): in warehouse, bay A-02
+insert into orders (code, service, source, customer_kind, customer_user_id, provider_tenant_id, vehicle_id, status, payment_mode, price_minor, vat_minor, total_minor, platform_fee_minor, platform_fee_vat_minor, customer_name_snapshot, scheduled_at, created_by, created_at) values
+ ('ST26AD01','storage','app','individual',pg_temp.u('US26AG02'),pg_temp.t('PV26AA07'),pg_temp.v('VH26AE02'),'in_progress','escrow',75000,11250,86250,3750,563,'نواف العتيبي','2026-11-20 10:00',pg_temp.u('US26AG02'),'2026-11-19 18:00');
+insert into storage_orders (order_id, warehouse_location_id, package_id, unit, qty, start_date, auto_renew, bay_id) values
+ (pg_temp.o('ST26AD01'), pg_temp.loc('مستودعات الشرقية · السلي'), (select id from storage_packages where name='أساسي'), 'month', 1, '2026-11-20', true, (select id from bays where code='A-02'));
+update bays set status='occupied' where code='A-02';
+
+-- Auctions (مزادات الخليج PV26AA12): a published and an inspected lot
+insert into listings (code, tenant_id, event_id, lot_no, vehicle_id, source, seller_tenant_id, start_minor, reserve_minor, increment_minor, location_kind, location_id, bay_id, closes_at, current_bid_minor, bid_count, status, inspection) values
+ ('AU26AB30', pg_temp.t('PV26AA12'), (select id from auction_events where title='مزاد ديسمبر'), 30, pg_temp.v('VH26AE10'), 'provider_stock', null, 8000000, 11000000, 100000, 'yard', pg_temp.loc('ساحة مزادات الخليج'), null, '2026-12-27 21:00', 0, 0, 'published', '{"score":8.2}'),
+ ('AU26AB31', pg_temp.t('PV26AA12'), (select id from auction_events where title='مزاد ديسمبر'), 31, pg_temp.v('VH26AE11'), 'provider_stock', null, 5500000, 7200000, 50000, 'yard', pg_temp.loc('ساحة مزادات الخليج'), null, '2026-12-27 21:00', 0, 0, 'inspected', '{"score":7.8}');
+
+-- Auction listing requests from individuals: booked for inspection, and accepted
+insert into listing_requests (code, provider_tenant_id, source, seller_user_id, vehicle_id, reserve_minor, km, status, created_at) values
+ ('AR26AA08', pg_temp.t('PV26AA12'), 'individual_app', pg_temp.u('US26AG01'), pg_temp.v('VH26AE04'), 5000000, 61000, 'inspection_booked', '2026-11-27 10:00'),
+ ('AR26AA09', pg_temp.t('PV26AA12'), 'individual_app', pg_temp.u('US26AG03'), pg_temp.v('VH26AE05'), 5800000, 24000, 'accepted', '2026-11-26 10:00');
+
+-- Ownership transfer (مزادات الخليج PV26AA12): completed
+insert into orders (code, service, source, customer_kind, customer_user_id, provider_tenant_id, vehicle_id, status, payment_mode, price_minor, vat_minor, total_minor, platform_fee_minor, platform_fee_vat_minor, customer_name_snapshot, completed_at, created_at) values
+ ('OT26AA52','ownership','web','individual',pg_temp.u('US26AG02'),pg_temp.t('PV26AA12'),pg_temp.v('VH26AE06'),'completed','escrow',15000,2250,17250,2000,300,'نواف العتيبي','2026-11-20 14:00','2026-11-18 10:00');
+insert into ownership_transfers (order_id, type, seller_name, buyer_user_id, buyer_name, contract_price_minor, status) values
+ (pg_temp.o('OT26AA52'),'individual_to_individual','فهد العتيبي',pg_temp.u('US26AG02'),'نواف العتيبي',6800000,'transferred');
+insert into ownership_documents (order_id, doc_key, status)
+ select pg_temp.o('OT26AA52'), k, 'verified' from unnest(array['seller_id','buyer_id','insurance']) k;
+
 commit;
