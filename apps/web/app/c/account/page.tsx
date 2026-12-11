@@ -1,6 +1,7 @@
 import { Topbar } from '@caraj/ui';
 import { apiGet } from '@/lib/api';
 import { hrefFor } from '@/lib/routes';
+import { CostCentres, type CostCentre } from '@/components/client/CostCentres';
 
 interface Statement { ref?: string; total_minor?: string | number; period_label?: string }
 const sar = (m: number) => m.toLocaleString('en-US');
@@ -14,7 +15,6 @@ const DEMO_TX: [string, string, string, string, string][] = [
   ['12 نوفمبر', 'TR26AK31', 'أسطول الرياض', 'النقل الآمن', '207.00'],
   ['9 نوفمبر', 'TR26AJ88', 'فرع القصيم', 'ساحة الجنوب', '747.50'],
 ];
-const COST_CENTERS: [string, number, number][] = [['أسطول الرياض', 21300, 30000], ['فرع الدمام', 9870, 10000], ['المبيعات المستعملة', 7250, 25000]];
 const LIMIT = 150000, USED = 38420;
 
 const CARD = { background: '#FFFFFF', border: '1px solid #E6E4DE', borderRadius: 16, padding: 20 } as const;
@@ -25,11 +25,16 @@ const CODE = { fontFamily: "'Readex Pro', sans-serif", letterSpacing: 0.5, fontW
 export default async function ClientAccountPage() {
   // best-effort: surface the latest real statement ref if the endpoint responds
   let statementRef: string | null = null;
+  let centres: CostCentre[] = [];
   try {
-    const s = await apiGet<Statement[]>('/money/statements');
+    const [s, cc] = await Promise.all([
+      apiGet<Statement[]>('/money/statements').catch(() => []),
+      apiGet<CostCentre[]>('/company/cost-centres').catch(() => []),
+    ]);
     statementRef = s?.[0]?.ref ?? null;
+    centres = cc ?? [];
   } catch {
-    /* fall back to the demo statement */
+    /* fall back to demo values */
   }
   const available = LIMIT - USED;
 
@@ -77,16 +82,8 @@ export default async function ClientAccountPage() {
           <div style={{ padding: '12px 20px', fontSize: 12.5, color: '#6A747C' }}>يظهر هنا 5 من 52 حركة. الإجمالي حتى اليوم {sar(USED)} ر.س.</div>
         </section>
 
-        {/* cost centers */}
-        <section style={{ ...CARD, display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><b style={{ fontSize: 15 }}>مراكز التكلفة</b><span style={{ color: '#0F5C4D', fontWeight: 600, fontSize: 13.5 }}>+ مركز</span></div>
-          {COST_CENTERS.map(([t, used, cap]) => (
-            <div key={t} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5 }}><span>{t}</span><span style={{ fontFamily: "'Readex Pro', sans-serif", color: '#5A6670' }} dir="ltr">{sar(used)} / {sar(cap)}</span></div>
-              <div style={{ height: 8, borderRadius: 4, background: '#EEECE6', overflow: 'hidden' }}><div style={{ height: '100%', width: `${Math.min(100, (used / cap) * 100)}%`, background: used / cap > 0.9 ? '#C2410C' : '#0F5C4D' }} /></div>
-            </div>
-          ))}
-        </section>
+        {/* cost centers — live data + add */}
+        <CostCentres initial={centres} />
       </main>
     </>
   );
